@@ -397,8 +397,8 @@
     {
       "id": "x402-web3-fin-gateway",
       "name": "x402 Web3 & Financial Security Gateway",
-      "tagline": "7 deterministic Web3 security & financial audit tools paid per call in Base USDC",
-      "description": "Multichain wallet/contract address validation (8 chains), Base & Solana token honeypot and rug-pull scanning, raw EVM calldata decoding, EIP-712 typed-data signature auditing, CJK CSV mojibake repair, multi-page table extraction to XLSX, and integer statement-invoice reconciliation. 0% middleman fee on Base Mainnet USDC.",
+      "tagline": "13 live on-chain Web3 security, DeFi yield, DEX quote & financial audit tools paid per call via x402",
+      "description": "Live pre-sign EVM transaction blast-radius simulator, smart contract proxy & multisig/timelock governance inspector, cross-chain Aave V3 stablecoin APY oracle, wallet approval exposure scanner, Uniswap V3 multi-tier price impact & sandwich-safe minOut oracle, Solana wire tx SetAuthority hijack auditor, Base/Celo/Solana token rug scanner, EVM calldata & EIP-712 auditors, 8-chain address validator, and PDF/CSV/XLSX financial reconciliation. 0% middleman fee.",
       "author": "2848823170",
       "github": "https://github.com/2848823170/x402-web3-fin-gateway",
       "endpoint": "https://x402-web3-fin-gateway.vercel.app",
@@ -440,6 +440,36 @@
           "name": "scan_token_rug_risk",
           "description": "Scan Base ERC-20 and Solana SPL/Token-2022 tokens for proxies, unrenounced owner, LP depth, and honeypot traps",
           "priceUsdt": 0.01
+        },
+        {
+          "name": "inspect_evm_contract_governance",
+          "description": "Inspect EIP-1967/UUPS/ZeppelinOS/Beacon/EIP-1167 proxies and EOA vs Gnosis Safe M-of-N vs Timelock upgrade authority across 6 EVM chains",
+          "priceUsdt": 0.04
+        },
+        {
+          "name": "get_live_crosschain_stable_yields",
+          "description": "Query live on-chain Aave V3 USDC/USDT supply & borrow APY %, utilization, and idle withdrawable liquidity across Base, Arbitrum, Optimism, Celo, Polygon & Ethereum",
+          "priceUsdt": 0.04
+        },
+        {
+          "name": "scan_wallet_approval_exposure",
+          "description": "Scan wallet native & ERC-20 balances and unlimited allowance exposures across Permit2, Uniswap, 1inch, 0x, Aerodrome & Ubeswap with revoke calldata",
+          "priceUsdt": 0.04
+        },
+        {
+          "name": "simulate_evm_transaction_blast_radius",
+          "description": "Simulate EVM transactions via live eth_call + eth_estimateGas + proxy/EOA trap checks + sender token blast radius across 6 EVM chains",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "audit_solana_wire_transaction",
+          "description": "Decode Solana Legacy & v0 wire transactions and flag SystemProgram::Assign, SPL/Token-2022 SetAuthority hijacks, Approve delegates, and durable nonces",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "quote_onchain_dex_price_impact",
+          "description": "Query live Uniswap V3 QuoterV2 multi-tier (1bp/5bp/30bp/100bp) quotes, pure price impact bps, and sandwich-safe minAmountOut across Base, Arbitrum, Ethereum & Celo",
+          "priceUsdt": 0.05
         }
       ],
       "tags": ["security", "crypto", "defi", "finance", "audit", "x402"],
