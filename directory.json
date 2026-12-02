@@ -553,6 +553,42 @@
       ],
       "tags": ["security", "solidity", "web3", "defi", "video", "ai", "base"],
       "addedAt": "2026-11-27"
+    },
+    {
+      "id": "kestrova-solidity-security",
+      "name": "Kestrova Solidity Security",
+      "tagline": "Smart contract risk checks for AI agents",
+      "description": "Slither static analysis for Solidity, paid per call over x402: a low/medium/high code-risk verdict for a deployed contract before an agent approves, calls or pays it, every finding with file and line, or a full report with a fix per finding plus PDF and SARIF. Free preview tools on the same server. Automated analysis, not an audit.",
+      "author": "Kestrova",
+      "github": "https://github.com/som2026-commits/kestrova-solidity-security",
+      "endpoint": "https://kestrova-api.onrender.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "solana"],
+      "tools": [
+        {
+          "name": "contract_risk_verdict",
+          "description": "Low/medium/high code-risk verdict with up to 5 reasons for a deployed contract",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "scan_contract_address",
+          "description": "Every Slither finding with file and line for a deployed contract's verified source",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "scan_solidity_findings",
+          "description": "Every Slither finding with file and line for Solidity source",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "scan_solidity_full",
+          "description": "Full report: every finding with an explanation and fix, PDF and SARIF",
+          "priceUsdt": 1.0
+        }
+      ],
+      "tags": ["security", "solidity", "smart-contracts", "audit", "web3", "base", "solana"],
+      "addedAt": "2026-12-02"
     }
   ]
 }
