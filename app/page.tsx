@@ -13,7 +13,7 @@ import { CheckList } from "@/components/ui/CheckList";
 import { PageHero } from "@/components/ui/PageHero";
 import { CAPS } from "@/lib/caps";
 import { toCard } from "@/lib/card";
-import { paymentOptions } from "@/lib/chains";
+import { clientTestnets, paymentOptions } from "@/lib/chains";
 import { home, homeFaq, paidCallSteps } from "@/lib/content/home";
 import { listedChains, mcps, stats } from "@/lib/directory";
 import { money, usd } from "@/lib/format";
@@ -42,7 +42,7 @@ const installOptions = [
     id: "cli",
     label: "Wallet CLI",
     command: "npx paidmcp-client init",
-    hint: "Creates a local wallet with spend caps on the Base Sepolia testnet. Free to try.",
+    hint: `Creates a local wallet with spend caps, in test mode on ${clientTestnets()}. Free to try.`,
   },
 ];
 
@@ -69,10 +69,10 @@ const audiences = [
     points: [
       `Caps per call, per session and per day. The defaults are ${usd(CAPS.perCall)}, ${usd(CAPS.session)} and ${usd(CAPS.daily)}.`,
       `Any payment of ${usd(CAPS.confirmAbove)} or more waits for your approval.`,
-      "Start free on the Base Sepolia testnet and switch to live when you trust it.",
+      `Start free on ${clientTestnets()} and switch to live when you trust it.`,
     ],
-    href: "/connect",
-    cta: "Connect and pay guide",
+    href: "/client",
+    cta: "See what paidmcp-client does",
   },
   {
     eyebrow: "If you build MCP servers",

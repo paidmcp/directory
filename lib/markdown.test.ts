@@ -1,14 +1,23 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CAP_SETTINGS } from "./caps";
+import { clientFeatures } from "./content/client";
 import { homeFaq } from "./content/home";
 import { mcps } from "./directory";
-import { llmsFullTxt, llmsTxt, markdownFor, markdownPaths } from "./markdown";
+import {
+  changelogMarkdown,
+  llmsFullTxt,
+  llmsTxt,
+  markdownFor,
+  markdownPaths,
+} from "./markdown";
 import { GUIDE_SLUGS, SITE_URL } from "./site";
 
 describe("Markdown pages", () => {
-  it("exist for the home page, every guide and every listing", () => {
-    expect(markdownPaths()).toHaveLength(1 + GUIDE_SLUGS.length + mcps.length);
+  it("exist for the home page, every guide, the client pages and every listing", () => {
+    expect(markdownPaths()).toHaveLength(
+      1 + GUIDE_SLUGS.length + 1 + clientFeatures.length + mcps.length,
+    );
     for (const slug of markdownPaths()) {
       expect(markdownFor(slug), slug.join("/")).toMatch(/^# .+\n\n> /);
     }
@@ -17,6 +26,34 @@ describe("Markdown pages", () => {
   it("are missing for anything else", () => {
     expect(markdownFor(["nope"])).toBeNull();
     expect(markdownFor(["mcp", "nope"])).toBeNull();
+    expect(markdownFor(["client", "nope"])).toBeNull();
+  });
+
+  it("carry each client feature's FAQ and code", () => {
+    for (const feature of clientFeatures) {
+      const page = markdownFor(["client", feature.slug]) ?? "";
+      for (const item of feature.faq) {
+        expect(page).toContain(`**${item.question}** ${item.answer}`);
+      }
+      for (const section of feature.sections) {
+        if (section.code) expect(page).toContain(section.code);
+      }
+    }
+  });
+
+  it("render the changelog with versions, dates and sections", () => {
+    const page = changelogMarkdown([
+      {
+        version: "1.0.0",
+        date: "2026-12-03",
+        summary: "A summary.",
+        sections: [{ title: "Added", items: ["A thing."] }],
+      },
+    ]);
+    expect(page).toMatch(/^# .+\n\n> /);
+    expect(page).toContain(
+      "## 1.0.0 (2026-12-03)\n\nA summary.\n\n### Added\n\n- A thing.",
+    );
   });
 
   it("carry the same FAQ as the home page", () => {
@@ -44,6 +81,10 @@ describe("llms.txt", () => {
     for (const mcp of mcps) {
       expect(text).toContain(`(${SITE_URL}/mcp/${mcp.id}.md)`);
     }
+    for (const feature of clientFeatures) {
+      expect(text).toContain(`(${SITE_URL}/client/${feature.slug}.md)`);
+    }
+    expect(text).toContain(`(${SITE_URL}/changelog.md)`);
   });
 
   it("has the llmstxt.org sections in order", () => {

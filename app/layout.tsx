@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { featureMenu } from "@/lib/content/client";
 import { home } from "@/lib/content/home";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { themeColors, themeInitScript } from "@/lib/theme";
@@ -58,7 +59,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-screen flex-col bg-bg font-sans text-ink">
-        <SiteHeader />
+        <SiteHeader menu={featureMenu} />
         <div className="flex-1">{children}</div>
         <SiteFooter />
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? (

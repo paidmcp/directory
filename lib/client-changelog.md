@@ -1,0 +1,108 @@
+# Changelog
+
+All notable changes to `paidmcp-client`, newest first. Versions follow [Semantic Versioning](https://semver.org/). Each entry starts with a one-line summary; "Upgrade notes" lists anything you need to do when you update.
+
+## 0.5.0 (2026-12-03)
+
+Pay on Solana, Polygon, Arbitrum and Optimism, with the same caps and approvals as on Base.
+
+### Added
+
+- Pays on more chains: USDC on Polygon, Arbitrum, Optimism and Solana in live mode, and USDC on Solana devnet in test mode, next to USDC on Base and USDT0 on Plasma. The same caps and approvals cover every chain.
+- A Solana address from the same seed phrase (`m/44'/501'/0'/0'`, the account Phantom and Solflare open). `wallet` and `init` show it.
+- On Solana the server's facilitator pays the network fee, so the wallet needs only USDC, never SOL.
+- Config: `networks` limits which chains are used; `rpcUrls` sets an RPC per chain (https only, except localhost). An older `baseRpcUrl` or `plasmaRpcUrl` over plain http still works, with a warning.
+
+### Changed
+
+- Requires Node.js 20.18 or newer (needed by the Solana library).
+- When a server accepts several chains, the cheapest option you can afford is paid, preferring Base on a tie.
+- Balances are read in parallel and cached for 15 seconds, instead of queried on every tool call.
+- A refused offer in a supported token now says why (for example a missing Solana fee payer).
+- `wallet` and `init` print `EVM address:` and `Solana address:` instead of `Address:`, and list a balance per chain.
+
+### Security
+
+- Only the plain x402 `exact` flow is signed. Solana mints are compared exactly (base58 is case-sensitive). On Solana the server's facilitator must pay the network fee; an offer that names this wallet as fee payer is refused. EVM payments to the zero address are refused.
+- Dependencies: `cross-spawn` updated to 7.1.2. The `ws` advisory comes through ethers and viem; it affects WebSocket connections only, and the client uses plain HTTP RPC, so that code is never loaded. (The repository pins `ws` 8.23.1 with an npm override, which does not apply to installs from npm.)
+
+### Removed
+
+- The `scripts/` debug and smoke scripts. They signed payments with the configured wallet outside the client's caps, and the smoke test no longer matched the config format.
+
+### Upgrade notes
+
+- Check `node --version`: 20.18 or newer is required.
+- Your config keeps working as it is. Every chain available in your mode is used unless you set `networks`, for example `["base"]` to keep paying on Base only.
+- Scripts that read the `Address:` line from `wallet` should read `EVM address:` instead.
+
+## 0.4.2 (2026-11-29)
+
+Refused payments now explain why, in plain words.
+
+### Fixed
+
+- A refused payment now comes back as a tool error that gives the server's reason, with common x402 codes in plain words. HTTP 402 refusals no longer surface as raw transport errors, and the reason in a `PAYMENT-REQUIRED` header is read.
+
+## 0.4.1 (2026-11-20)
+
+Only tool calls are ever paid.
+
+### Fixed
+
+- Only `tools/call` requests are paid. A server that answers every request with HTTP 402 was also paid for the MCP event stream on every connect.
+
+## 0.4.0 (2026-11-18)
+
+Pays servers that ask for payment inside a tool result, not only over HTTP 402.
+
+### Added
+
+- Pays x402 requests inside MCP tool results: the official x402 MCP transport (`_meta["x402/payment"]`) and payment links (`{ url, status: 402, challenge }`, same host and https only).
+- Releases publish automatically when the version in `package.json` changes.
+
+## 0.3.0 (2026-11-18)
+
+Never pays without approval, and caps now hold across sessions and parallel calls.
+
+### Added
+
+- `maxDailyUsdt`: a daily cap (default $10) shared by every proxy on the machine, kept in `~/.paidmcp/spend-ledger.json`.
+
+### Security
+
+- Payments at or above `confirmAboveUsdt` are approved through the MCP client's prompt, never silently.
+- Only USDC on Base and, in live mode, USDT0 on Plasma are paid, with the exact scheme, a valid payee and at most 10 minutes of validity.
+- Caps are reserved before signing, so parallel calls cannot exceed them.
+- Endpoints must use https (http only for localhost).
+- `wallet:import` validates the seed phrase, reads it from stdin, and keeps config files at mode 600.
+
+### Upgrade notes
+
+- If your MCP client cannot show approval prompts, payments at or above `confirmAboveUsdt` (default $0.05) are now refused with an explanation. Raise `confirmAboveUsdt` if you want them to go through without a prompt.
+- Endpoints over plain http are refused unless they are on localhost.
+
+## 0.2.0 (2026-05-31)
+
+Test mode by default, spend caps, and two new commands.
+
+### Added
+
+- `networkMode`: new configs start in test mode on Base Sepolia, so trying the client costs nothing. Set `"live"` to pay for real.
+- Spend caps: `maxPerCallUsdt` (default $0.25) and `maxSessionUsdt` (default $5), plus `confirmAboveUsdt` (default $0.05) for payments that should ask first.
+- `wallet:import` to use an existing seed phrase, and `doctor <endpoint>` to check the config and reach an endpoint.
+
+### Changed
+
+- `connect` prints a config that runs `npx paidmcp-client`, instead of a path into a local checkout.
+- Overwriting an existing wallet needs an explicit confirmation, and the old config is backed up first.
+
+## 0.1.0 (2026-05-30)
+
+First release: a local stdio proxy that lets Cursor and Claude Desktop call paid MCP servers over x402.
+
+### Added
+
+- `init` creates a local wallet in `~/.paidmcp/config.json`; `wallet` shows its address and balances.
+- `connect <endpoint>` prints the MCP config to paste into your client; `run <endpoint>` is the proxy that config starts.
+- Pays x402 requests in USDC on Base and USDT0 on Plasma.

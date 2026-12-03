@@ -1,4 +1,5 @@
 import { capsSentence } from "../caps";
+import { clientPaysWith, clientTestnets } from "../chains";
 import type { FaqItem } from "./types";
 
 export const home = {
@@ -44,8 +45,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     question: "Do I need crypto to try it?",
-    answer:
-      "No. The client starts in test mode on Base Sepolia, and listings marked free trial give you free calls there. Switch to live mode when you are ready to pay with USDC on Base or USDT0 on Plasma.",
+    answer: `No. The client starts in test mode on ${clientTestnets()}, and listings marked free trial give you free calls there. Switch to live mode when you are ready to pay with ${clientPaysWith()}.`,
   },
   {
     question: "How do I stop my agent overspending?",

@@ -257,16 +257,75 @@ function paymentRequest(response) {
   return null;
 }
 
+// CAIP-2 networks of the mainnets in chains.json. Testnets are left out:
+// a server in test mode offers them, and they are not listing chains.
+const CHAIN_BY_NETWORK = {
+  "eip155:8453": "base",
+  "eip155:9745": "plasma",
+  "eip155:137": "polygon",
+  "eip155:42161": "arbitrum",
+  "eip155:10": "optimism",
+  "eip155:43114": "avalanche",
+  "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": "solana",
+};
+
 /**
- * A well-formed x402 "exact" EVM payment whose signature is all zeros. It
- * cannot be settled by anyone; it only shows whether the server reads and
- * verifies payments sent the way it asked for them.
+ * Compares the chains a server offers in its payment request with the ones
+ * its listing claims. Informational: it never fails a listing.
+ */
+function chainNotes(mcp, challenge) {
+  const offered = new Set(
+    (challenge?.accepts ?? [])
+      .map((a) => CHAIN_BY_NETWORK[String(a?.network)])
+      .filter(Boolean),
+  );
+  if (offered.size === 0) return [];
+  const notes = [`offers payment on ${[...offered].join(", ")}`];
+  const unlisted = [...offered].filter((id) => !mcp.chains.includes(id));
+  if (unlisted.length > 0) {
+    notes.push(
+      `also accepts ${unlisted.join(", ")}: add to "chains" in the listing`,
+    );
+  }
+  const missing = mcp.chains.filter((id) => !offered.has(id));
+  if (missing.length > 0) {
+    notes.push(`listed but not offered here: ${missing.join(", ")}`);
+  }
+  return notes;
+}
+
+/**
+ * A well-formed x402 "exact" payment that nobody can settle: an EVM
+ * authorization whose signature is all zeros, or, for a server that only
+ * accepts Solana, a transaction of random bytes. It only shows whether the
+ * server reads and verifies payments sent the way it asked for them.
  */
 function invalidPayment(challenge) {
-  const accepted = challenge?.accepts?.find(
-    (a) => a?.scheme === "exact" && String(a?.network).startsWith("eip155:"),
-  );
+  const exact = (prefix) =>
+    challenge?.accepts?.find(
+      (a) => a?.scheme === "exact" && String(a?.network).startsWith(prefix),
+    );
+  const accepted = exact("eip155:") ?? exact("solana:");
   if (!accepted) return null;
+  const evm = String(accepted.network).startsWith("eip155:");
+  if (!evm) {
+    // About the size of a real x402 Solana transfer.
+    const payload = { transaction: randomBytes(420).toString("base64") };
+    return challenge.x402Version === 1
+      ? {
+          x402Version: 1,
+          scheme: accepted.scheme,
+          network: accepted.network,
+          payload,
+        }
+      : {
+          x402Version: challenge.x402Version,
+          resource: challenge.resource,
+          accepted,
+          payload,
+          ...(challenge.extensions ? { extensions: challenge.extensions } : {}),
+        };
+  }
   const now = Math.floor(Date.now() / 1000);
   const authorization = {
     from: "0x000000000000000000000000000000000000dEaD",
@@ -360,7 +419,7 @@ async function sendInvalidPayment(session, toolCall, unpaid, request) {
   if (!payment) {
     return {
       ok: true,
-      note: "payment acceptance not verified (no EVM exact option)",
+      note: "payment acceptance not verified (no EVM or Solana exact option)",
     };
   }
   let before;
@@ -502,6 +561,7 @@ async function checkListing(mcp) {
     if (acceptance.ok) {
       result.notes.push(
         `${liveTools.length} live tools; "${probe.name}" requires payment (${request.style}) and ${acceptance.note}`,
+        ...chainNotes(mcp, request.challenge),
       );
     } else {
       result.notes.push(

@@ -1,12 +1,23 @@
 import chainConfig from "../chains.json";
 
-export type Chain = { id: string; label: string; token: string };
+export type Chain = {
+  id: string;
+  label: string;
+  token: string;
+  /** paidmcp-client pays on this chain. */
+  client: boolean;
+  /** The testnet paidmcp-client uses for this chain in test mode, if any. */
+  testnet?: string;
+};
 
 export const chains: Chain[] = chainConfig.chains;
 
-function joinLabels(labels: string[]): string {
+/** The chains paidmcp-client pays on, in chains.json order. */
+export const clientChains: Chain[] = chains.filter((chain) => chain.client);
+
+export function joinLabels(labels: string[], last = "or"): string {
   if (labels.length <= 1) return labels.join("");
-  return `${labels.slice(0, -1).join(", ")} or ${labels[labels.length - 1]}`;
+  return `${labels.slice(0, -1).join(", ")} ${last} ${labels[labels.length - 1]}`;
 }
 
 /**
@@ -26,4 +37,30 @@ export function paymentOptions(chainIds: string[] | undefined): string {
   return [...byToken]
     .map(([token, labels]) => `${token} on ${joinLabels(labels)}`)
     .join(" · ");
+}
+
+/**
+ * What paidmcp-client pays with, in one phrase:
+ * "USDC on Base, Solana, Polygon, Arbitrum and Optimism, and USDT0 on Plasma".
+ */
+export function clientPaysWith(): string {
+  const byToken = new Map<string, string[]>();
+  for (const chain of clientChains) {
+    byToken.set(chain.token, [
+      ...(byToken.get(chain.token) ?? []),
+      chain.label,
+    ]);
+  }
+  // The groups already contain "and", so they are joined with a comma.
+  return [...byToken]
+    .map(([token, labels]) => `${token} on ${joinLabels(labels, "and")}`)
+    .join(", and ");
+}
+
+/** The testnets of test mode, e.g. "Base Sepolia and Solana devnet". */
+export function clientTestnets(): string {
+  return joinLabels(
+    clientChains.flatMap((chain) => (chain.testnet ? [chain.testnet] : [])),
+    "and",
+  );
 }

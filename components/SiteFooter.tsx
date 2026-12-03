@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { clientFeatures, clientPath } from "@/lib/content/client";
 import { GITHUB } from "@/lib/site";
 
 const groups = [
@@ -10,6 +11,17 @@ const groups = [
       { href: "/connect", label: "Connect and pay" },
       { href: "/build", label: "Build a server" },
       { href: "/submit", label: "Submit a listing" },
+    ],
+  },
+  {
+    label: "paidmcp-client",
+    links: [
+      { href: clientPath(), label: "Overview" },
+      ...clientFeatures.map((feature) => ({
+        href: clientPath(feature.slug),
+        label: feature.menuLabel,
+      })),
+      { href: "/changelog", label: "Changelog" },
     ],
   },
   {
@@ -35,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
       <div className="pm-wrap flex flex-col gap-8 pb-8 pt-12">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
           <div className="flex flex-col gap-2.5">
             <span className="font-head text-lg font-bold">paidmcp</span>
             <p className="max-w-[30ch] text-sm leading-relaxed text-muted">

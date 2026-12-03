@@ -21,6 +21,13 @@ const markdownPages = [
     route: "/md/:guide",
   },
   { page: "/mcp/:id", file: "/mcp/:id.md", route: "/md/mcp/:id" },
+  { page: "/client", file: "/client.md", route: "/md/client" },
+  {
+    page: "/client/:feature",
+    file: "/client/:feature.md",
+    route: "/md/client/:feature",
+  },
+  { page: "/changelog", file: "/changelog.md", route: "/md/changelog" },
 ];
 
 // Agents that ask for Markdown get the Markdown version of the same page.

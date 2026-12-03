@@ -85,3 +85,56 @@ export function OgFrame({
     </div>
   );
 }
+
+/** A share image for a guide-style page: an eyebrow, a big title and a footer line. */
+export function PageImage({
+  label,
+  eyebrow,
+  title,
+  footer,
+}: {
+  label: string;
+  eyebrow: string;
+  title: string;
+  footer: string;
+}) {
+  return (
+    <OgFrame label={label}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        <span
+          style={{
+            fontFamily: "JetBrains Mono",
+            fontSize: 24,
+            color: brand.lime,
+            textTransform: "uppercase",
+            letterSpacing: 2,
+          }}
+        >
+          {eyebrow}
+        </span>
+        <span
+          style={{
+            fontSize: title.length > 48 ? 64 : 76,
+            lineHeight: 1.06,
+            letterSpacing: -3,
+            maxWidth: 1040,
+          }}
+        >
+          {title}
+        </span>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          paddingTop: 26,
+          borderTop: `2px solid ${brand.line}`,
+          fontFamily: "JetBrains Mono",
+          fontSize: 22,
+          color: brand.muted,
+        }}
+      >
+        {footer}
+      </div>
+    </OgFrame>
+  );
+}

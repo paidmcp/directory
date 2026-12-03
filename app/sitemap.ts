@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { clientFeatures, clientPath } from "@/lib/content/client";
 import { mcps } from "@/lib/directory";
 import { mcpPath } from "@/lib/format";
 import { GUIDE_SLUGS, SITE_URL } from "@/lib/site";
@@ -11,6 +12,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
+    ...["", ...clientFeatures.map((feature) => feature.slug)].map((slug) => ({
+      url: `${SITE_URL}${clientPath(slug || undefined)}`,
+      changeFrequency: "monthly" as const,
+      priority: slug ? 0.7 : 0.8,
+    })),
+    {
+      url: `${SITE_URL}/changelog`,
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
     ...mcps.map((mcp) => ({
       url: `${SITE_URL}${mcpPath(mcp.id)}`,
       changeFrequency: "weekly" as const,

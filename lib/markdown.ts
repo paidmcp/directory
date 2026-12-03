@@ -1,6 +1,6 @@
 import "server-only";
 import { CAP_SETTINGS, capsSentence } from "./caps";
-import { paymentOptions } from "./chains";
+import { clientTestnets, paymentOptions } from "./chains";
 import {
   buildGuide,
   buildSteps,
@@ -29,6 +29,16 @@ import {
   submitGuide,
   submitSteps,
 } from "./content/submit";
+import type { ChangelogEntry } from "./changelog";
+import { changelogPage } from "./content/changelog";
+import {
+  clientFeatures,
+  clientHub,
+  clientPath,
+  getClientFeature,
+  type ClientFeature,
+  type FeatureSection,
+} from "./content/client";
 import type { FaqItem, GuideMeta, Step } from "./content/types";
 import { exampleMcps, getMcp, liveMcps, mcps, stats } from "./directory";
 import {
@@ -247,12 +257,102 @@ const guides: Record<string, () => string> = {
     ),
 };
 
+// ---------- paidmcp-client pages ----------
+
+function sectionMarkdown(section: FeatureSection): string {
+  return [
+    `## ${section.heading}`,
+    ...section.paragraphs,
+    ...(section.bullets ? [bullets(section.bullets)] : []),
+    ...(section.table
+      ? [
+          [
+            `| ${section.table.head.join(" | ")} |`,
+            `| ${section.table.head.map(() => "---").join(" | ")} |`,
+            ...section.table.rows.map(
+              (row) =>
+                `| ${row.map((cell) => cell.replace(/\|/g, "\\|")).join(" | ")} |`,
+            ),
+          ].join("\n"),
+        ]
+      : []),
+    ...(section.code ? [fence(section.code, section.lang)] : []),
+    ...(section.link ? [absoluteLink(section.link)] : []),
+  ].join("\n\n");
+}
+
+const featureLinks = () =>
+  bullets(
+    clientFeatures.map(
+      (feature) =>
+        `[${feature.title}](${mdUrl(clientPath(feature.slug))}): ${feature.covers}`,
+    ),
+  );
+
+function clientHubMarkdown(): string {
+  return page(
+    clientHub.title,
+    clientHub.summary,
+    clientHub.lead,
+    sectionMarkdown(clientHub.why),
+    "## Features",
+    featureLinks(),
+    "## Start in test mode",
+    stepsMarkdown(clientHub.start).replace(/^## /gm, "### "),
+    "## Questions",
+    faqMarkdown(clientHub.faq),
+    `Source: ${GITHUB.client}. Release notes: ${mdUrl("/changelog")}`,
+  );
+}
+
+function featureMarkdown(feature: ClientFeature): string {
+  return page(
+    `${feature.title}: ${feature.metaTitle}`,
+    feature.summary,
+    feature.lead,
+    ...feature.sections.map(sectionMarkdown),
+    "## Questions",
+    faqMarkdown(feature.faq),
+    "## Related",
+    bullets(
+      feature.related.flatMap((slug) => {
+        const item = getClientFeature(slug);
+        return item
+          ? [`[${item.title}](${mdUrl(clientPath(item.slug))}): ${item.covers}`]
+          : [];
+      }),
+    ),
+  );
+}
+
+/** /changelog as Markdown. The entries are read by the caller (async). */
+export function changelogMarkdown(entries: ChangelogEntry[]): string {
+  return page(
+    `paidmcp-client ${changelogPage.title.toLowerCase()}`,
+    changelogPage.summary,
+    ...entries.map((entry) =>
+      [
+        `## ${entry.version}${entry.date ? ` (${entry.date})` : ""}`,
+        ...(entry.summary ? [entry.summary] : []),
+        ...entry.sections.map(
+          (section) => `### ${section.title}\n\n${bullets(section.items)}`,
+        ),
+      ].join("\n\n"),
+    ),
+  );
+}
+
 // ---------- routing ----------
 
 /** The Markdown for a path such as [], ["connect"] or ["mcp", "<id>"]. */
 export function markdownFor(slug: string[]): string | null {
   if (slug.length === 0) return homeMarkdown();
   if (slug.length === 1 && slug[0] in guides) return guides[slug[0]]();
+  if (slug.length === 1 && slug[0] === "client") return clientHubMarkdown();
+  if (slug.length === 2 && slug[0] === "client") {
+    const feature = getClientFeature(slug[1]);
+    return feature ? featureMarkdown(feature) : null;
+  }
   if (slug.length === 2 && slug[0] === "mcp") {
     const mcp = getMcp(slug[1]);
     return mcp ? listingMarkdown(mcp) : null;
@@ -265,6 +365,8 @@ export function markdownPaths(): string[][] {
   return [
     [],
     ...GUIDE_SLUGS.map((slug) => [slug]),
+    ["client"],
+    ...clientFeatures.map((feature) => ["client", feature.slug]),
     ...mcps.map((mcp) => ["mcp", mcp.id]),
   ];
 }
@@ -277,10 +379,14 @@ export function llmsTxt(): string {
     SITE_NAME,
     "The open directory of paid MCP servers. Each tool has a price per call in US dollars, and callers pay in stablecoins over x402 (HTTP 402 Payment Required). No signup, no API keys, no subscription.",
     "How a paid call works: the client calls a tool at `<endpoint>/mcp`, the server answers 402 with the amount, token and chain, the client attaches a signed payment and retries, and the result comes back.",
-    `To pay safely, use \`paidmcp-client\`, a local proxy with spend caps: ${capsSentence}. It starts on the Base Sepolia testnet.`,
+    `To pay safely, use \`paidmcp-client\`, a local proxy with spend caps: ${capsSentence}. It starts in test mode on ${clientTestnets()}.`,
     `Every page on ${SITE_URL} has a Markdown version at the same URL plus \`.md\`, and also returns Markdown when the request sends \`Accept: text/markdown\`.`,
     "## Guides",
     guideLinks(),
+    "## paidmcp-client",
+    `[Overview](${mdUrl("/client")}): ${clientHub.summary}`,
+    featureLinks(),
+    `[Changelog](${mdUrl("/changelog")}): ${changelogPage.covers}`,
     listingLists(),
     "## Data",
     bullets([

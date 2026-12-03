@@ -3,37 +3,46 @@
     {
       "id": "base",
       "label": "Base",
-      "token": "USDC"
+      "token": "USDC",
+      "client": true,
+      "testnet": "Base Sepolia"
     },
     {
       "id": "plasma",
       "label": "Plasma",
-      "token": "USDT0"
+      "token": "USDT0",
+      "client": true
     },
     {
       "id": "solana",
       "label": "Solana",
-      "token": "USDC"
+      "token": "USDC",
+      "client": true,
+      "testnet": "Solana devnet"
     },
     {
       "id": "polygon",
       "label": "Polygon",
-      "token": "USDC"
+      "token": "USDC",
+      "client": true
     },
     {
       "id": "arbitrum",
       "label": "Arbitrum",
-      "token": "USDC"
+      "token": "USDC",
+      "client": true
     },
     {
       "id": "optimism",
       "label": "Optimism",
-      "token": "USDC"
+      "token": "USDC",
+      "client": true
     },
     {
       "id": "avalanche",
       "label": "Avalanche",
-      "token": "USDC"
+      "token": "USDC",
+      "client": false
     }
   ]
 }

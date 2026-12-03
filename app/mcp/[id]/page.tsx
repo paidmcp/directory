@@ -12,7 +12,7 @@ import {
 import { CheckList } from "@/components/ui/CheckList";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { PageHero } from "@/components/ui/PageHero";
-import { paymentOptions } from "@/lib/chains";
+import { clientChains, paymentOptions } from "@/lib/chains";
 import { endpointChecks, endpointChecksNote } from "@/lib/content/home";
 import { getMcp, mcps, relatedMcps } from "@/lib/directory";
 import {
@@ -57,6 +57,14 @@ export default async function McpDetailPage({ params }: PageProps) {
 
   const live = isLive(mcp);
   const pay = paymentOptions(mcp.chains);
+  // The chains of this listing that paidmcp-client can pay on.
+  const payable = clientChains
+    .filter((chain) => mcp.chains.includes(chain.id))
+    .map((chain) => chain.id);
+  const payableGuide =
+    payable.length === 1 && payable[0] === "solana"
+      ? "/client/solana"
+      : "/client/chains";
   const facts = [
     { label: "Pay with", value: pay },
     { label: "Price per call", value: priceRange(mcp.tools) },
@@ -119,6 +127,25 @@ export default async function McpDetailPage({ params }: PageProps) {
             </div>
           ))}
         </dl>
+        <p className="text-sm text-muted">
+          {payable.length > 0 ? (
+            <>
+              paidmcp-client pays this server with{" "}
+              {paymentOptions(payable).replaceAll(" · ", " or ")}, inside your
+              spend caps.{" "}
+              <Link href={payableGuide} className="pm-link">
+                Chains and tokens
+              </Link>
+            </>
+          ) : (
+            <>
+              paidmcp-client does not pay on this server&apos;s chains yet.{" "}
+              <Link href="/client/chains" className="pm-link">
+                Supported chains
+              </Link>
+            </>
+          )}
+        </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
           <a href="#connect" className="pm-btn pm-btn-primary">
             Connect this server

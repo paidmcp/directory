@@ -1,14 +1,14 @@
 import { CAPS } from "../caps";
+import { clientPaysWith, clientTestnets } from "../chains";
 import { connectCommand, managedConfig, usd, type Mcp } from "../format";
 import type { FaqItem, GuideMeta, Step } from "./types";
 
 export const connectGuide: GuideMeta & { lead: string } = {
   metaTitle: "Connect and pay: use paid MCP servers with spend caps",
   title: "Connect and pay",
-  summary:
-    "Connect a paid MCP server in four steps. Start free on the Base Sepolia testnet, then pay per call in stablecoins with per-call, session and daily caps.",
+  summary: `Connect a paid MCP server in four steps. Start free on ${clientTestnets()}, then pay per call in USDC or USDT0 with per-call, session and daily caps.`,
   covers: "wallet setup, spend caps, going live",
-  lead: "Four steps from nothing to a paid tool call. Your wallet lives on your machine, and your caps are checked before any payment is signed. Needs Node.js 20 or newer.",
+  lead: "Four steps from nothing to a paid tool call. Your wallet lives on your machine, and your caps are checked before any payment is signed. Needs Node.js 20.18 or newer.",
 };
 
 /** The four steps, worked through with one listing as the example. */
@@ -16,10 +16,11 @@ export function manualSteps(example: Pick<Mcp, "id" | "endpoint">): Step[] {
   return [
     {
       title: "Create a wallet with caps",
-      body: "This writes ~/.paidmcp/config.json with a new seed phrase, Base Sepolia testnet defaults and your spend caps. The second command shows your address and balances.",
+      body: `This writes ~/.paidmcp/config.json with a new seed phrase, test mode on ${clientTestnets()} and your spend caps. The second command shows your EVM and Solana addresses and a balance per chain.`,
       code: "npx paidmcp-client init\nnpx paidmcp-client wallet",
       lang: "bash",
       copy: true,
+      link: { label: "How the wallet works", href: "/client/wallet" },
     },
     {
       title: "Pick a server and connect",
@@ -38,9 +39,10 @@ export function manualSteps(example: Pick<Mcp, "id" | "endpoint">): Step[] {
     },
     {
       title: "Go live when you trust it",
-      body: "Set the mode to live in ~/.paidmcp/config.json and fund the wallet with USDC on Base or USDT0 on Plasma. Your caps stay exactly as you set them.",
+      body: `Set the mode to live in ~/.paidmcp/config.json and fund the wallet with ${clientPaysWith()}. Your caps stay exactly as you set them, on every chain.`,
       code: '"networkMode": "live"',
       lang: "json",
+      link: { label: "Chains and tokens", href: "/client/chains" },
     },
   ];
 }
@@ -76,7 +78,7 @@ export const guardrailNotes = [
   "A payment that needs approval is shown by your MCP client. If the client cannot show prompts, the payment is refused with an explanation. It is never approved silently.",
   "Caps are reserved before a payment is signed, so parallel calls cannot exceed them.",
   "When a limit stops a call, the tool result says which limit it was.",
-  "The client pays only USDC on Base (Base Sepolia in test mode) and, in live mode, USDT0 on Plasma, at their official contract addresses. A server asking for any other token is refused.",
+  `The client pays only ${clientPaysWith()}, at their official contract addresses (${clientTestnets()} in test mode). A server asking for any other token is refused.`,
 ];
 
 /** What the default caps do at each outcome, in one sentence. */
@@ -108,7 +110,6 @@ export const connectFaq: FaqItem[] = [
   },
   {
     question: "Which tokens can the client pay with?",
-    answer:
-      "USDC on Base (Base Sepolia in test mode) and, in live mode, USDT0 on Plasma, at their official contract addresses. A server asking for any other token is refused.",
+    answer: `${clientPaysWith()}, at their official contract addresses. Test mode uses ${clientTestnets()}. A server asking for any other token is refused.`,
   },
 ];

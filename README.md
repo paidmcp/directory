@@ -74,7 +74,7 @@ Listings are stored in `directory.json` and updated via pull requests.
 `pnpm run validate:data` enforces these, and CI runs it on every PR:
 
 - `endpoint` is the HTTPS base URL. Clients connect to `<endpoint>/mcp`, so don't include `/mcp`.
-- `chains` must come from `chains.json` and list only chains your endpoint accepts payment on (max 4). To request a new chain, open a PR that adds it to `chains.json` along with a live listing that uses it.
+- `chains` must come from `chains.json` and list only chains your endpoint accepts payment on (max 4). To request a new chain, open a PR that adds it to `chains.json` along with a live listing that uses it. In `chains.json`, `client` says whether paidmcp-client pays on the chain (set it to `false` for a new one until the client supports it), and `testnet` names the testnet the client uses in test mode. The daily endpoint check reports chains a server offers that its listing leaves out.
 - `tools` lists paid tools only, max 30, with names matching your live `tools/list`. `priceUsdt` is the price per call in US dollars; the token users pay with depends on the chain (see `token` in `chains.json`, e.g. USDC on Base, USDT0 on Plasma).
 - Up to 8 lowercase `tags`. `id` is a lowercase slug.
 - Only the documented fields are accepted. Put maintainer contact in the PR body and your project README.

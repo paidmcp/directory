@@ -40,6 +40,16 @@ for (const [index, chain] of chainConfig.chains.entries()) {
       fail(`chains.json chains[${index}].${field} must be a non-empty string`);
     }
   }
+  // Whether paidmcp-client pays on this chain; the site's copy depends on it.
+  if (typeof chain.client !== "boolean") {
+    fail(`chains.json chains[${index}].client must be true or false`);
+  }
+  if (
+    chain.testnet !== undefined &&
+    (typeof chain.testnet !== "string" || chain.testnet.trim() === "")
+  ) {
+    fail(`chains.json chains[${index}].testnet must be a non-empty string`);
+  }
 }
 const chains = new Set(chainConfig.chains.map((chain) => chain.id));
 if (chains.size !== chainConfig.chains.length) {
