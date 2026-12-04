@@ -553,6 +553,103 @@
       ],
       "tags": ["security", "solidity", "web3", "defi", "video", "ai", "base"],
       "addedAt": "2026-11-27"
+    },
+    {
+      "id": "baseguard402",
+      "name": "BaseGuard402",
+      "tagline": "14 Base x402 v2 USDC APIs: PDF/Web-to-Markdown, domain intel, EU-VAT/KYB, ERC-20 audit & NFT alpha",
+      "description": "Autonomous Base Mainnet x402 v2 microservice suite with 14 pay-per-call USDC tools ($0.01-$0.08, no API keys, zero-settle on 503): SSRF-safe PDF-to-Markdown extractor, domain/TLS/RDAP phishing intel, live EU-VAT (VIES) & FATF/OFAC KYB check, x402 endpoint verifier, Base wallet anti-Sybil score, ERC-20 honeypot & Uniswap V3 audit, web-to-Markdown, SSRF-safe QA audit, Base NFT alpha/valuation, smart-money consensus, Limitless prediction edges, deep research & ad-copy.",
+      "author": "mirkoleesch-ai",
+      "github": "https://github.com/mirkoleesch-ai/baseguard402-mcp",
+      "endpoint": "https://x402.baseguard402.xyz",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "kyb_check",
+          "description": "Live EU-VAT (VIES) verification & FATF/OFAC jurisdiction KYB check",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "x402_verify",
+          "description": "Verify any public x402 endpoint before paying (HTTP 402 headers & discovery)",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "wallet_score",
+          "description": "Base Mainnet on-chain wallet reputation & anti-Sybil score (0-100)",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "token_audit",
+          "description": "Base ERC-20 honeypot bytecode & Uniswap V3 liquidity risk audit",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "url_clean",
+          "description": "Strip HTML, ads & scripts into clean LLM-ready Markdown",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "nft_valuation",
+          "description": "Base NFT fair-minimum valuation & real WETH bid-liquidity oracle",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "nft_alpha",
+          "description": "Live Base NFT arbitrage spreads & undervalued rare-trait listings",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "smart_money",
+          "description": "Verified Base 3-wallet smart-money consensus signals on Base",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "prediction_edge",
+          "description": "Verified Limitless Base prediction-market probability edges",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "deep_research",
+          "description": "Real-time fact-checked technical/DeFi research with source citations",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "qa_audit",
+          "description": "SSRF-safe automated website & JSON-API QA, TLS & security header audit",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "ad_copy",
+          "description": "Compliant launch & advertising copy package (A/B ads, thread, pitch)",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "domain_intel",
+          "description": "SSRF-safe domain trust score (0-100), live TLS cert expiry, MX/SPF/DMARC & RDAP age check",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "pdf_clean",
+          "description": "SSRF-safe public PDF-to-Markdown & metadata extractor (whitepapers, invoices, docs, up to 4 MB)",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "usdc",
+        "security",
+        "defi",
+        "nft",
+        "kyb",
+        "web",
+        "pdf",
+        "ai"
+      ],
+      "addedAt": "2026-11-28"
     }
   ]
 }
