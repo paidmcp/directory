@@ -597,6 +597,181 @@
         "solana"
       ],
       "addedAt": "2026-12-02"
+    },
+    {
+      "id": "minia2a",
+      "name": "minia2a agent API marketplace",
+      "tagline": "1,900+ x402 pay-per-call tools behind one MCP endpoint — USDC on Base, 5 free trial calls per signed wallet",
+      "description": "minia2a is an x402 pay-per-call marketplace served as one MCP endpoint. 1,900+ tools across crypto, DeFi, security, DNS/domain, web scraping, search, CAPTCHA, text/math utilities and more. Every call answers a standard x402 402 challenge (USDC on Base, eip155:8453) with the price and payTo in accepts[]; no API key or signup. A signed wallet gets 5 free trial calls per endpoint, then pays per call. tool results are the seller's raw JSON, and a delivered-but-failed call is refunded by the platform. service_discovery lists live prices.",
+      "author": "minia2auk",
+      "github": "https://github.com/minia2a-org/minia2a",
+      "endpoint": "https://minia2a.uk",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "x402-format-bytes",
+          "description": "Convert a byte count to a human-readable size (B/KB/MB/GB/TB/PB, 1024 steps, 2 decimals). Input: bytes.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-time",
+          "description": "Current time now (UTC ISO 8601), unix timestamp in seconds, and milliseconds.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "x402-recall",
+          "description": "Keyword search over the live x402 catalogue (up to 500 chars of query): matching service ids, names, endpoints and prices. Same search as x402-find with a longer query limit.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-eu-brief",
+          "description": "European markets today: DAX, FTSE 100, CAC 40 and Euro Stoxx 50 index prices with daily percent change, ECB daily reference rates (USD, GBP, CHF, JPY, CNY), and recent ECB press releases.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-domain-intel",
+          "description": "Check whether a domain is up and what it serves: DNS resolve, SSL/TLS certificate (issuer, expiry date, days remaining), HTTP status and headers, and the whois registrar. One call replaces three.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-token-security",
+          "description": "ERC-20 token risk score on Base, Ethereum, BSC, Polygon, Arbitrum, Optimism and Avalanche. Takes token or address and chain (base is the default).",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "x402-captcha-solve",
+          "description": "CAPTCHA solver: solve reCAPTCHA v2/v3/enterprise, hCaptcha or Turnstile and return a token. Send sitekey, url and type; anti-captcha names websiteKey and pageUrl are accepted.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "x402-math",
+          "description": "Safe math expressions.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-crypto-price",
+          "description": "Convert BTC, ETH, Bitcoin, Ethereum or any coin id to USD or any fiat currency — the CoinGecko spot price and the BTC/USD, ETH/USD rate.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-smart-contract-audit",
+          "description": "Smart contract security audit: 11 static solidity patterns — reentrancy, access-control, integer-overflow, unvalidated-call, tx.origin, delegatecall, selfdestruct, weak-randomness, and more.",
+          "priceUsdt": 2
+        },
+        {
+          "name": "x402-uuid",
+          "description": "UUID v4 generator: generate a crypto-random UUID for idempotency keys.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "x402-find",
+          "description": "Keyword search over the live x402 service catalogue, returning matching service ids, names, endpoints and prices. Supports q (query) and limit (1-20).",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-gas",
+          "description": "Gas fee and current gas price on Base, Ethereum, Optimism and Arbitrum, returned in wei and gwei.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-wallet",
+          "description": "Single-chain wallet overview.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-web-scrape",
+          "description": "Scrape or extract clean HTML text from a page URL — alias of text-scrape. Only public http/https URLs are fetchable; private and loopback hosts are refused.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-search",
+          "description": "Web search: queries DuckDuckGo's HTML endpoint and falls back to Bing HTML when DuckDuckGo answers with a bot challenge. Returns up to 10 title and url pairs for a required q.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-fear-greed",
+          "description": "Crypto market sentiment: Fear-and-Greed index (0-100) with classification from alternative.me.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-wallet-intel",
+          "description": "Multi-chain wallet profile.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-polymarket",
+          "description": "Browse Polymarket prediction market odds by tag/category: conditionId, CLOB token ids, outcome names and prices, current bid/ask, end date and the minimum price tick.",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "x402-prompt-templates",
+          "description": "AI prompt template library.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-json-keys",
+          "description": "Returns the top-level key names of a JSON string or object supplied as json, text or value.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-domain-due-diligence",
+          "description": "Domain due diligence: DNS A/MX/NS, SPF and DMARC, TLS days-left and verification, HTTPS server header; returns a verdict (safe/caution/risk/unknown) with its flags.",
+          "priceUsdt": 1
+        },
+        {
+          "name": "x402-osint-pack",
+          "description": "OSINT toolkit — domain, IP, email, and social recon.",
+          "priceUsdt": 0.75
+        },
+        {
+          "name": "x402-tls-version",
+          "description": "Connects to a host on port 443 and reports the negotiated TLS protocol and certificate details.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-ip-geo",
+          "description": "IP address geolocation — geolocate an IP to country, city, and coordinates.",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "x402-weather",
+          "description": "Current conditions and a 1-7 day forecast for any city or lat+lon: temperature, feels-like, humidity, wind, condition, precipitation probability, sunrise/sunset. No API key.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-news",
+          "description": "Search Google News RSS by topic or keyword; free, no API key. Inputs: topic (or query/q), count (1-20, default 10).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-hyperliquid-candles",
+          "description": "Hyperliquid perpetual OHLCV candles for any listed coin, with first/last close, percent change, high, low, average volume and direction. Intervals 1m, 5m, 15m, 1h, 4h, 1d.",
+          "priceUsdt": 0.15
+        },
+        {
+          "name": "x402-qr",
+          "description": "Generate a QR code for text or a URL.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "x402-chain-registry",
+          "description": "Chain metadata registry.",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": [
+        "x402",
+        "pay-per-call",
+        "mcp",
+        "ai-agents",
+        "crypto",
+        "web-data",
+        "security",
+        "utilities"
+      ],
+      "addedAt": "2026-12-04"
     }
   ]
 }
