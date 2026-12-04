@@ -587,7 +587,15 @@
           "priceUsdt": 1.0
         }
       ],
-      "tags": ["security", "solidity", "smart-contracts", "audit", "web3", "base", "solana"],
+      "tags": [
+        "security",
+        "solidity",
+        "smart-contracts",
+        "audit",
+        "web3",
+        "base",
+        "solana"
+      ],
       "addedAt": "2026-12-02"
     }
   ]
