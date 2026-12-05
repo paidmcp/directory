@@ -793,6 +793,32 @@
       ],
       "tags": ["research", "developer-tools", "competitor-intel", "saas"],
       "addedAt": "2026-12-04"
+    },
+    {
+      "id": "x402-hub",
+      "name": "x402 Agent Utility Hub",
+      "tagline": "Document RAG cleaning ($0.02) and Web3 contract safety triage ($0.03) via x402",
+      "description": "Pay-per-call utility MCP and REST hub for autonomous agents: deterministic HTML/filing/markdown cleaning into RAG-ready JSON ($0.02 USDC) and static EVM/Solana contract & approval risk triage ($0.03 USDC) on Base and Solana.",
+      "author": "zjmwqx",
+      "github": "https://github.com/zjmwqx",
+      "endpoint": "https://x402.sicbot.cn",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base", "solana"],
+      "tools": [
+        {
+          "name": "doc_clean_structure",
+          "description": "Clean HTML, filings, or URLs into structured RAG-ready JSON with headings, tables, entities, and content hash",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "contract_safety_triage",
+          "description": "Static EVM and Solana contract, ABI, and calldata risk triage for dangerous approvals, Permit2, and honeypot patterns",
+          "priceUsdt": 0.03
+        }
+      ],
+      "tags": ["rag", "web3", "security", "data-cleaning", "utilities"],
+      "addedAt": "2026-12-04"
     }
   ]
 }
