@@ -584,7 +584,7 @@
         {
           "name": "scan_solidity_full",
           "description": "Full report: every finding with an explanation and fix, PDF and SARIF",
-          "priceUsdt": 1.0
+          "priceUsdt": 1
         }
       ],
       "tags": [
@@ -771,6 +771,27 @@
         "security",
         "utilities"
       ],
+      "addedAt": "2026-12-04"
+    },
+    {
+      "id": "painpoint",
+      "name": "PainPoint Competitor Research",
+      "tagline": "Dated developer-tool complaints and buyer interview dossiers via x402",
+      "description": "Query dated public HN and GitHub developer-tool complaints, switching triggers, and source-linked buyer interview guides. Free preview plus $0.05 USDC deep competitor dossiers on Base and Solana.",
+      "author": "zjmwqx",
+      "github": "https://github.com/zjmwqx",
+      "endpoint": "https://painpoint.sicbot.cn",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base", "solana"],
+      "tools": [
+        {
+          "name": "painpoint_deep_dossier",
+          "description": "Dated public competitor complaints, switching triggers, and source-linked buyer interview guide",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": ["research", "developer-tools", "competitor-intel", "saas"],
       "addedAt": "2026-12-04"
     }
   ]
