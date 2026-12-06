@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
-import { stats } from "@/lib/directory";
+import { liveStats as stats } from "@/lib/directory";
 import { money } from "@/lib/format";
 import { OG_SIZE, OgFrame, ogFonts } from "@/lib/og";
 

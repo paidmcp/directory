@@ -7,6 +7,7 @@ export const home = {
   summary:
     "The open directory of paid MCP servers. Compare per-call prices, connect in one step, and let your AI agent pay in stablecoins over x402. No signup, no API keys.",
   lead: "Find tools priced in cents, connect in one step, and let your agent settle each call in stablecoins over x402. No signup, no API keys, no subscription.",
+  topics: "Topic",
   checked:
     "Every listing answers a real x402 payment check before it appears here, and again every day after.",
 };

@@ -19,7 +19,7 @@ import { clientTestnets, paymentOptions } from "@/lib/chains";
 import { chainCollections, tagCollections } from "@/lib/collections";
 import { collectionCopy } from "@/lib/content/collections";
 import { home, homeFaq, paidCallSteps } from "@/lib/content/home";
-import { listedChains, mcps, stats } from "@/lib/directory";
+import { liveChains, liveMcps, liveStats } from "@/lib/directory";
 import { money, usd } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema, listingIndexSchema, siteSchema } from "@/lib/schema";
@@ -62,12 +62,12 @@ const installOptions = [
 ];
 
 const glance = [
-  { value: stats.servers, label: "servers listed" },
-  { value: stats.tools, label: "paid tools" },
-  { value: money(stats.lowestPrice), label: "lowest price per call" },
+  { value: liveStats.servers, label: "live servers" },
+  { value: liveStats.tools, label: "paid tools" },
+  { value: money(liveStats.lowestPrice), label: "lowest price per call" },
   {
-    value: stats.chains,
-    label: `chains: ${listedChains.map((chain) => chain.label).join(", ")}`,
+    value: liveStats.chains,
+    label: `chains: ${liveChains.map((chain) => chain.label).join(", ")}`,
   },
 ];
 
@@ -102,9 +102,16 @@ const audiences = [
   },
 ];
 
-const cards = mcps.map(toCard);
+// The home page shows live servers only. The PaidMCP examples keep their own
+// pages and their place on the tag and chain pages.
+const cards = liveMcps.map(toCard);
+// The topics with a page of their own that a live server carries.
+const topics = tagCollections
+  .filter((topic) => liveMcps.some((mcp) => mcp.tags.includes(topic.slug)))
+  .map((topic) => ({ id: topic.slug, label: topic.label }));
+const browser = { cards, chains: liveChains, topics };
 // The first two tools of each listing, for the price ticker.
-const ticker = mcps.flatMap((mcp) => mcp.tools.slice(0, 2));
+const ticker = liveMcps.flatMap((mcp) => mcp.tools.slice(0, 2));
 
 function Ticker({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -125,14 +132,14 @@ function Ticker({ hidden = false }: { hidden?: boolean }) {
 }
 
 export default function HomePage() {
-  const example = mcps[0];
+  const example = liveMcps[0];
 
   return (
     <main>
       <JsonLd
         data={[
           ...siteSchema(home.summary),
-          listingIndexSchema(mcps),
+          listingIndexSchema(liveMcps),
           faqSchema(homeFaq),
         ]}
       />
@@ -142,7 +149,7 @@ export default function HomePage() {
         eyebrow={
           <span className="flex items-center gap-2.5">
             <span className="pm-live" aria-hidden="true" />
-            {stats.servers} servers, every endpoint probed daily
+            {liveStats.servers} live servers, every endpoint probed daily
           </span>
         }
         title={
@@ -194,10 +201,8 @@ export default function HomePage() {
 
       <section id="directory" aria-label="Directory" className="pm-section">
         <div className="pm-wrap">
-          <Suspense
-            fallback={<DirectoryFallback cards={cards} chains={listedChains} />}
-          >
-            <DirectoryBrowser cards={cards} chains={listedChains} />
+          <Suspense fallback={<DirectoryFallback {...browser} />}>
+            <DirectoryBrowser {...browser} />
           </Suspense>
           <div className="mt-12 flex flex-col gap-5 border-t border-line pt-10">
             <div className="flex flex-col gap-2">

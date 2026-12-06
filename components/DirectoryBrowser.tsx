@@ -9,22 +9,22 @@ import type { CardData } from "@/lib/card";
 import type { Chain } from "@/lib/chains";
 import { home } from "@/lib/content/home";
 
-type ListingType = "all" | "live" | "example";
-type Filters = { query: string; type: ListingType; chain: string };
+/** A tag several servers share, offered as a filter. */
+export type Topic = { id: string; label: string };
+type Filters = { query: string; topic: string; chain: string };
 
-const noFilters: Filters = { query: "", type: "all", chain: "all" };
+const noFilters: Filters = { query: "", topic: "all", chain: "all" };
 const URL_WRITE_DELAY_MS = 300;
 
-function matchesType(card: CardData, type: ListingType): boolean {
-  return type === "all" || card.live === (type === "live");
-}
-
-function filtersFromParams(params: URLSearchParams, chains: Chain[]): Filters {
-  const type = params.get("type");
+function filtersFromParams(
+  params: URLSearchParams,
+  { chains, topics }: Pick<Props, "chains" | "topics">,
+): Filters {
+  const topic = params.get("topic");
   const chain = params.get("chain");
   return {
     query: params.get("q") ?? "",
-    type: type === "live" || type === "example" ? type : "all",
+    topic: topic && topics.some((item) => item.id === topic) ? topic : "all",
     chain: chain && chains.some((item) => item.id === chain) ? chain : "all",
   };
 }
@@ -32,25 +32,25 @@ function filtersFromParams(params: URLSearchParams, chains: Chain[]): Filters {
 function searchString(filters: Filters): string {
   const params = new URLSearchParams();
   if (filters.query.trim()) params.set("q", filters.query.trim());
-  if (filters.type !== "all") params.set("type", filters.type);
+  if (filters.topic !== "all") params.set("topic", filters.topic);
   if (filters.chain !== "all") params.set("chain", filters.chain);
   return params.toString();
 }
 
-type Props = { cards: CardData[]; chains: Chain[] };
+type Props = { cards: CardData[]; chains: Chain[]; topics: Topic[] };
 
 /**
  * The directory with search and filters. Filters start from the URL, so a
- * shared link such as /?q=json&chain=base opens filtered, and the URL follows
+ * shared link such as /?topic=security&chain=base opens filtered, and the URL follows
  * the filters as they change.
  *
  * Reading the URL makes this part client-rendered, so the page wraps it in
  * <Suspense> with <DirectoryFallback>: the static HTML still holds every card.
  */
-export function DirectoryBrowser({ cards, chains }: Props) {
+export function DirectoryBrowser({ cards, chains, topics }: Props) {
   const params = useSearchParams();
   const [filters, setFilters] = useState(() =>
-    filtersFromParams(params, chains),
+    filtersFromParams(params, { chains, topics }),
   );
 
   // Keep the address bar in step, after typing pauses: browsers rate-limit
@@ -72,6 +72,7 @@ export function DirectoryBrowser({ cards, chains }: Props) {
     <DirectoryView
       cards={cards}
       chains={chains}
+      topics={topics}
       filters={filters}
       onChange={(change) => setFilters((value) => ({ ...value, ...change }))}
     />
@@ -79,13 +80,14 @@ export function DirectoryBrowser({ cards, chains }: Props) {
 }
 
 /** The unfiltered directory, shown in the static HTML and while loading. */
-export function DirectoryFallback({ cards, chains }: Props) {
-  return <DirectoryView cards={cards} chains={chains} filters={noFilters} />;
+export function DirectoryFallback(props: Props) {
+  return <DirectoryView {...props} filters={noFilters} />;
 }
 
 function DirectoryView({
   cards,
   chains,
+  topics,
   filters,
   onChange = () => {},
 }: Props & {
@@ -96,11 +98,9 @@ function DirectoryView({
   const shown = cards.filter(
     (card) =>
       card.searchText.includes(query) &&
-      matchesType(card, filters.type) &&
+      (filters.topic === "all" || card.tags.includes(filters.topic)) &&
       (filters.chain === "all" || card.chains.includes(filters.chain)),
   );
-  const count = (type: ListingType) =>
-    cards.filter((card) => matchesType(card, type)).length;
 
   return (
     <div className="flex flex-col gap-6">
@@ -130,16 +130,6 @@ function DirectoryView({
           />
         </div>
         <ChipGroup
-          label="Listing type"
-          value={filters.type}
-          onChange={(type) => onChange({ type })}
-          options={[
-            { value: "all", label: `All ${count("all")}` },
-            { value: "live", label: `Live ${count("live")}` },
-            { value: "example", label: `Examples ${count("example")}` },
-          ]}
-        />
-        <ChipGroup
           label="Chain"
           value={filters.chain}
           onChange={(chain) => onChange({ chain })}
@@ -149,6 +139,24 @@ function DirectoryView({
           ]}
         />
       </div>
+
+      {topics.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+          <span className="pm-eyebrow text-faint">{home.topics}</span>
+          <ChipGroup
+            label="Topic"
+            value={filters.topic}
+            onChange={(topic) => onChange({ topic })}
+            options={[
+              { value: "all", label: "All" },
+              ...topics.map((topic) => ({
+                value: topic.id,
+                label: topic.label,
+              })),
+            ]}
+          />
+        </div>
+      ) : null}
 
       <div className="pm-stagger grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((card) => (

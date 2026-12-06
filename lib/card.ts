@@ -13,6 +13,7 @@ export type CardData = {
   tagline: string;
   live: boolean;
   chains: string[];
+  tags: string[];
   tools: { name: string; price: string }[];
   /** "+9 more, $0.001 to $0.010 per call" */
   pricing: string;
@@ -34,6 +35,7 @@ export function toCard(mcp: Mcp): CardData {
     tagline: mcp.tagline,
     live: isLive(mcp),
     chains: mcp.chains,
+    tags: mcp.tags,
     tools: mcp.tools.slice(0, SHOWN_TOOLS).map((tool) => ({
       name: tool.name,
       price: money(tool.priceUsdt),
