@@ -4,6 +4,7 @@ import { CAP_SETTINGS } from "./caps";
 import { collections } from "./collections";
 import { clientFeatures } from "./content/client";
 import { homeFaq } from "./content/home";
+import { setupApps } from "./content/setup";
 import { mcps } from "./directory";
 import {
   changelogMarkdown,
@@ -15,12 +16,14 @@ import {
 import { GUIDE_SLUGS, SITE_URL } from "./site";
 
 describe("Markdown pages", () => {
-  it("exist for the home page, every guide, the client pages, every listing and every collection", () => {
+  it("exist for the home page, every guide, the client and setup pages, every listing and every collection", () => {
     expect(markdownPaths()).toHaveLength(
       1 +
         GUIDE_SLUGS.length +
         1 +
         clientFeatures.length +
+        1 +
+        setupApps.length +
         mcps.length +
         collections.length,
     );
@@ -33,6 +36,7 @@ describe("Markdown pages", () => {
     expect(markdownFor(["nope"])).toBeNull();
     expect(markdownFor(["mcp", "nope"])).toBeNull();
     expect(markdownFor(["client", "nope"])).toBeNull();
+    expect(markdownFor(["setup", "nope"])).toBeNull();
     expect(markdownFor(["tag", "nope"])).toBeNull();
     expect(markdownFor(["chain", "nope"])).toBeNull();
   });
@@ -103,6 +107,9 @@ describe("llms.txt", () => {
     }
     for (const feature of clientFeatures) {
       expect(text).toContain(`(${SITE_URL}/client/${feature.slug}.md)`);
+    }
+    for (const app of setupApps) {
+      expect(text).toContain(`(${SITE_URL}/setup/${app.slug}.md)`);
     }
     expect(text).toContain(`(${SITE_URL}/changelog.md)`);
     for (const collection of collections) {

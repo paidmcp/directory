@@ -28,7 +28,10 @@ export function manualSteps(example: Pick<Mcp, "id" | "endpoint">): Step[] {
       code: connectCommand(example),
       lang: "bash",
       copy: true,
-      link: { label: "Browse the directory", href: "/#directory" },
+      link: {
+        label: "Or add every listed server with one entry",
+        href: "/client/directory-mode",
+      },
     },
     {
       title: "Paste the config and call a tool",
@@ -36,10 +39,7 @@ export function manualSteps(example: Pick<Mcp, "id" | "endpoint">): Step[] {
       code: managedConfig(example),
       lang: "json",
       copy: true,
-      link: {
-        label: "Or add every listed server with one entry",
-        href: "/client/directory-mode",
-      },
+      link: { label: "Exact steps for your app", href: "/setup" },
     },
     {
       title: "Go live when you trust it",

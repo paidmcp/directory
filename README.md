@@ -30,6 +30,7 @@ The homepage lists live listings first and lets visitors filter by type.
 - Markdown versions of every page at the same URL plus `.md` (`/index.md`, `/connect.md`, `/build.md`, `/pricing.md`, `/submit.md`, `/mcp/<id>.md`, `/tag/<tag>.md`, `/chain/<chain>.md`). The page URL itself also answers in Markdown when the request sends `Accept: text/markdown`. Each HTML page advertises its Markdown version with `<link rel="alternate" type="text/markdown">`, and each Markdown response points back with a canonical `Link` header and is marked `noindex`, so search engines index the HTML page only.
 - `/directory.json`: the listings and chain table as JSON (CORS open)
 - `/pricing`: what the listed tools cost, worked out from `directory.json` at build time: price bands against the client's default caps, the median per topic, and how to price a tool
+- `/setup` and `/setup/<app>`: how to add paidmcp-client to one MCP app (Claude Desktop, Claude Code, VS Code, Codex). The facts per app are in `lib/content/setup.ts`, each with a link to the app's own documentation
 - `/tag/<tag>` and `/chain/<chain>`: the listings that share a tag or accept payment on a chain. A tag gets a page once three listings use it; nothing needs adding by hand.
 - `/feed.xml`: an Atom feed of the listings, newest first (`/changelog.xml` is the feed of client releases)
 - `/badge/<id>.svg`: a badge with a listing's lowest price per call, for the server's README

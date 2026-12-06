@@ -62,6 +62,13 @@ import {
   type ClientFeature,
   type FeatureSection,
 } from "./content/client";
+import {
+  getSetupApp,
+  setupApps,
+  setupHub,
+  setupPath,
+  type SetupApp,
+} from "./content/setup";
 import type { FaqItem, GuideMeta, Step } from "./content/types";
 import { exampleMcps, getMcp, liveMcps, mcps, stats } from "./directory";
 import {
@@ -457,6 +464,42 @@ function featureMarkdown(feature: ClientFeature): string {
   );
 }
 
+// ---------- setup pages ----------
+
+const setupLinks = () =>
+  bullets(
+    setupApps.map(
+      (app) => `[${app.name}](${mdUrl(setupPath(app.slug))}): ${app.covers}`,
+    ),
+  );
+
+function setupHubMarkdown(): string {
+  return page(
+    setupHub.title,
+    setupHub.summary,
+    setupHub.lead,
+    setupLinks(),
+    `Any other MCP client: ${mdUrl("/connect")}`,
+  );
+}
+
+function setupMarkdown(app: SetupApp): string {
+  return page(
+    app.title,
+    app.summary,
+    app.lead,
+    ...app.sections.map(sectionMarkdown),
+    "## Questions",
+    faqMarkdown(app.faq),
+    "## Other apps",
+    bullets(
+      setupApps
+        .filter((other) => other.slug !== app.slug)
+        .map((other) => `[${other.name}](${mdUrl(setupPath(other.slug))})`),
+    ),
+  );
+}
+
 /** /changelog as Markdown. The entries are read by the caller (async). */
 export function changelogMarkdown(entries: ChangelogEntry[]): string {
   return page(
@@ -485,6 +528,11 @@ export function markdownFor(slug: string[]): string | null {
     const feature = getClientFeature(slug[1]);
     return feature ? featureMarkdown(feature) : null;
   }
+  if (slug.length === 1 && slug[0] === "setup") return setupHubMarkdown();
+  if (slug.length === 2 && slug[0] === "setup") {
+    const app = getSetupApp(slug[1]);
+    return app ? setupMarkdown(app) : null;
+  }
   if (slug.length === 2 && slug[0] === "mcp") {
     const mcp = getMcp(slug[1]);
     return mcp ? listingMarkdown(mcp) : null;
@@ -503,6 +551,8 @@ export function markdownPaths(): string[][] {
     ...GUIDE_SLUGS.map((slug) => [slug]),
     ["client"],
     ...clientFeatures.map((feature) => ["client", feature.slug]),
+    ["setup"],
+    ...setupApps.map((app) => ["setup", app.slug]),
     ...mcps.map((mcp) => ["mcp", mcp.id]),
     ...collections.map((collection) => [collection.kind, collection.slug]),
   ];
@@ -520,6 +570,8 @@ export function llmsTxt(): string {
     `Every page on ${SITE_URL} has a Markdown version at the same URL plus \`.md\`, and also returns Markdown when the request sends \`Accept: text/markdown\`.`,
     "## Guides",
     guideLinks(),
+    "## Setup by app",
+    setupLinks(),
     "## paidmcp-client",
     `[Overview](${mdUrl("/client")}): ${clientHub.summary}`,
     featureLinks(),

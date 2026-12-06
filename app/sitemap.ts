@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { collections } from "@/lib/collections";
 import { clientFeatures, clientPath } from "@/lib/content/client";
+import { setupApps, setupPath } from "@/lib/content/setup";
 import { mcps } from "@/lib/directory";
 import { mcpPath } from "@/lib/format";
 import { GUIDE_SLUGS, SITE_URL } from "@/lib/site";
@@ -17,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${clientPath(slug || undefined)}`,
       changeFrequency: "monthly" as const,
       priority: slug ? 0.7 : 0.8,
+    })),
+    ...[undefined, ...setupApps.map((app) => app.slug)].map((slug) => ({
+      url: `${SITE_URL}${setupPath(slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: slug ? 0.6 : 0.7,
     })),
     {
       url: `${SITE_URL}/changelog`,

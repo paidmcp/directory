@@ -9,6 +9,7 @@ const groups = [
     links: [
       { href: "/", label: "Browse servers" },
       { href: "/connect", label: "Connect and pay" },
+      { href: "/setup", label: "Setup by app" },
       { href: "/build", label: "Build a server" },
       { href: "/pricing", label: "What tools cost" },
       { href: "/submit", label: "Submit a listing" },
