@@ -70,6 +70,8 @@ export const templateHandles = [
   "If a paid tool fails, the payment is not settled, so the caller is not charged.",
   "A payment signature can only be used by one request at a time.",
   "One endpoint answers MCP revision 2026-07-28 and the older revisions, with no sessions to keep.",
+  "One setting each adds USDC on Solana, Polygon or Arbitrum next to Base and Plasma. They are off until you turn them on.",
+  "One setting sends x402 Bazaar discovery data with each payment request, so a facilitator that keeps a catalog can list your tools.",
   "Free trial calls per client: 10 by default in test mode, 0 in live mode.",
   "Every paid and trial call is logged to SQLite. See the latest with npm run calls:recent.",
   "Payment-enforcement tests run with no chain and no network: npm test.",
