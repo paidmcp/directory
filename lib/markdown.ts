@@ -85,6 +85,11 @@ import {
   type Mcp,
 } from "./format";
 import { draftListing, exampleForm } from "./listing";
+import {
+  statelessFaq,
+  statelessGuide,
+  statelessSections,
+} from "./content/stateless";
 import { survey, topicPrices } from "./pricing";
 import {
   EXAMPLE_LISTING_ID,
@@ -249,6 +254,7 @@ const guideMeta: Record<string, GuideMeta> = {
   connect: connectGuide,
   build: buildGuide,
   pricing: pricingGuide,
+  "stateless-mcp": statelessGuide,
   submit: submitGuide,
 };
 
@@ -321,6 +327,16 @@ const guides: Record<string, () => string> = {
       `When your server is running, list it: ${mdUrl("/submit")}`,
     );
   },
+
+  "stateless-mcp": () =>
+    page(
+      statelessGuide.metaTitle,
+      statelessGuide.summary,
+      statelessGuide.lead,
+      ...statelessSections.map(sectionMarkdown),
+      "## Questions",
+      faqMarkdown(statelessFaq),
+    ),
 
   pricing: () =>
     page(

@@ -12,6 +12,7 @@ const groups = [
       { href: "/setup", label: "Setup by app" },
       { href: "/build", label: "Build a server" },
       { href: "/pricing", label: "What tools cost" },
+      { href: "/stateless-mcp", label: "Stateless MCP" },
       { href: "/submit", label: "Submit a listing" },
     ],
   },

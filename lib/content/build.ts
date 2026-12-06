@@ -69,6 +69,7 @@ export const templateHandles = [
   "Unknown tools and invalid arguments are rejected before any tool code runs, and are never charged.",
   "If a paid tool fails, the payment is not settled, so the caller is not charged.",
   "A payment signature can only be used by one request at a time.",
+  "One endpoint answers MCP revision 2026-07-28 and the older revisions, with no sessions to keep.",
   "Free trial calls per client: 10 by default in test mode, 0 in live mode.",
   "Every paid and trial call is logged to SQLite. See the latest with npm run calls:recent.",
   "Payment-enforcement tests run with no chain and no network: npm test.",
