@@ -24,6 +24,7 @@ const groups = [
         href: clientPath(feature.slug),
         label: feature.menuLabel,
       })),
+      { href: "/compare", label: "Compared with others" },
       { href: "/changelog", label: "Changelog" },
     ],
   },

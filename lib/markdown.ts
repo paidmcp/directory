@@ -90,6 +90,7 @@ import {
   statelessGuide,
   statelessSections,
 } from "./content/stateless";
+import { compareFaq, compareGuide, compareSections } from "./content/compare";
 import { survey, topicPrices } from "./pricing";
 import {
   EXAMPLE_LISTING_ID,
@@ -255,6 +256,7 @@ const guideMeta: Record<string, GuideMeta> = {
   build: buildGuide,
   pricing: pricingGuide,
   "stateless-mcp": statelessGuide,
+  compare: compareGuide,
   submit: submitGuide,
 };
 
@@ -336,6 +338,16 @@ const guides: Record<string, () => string> = {
       ...statelessSections.map(sectionMarkdown),
       "## Questions",
       faqMarkdown(statelessFaq),
+    ),
+
+  compare: () =>
+    page(
+      compareGuide.metaTitle,
+      compareGuide.summary,
+      compareGuide.lead,
+      ...compareSections.map(sectionMarkdown),
+      "## Questions",
+      faqMarkdown(compareFaq),
     ),
 
   pricing: () =>
