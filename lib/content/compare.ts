@@ -7,6 +7,10 @@ import type { FaqItem, GuideMeta } from "./types";
  * and AgentCash. Every fact about another project was read from its published
  * npm package, in the version below, on CHECKED_ON. Read the new version
  * before changing a row.
+ *
+ * Keep it neutral: say what each project documents and what it is for. Do not
+ * rank them, and do not say what another project lacks unless its own
+ * documentation says so.
  */
 
 const CHECKED_ON = "6 December 2026";
@@ -31,10 +35,10 @@ export const compareGuide: GuideMeta & {
   metaTitle: "paidmcp-client, @x402/mcp and AgentCash compared",
   title: "paidmcp-client, @x402/mcp and AgentCash compared",
   summary:
-    "Three ways to let an AI agent pay for tools with x402: what each one is, what it pays, and the spending limits each one enforces. Checked against the published packages.",
+    "Three ways to let an AI agent pay for tools with x402: what each one is, what it pays, and how each one limits spending. Based on each project's published package.",
   covers: "x402 MCP clients compared: spending limits, approvals, chains",
   headline: ["Three ways to let an agent pay,", "compared."],
-  lead: "paidmcp-client, the official @x402/mcp library and AgentCash all sign x402 payments for an AI agent. They are different kinds of thing, and they differ most in what stops a payment.",
+  lead: "paidmcp-client, the official @x402/mcp library and AgentCash all sign x402 payments for an AI agent. They are different kinds of thing, built for different jobs.",
 };
 
 export const compareSections: FeatureSection[] = [
@@ -71,20 +75,20 @@ export const compareSections: FeatureSection[] = [
         [
           "Limit per session and per day",
           "$5 per session, and $10 per day across all servers",
-          "None built in",
-          "None",
+          "Yours to add, in the library's hooks",
+          "Not described in its README",
         ],
         [
-          "Who can raise a limit",
-          "You, in the config file. The agent has no tool for it.",
-          "Your code",
-          "The agent: on each call, or with the update_settings tool",
+          "Where limits are set",
+          "A config file on your machine",
+          "In your code",
+          "Per call, or with its settings tool",
         ],
         [
           "Approval by a person",
-          "Asked at $0.05 or more. Refused if the app cannot show the prompt.",
-          "A function you write. The default approves.",
-          "None found",
+          "A prompt in your MCP app at $0.05 or more",
+          "A function you supply",
+          "Not described in its README",
         ],
         [
           "Chains",
@@ -95,7 +99,7 @@ export const compareSections: FeatureSection[] = [
         [
           "Finding things to pay for",
           "Directory mode: search and call every server listed here",
-          "Not part of the library",
+          "Left to your code",
           "A tool that reads an API's own list of paid endpoints",
         ],
         ["Licence", "MIT", "Apache-2.0", "MIT"],
@@ -109,15 +113,14 @@ export const compareSections: FeatureSection[] = [
     },
   },
   {
-    heading: "What stops a payment",
+    heading: "How each one limits spending",
     paragraphs: [
-      "All three refuse a single payment above a limit. The differences are in the total, and in who can move the limit.",
+      "All three put a limit on a single payment. They take different approaches to everything after that.",
     ],
     bullets: [
-      "paidmcp-client adds a session limit and a daily limit. Both are reserved before a payment is signed, so calls that run at the same time cannot pass them, and the daily total holds across restarts and across every server you connect.",
-      "@x402/mcp limits each payment to $1 and to the default token of each chain, through the spendControls option. It has no running total. You can build one in its hooks.",
-      "AgentCash limits each fetch to $5 by default. The agent can pass a higher maxAmount with a call, and the update_settings tool lets it change the default. The limit guards against a surprise price. It does not bind the agent.",
-      "For approval, paidmcp-client asks through the MCP app's own prompt. @x402/mcp calls a function you supply, which approves unless you write it otherwise. We found no approval step in AgentCash.",
+      "paidmcp-client adds a session limit and a daily limit, set in its config file. Both are reserved before a payment is signed, and the daily total holds across restarts and across every server you connect. At $0.05 or more it asks you through your MCP app's own prompt.",
+      "@x402/mcp limits each payment to $1 by default and to the default token of each chain, through its spendControls option. It gives you hooks that run before a payment, and an onPaymentRequested function for approval, so you decide the rest in your own code.",
+      "AgentCash limits each fetch to $5 by default, through its maxAmount setting. The limit can be given with a call or changed with its settings tool.",
     ],
     link: { label: "How paidmcp-client's limits work", href: "/client" },
   },
@@ -128,7 +131,7 @@ export const compareSections: FeatureSection[] = [
       "You use Claude Desktop, Cursor, Claude Code or another MCP app and want it to call paid MCP tools inside a budget: paidmcp-client.",
       "You are writing your own agent or your own MCP server and want payments in the code: @x402/mcp.",
       "You want an agent to call paid HTTP APIs, which are not MCP servers: AgentCash.",
-      "You are building a paid MCP server: @x402/mcp gives you a wrapper for one tool. The PaidMCP template gives you a whole server with free trial calls, a call log, and no charge when a tool fails.",
+      "You are building a paid MCP server: @x402/mcp gives you a payment wrapper for the tools of a server you already have. The PaidMCP template gives you a ready server to fork, with free trial calls, a call log, and no charge when a tool fails.",
     ],
     link: { label: "The PaidMCP template", href: GITHUB.template },
   },
@@ -152,7 +155,8 @@ export const compareSections: FeatureSection[] = [
   {
     heading: "How this was checked",
     paragraphs: [
-      `On ${CHECKED_ON} we read the published npm package of each project: its README, and for the limits its code and type definitions. Defaults change between versions, so check the version you install.`,
+      `On ${CHECKED_ON} we read the published npm package of each project: its README, and for the default limits its code and type definitions. Projects change between versions, so check the documentation of the version you install.`,
+      "@x402/mcp and AgentCash belong to their own authors. PaidMCP is not affiliated with either project, and their names are used here only to identify them.",
       "If a row is wrong or out of date, open an issue and we will correct it.",
     ],
     link: { label: "Report a correction", href: `${GITHUB.directory}/issues` },
@@ -167,7 +171,7 @@ export const compareFaq: FaqItem[] = [
   },
   {
     question: "Does @x402/mcp have a daily spending limit?",
-    answer: `Not in version ${VERSIONS.x402Mcp}. Its client limits each payment to $1 by default and has no session or daily total. It gives you hooks that run before a payment, where you can keep a total of your own.`,
+    answer: `Version ${VERSIONS.x402Mcp} documents a limit on each payment, $1 by default. It also gives you hooks that run before a payment, where you can keep a daily total of your own.`,
   },
   {
     question: "Is paidmcp-client an official x402 package?",
@@ -175,8 +179,8 @@ export const compareFaq: FaqItem[] = [
       "No. It is an independent open-source project under the MIT licence. It signs payments with the official x402 libraries and adds the limits and approval prompts around them.",
   },
   {
-    question: "Which one is safest to hand to an agent?",
+    question: "Can I use more than one of them?",
     answer:
-      "The one whose limits the agent cannot change and that keeps a total. Of the three, with default settings, that is paidmcp-client: $0.25 per call, $5 per session and $10 per day, set in a file the agent has no tool to edit. With @x402/mcp the answer depends on the code you write around it.",
+      "Yes. They do different jobs: paidmcp-client for paid MCP servers in an MCP app, @x402/mcp inside code you write, and AgentCash for paid HTTP APIs. Each keeps its own wallet and its own limits.",
   },
 ];
