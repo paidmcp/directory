@@ -80,8 +80,8 @@ export default function SubmitPage() {
               {afterMerge}
             </p>
           </div>
-          <div className="pm-card flex flex-col gap-5 p-7 lg:col-span-2">
-            <div className="flex flex-col gap-2">
+          <div className="pm-card flex flex-col gap-4 p-7 lg:col-span-2">
+            <div className="flex flex-col gap-1.5">
               <h2 className="pm-h3 text-xl">{listingBadgeCopy.heading}</h2>
               <p className="max-w-[70ch] text-15 text-muted">
                 {listingBadgeCopy.body}

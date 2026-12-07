@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
+import { ChipGroup } from "@/components/ui/ChipGroup";
 import {
   BADGE_SIZES,
   type BadgeSize,
@@ -17,54 +18,16 @@ const THEMES = ["dark", "light", "lime", "outline", "auto"] as const;
 type ThemeChoice = (typeof THEMES)[number];
 const PAGES = ["light", "dark"] as const;
 type Page = (typeof PAGES)[number];
+const FORMATS = ["html", "markdown"] as const;
+type Format = (typeof FORMATS)[number];
 
-function Choice<T extends string>({
-  legend,
-  options,
-  value,
-  onChange,
-}: {
-  legend: string;
-  options: readonly { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
+function Control({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <fieldset className="flex min-w-0 flex-col">
-      <legend className="mb-2 text-13 font-medium text-muted">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            className="pm-chip"
-            aria-pressed={option.value === value}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-function Snippet({
-  label,
-  code,
-  copyLabel,
-}: {
-  label: string;
-  code: string;
-  copyLabel: string;
-}) {
-  return (
-    <div className="flex min-w-0 flex-col gap-2.5">
-      <h3 className="text-13 font-medium text-muted">{label}</h3>
-      <pre className="pm-code grow whitespace-pre-wrap break-all">{code}</pre>
-      <div>
-        <CopyButton text={code} label={copyLabel} />
-      </div>
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <span className="font-mono text-[0.6875rem] tracking-wider text-faint uppercase">
+        {label}
+      </span>
+      {children}
     </div>
   );
 }
@@ -85,49 +48,63 @@ export function BadgePicker({
   const [size, setSize] = useState<BadgeSize>("standard");
   const [choice, setChoice] = useState<ThemeChoice>("dark");
   const [page, setPage] = useState<Page>("light");
+  const [format, setFormat] = useState<Format>("html");
 
   const theme: BadgeTheme =
     choice === "outline" && page === "dark" ? "outline-dark" : choice;
   const style = { size, theme };
+  const code =
+    format === "html"
+      ? badgeHtml(snippetId, style)
+      : badgeMarkdown(snippetId, style);
   const note = [copy.sizes[size].note, copy.themes[choice].note]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <div className="flex flex-wrap gap-x-8 gap-y-4">
-        <Choice
-          legend={copy.size}
-          options={BADGE_SIZES.map((value) => ({
-            value,
-            label: copy.sizes[value].label,
-          }))}
-          value={size}
-          onChange={setSize}
-        />
-        <Choice
-          legend={copy.theme}
-          options={THEMES.map((value) => ({
-            value,
-            label: copy.themes[value].label,
-          }))}
-          value={choice}
-          onChange={setChoice}
-        />
-        <Choice
-          legend={copy.page}
-          options={PAGES.map((value) => ({
-            value,
-            label: copy.pages[value],
-          }))}
-          value={page}
-          onChange={setPage}
-        />
-      </div>
+    <div className="flex min-w-0 flex-col gap-2.5">
+      <div className="overflow-hidden rounded-xl border border-line">
+        <div className="flex flex-wrap gap-x-5 gap-y-3 px-3.5 py-3">
+          <Control label={copy.size}>
+            <ChipGroup
+              variant="segmented"
+              label={copy.size}
+              options={BADGE_SIZES.map((value) => ({
+                value,
+                label: copy.sizes[value].label,
+              }))}
+              value={size}
+              onChange={setSize}
+            />
+          </Control>
+          <Control label={copy.theme}>
+            <ChipGroup
+              variant="segmented"
+              label={copy.theme}
+              options={THEMES.map((value) => ({
+                value,
+                label: copy.themes[value].label,
+              }))}
+              value={choice}
+              onChange={setChoice}
+            />
+          </Control>
+          <Control label={copy.page}>
+            <ChipGroup
+              variant="segmented"
+              label={copy.page}
+              options={PAGES.map((value) => ({
+                value,
+                label: copy.pages[value],
+              }))}
+              value={page}
+              onChange={setPage}
+            />
+          </Control>
+        </div>
 
-      <figure className="m-0 flex flex-col gap-2.5">
         <div
-          className="flex min-h-27 items-center justify-center rounded-xl border border-line p-5"
+          className="flex min-h-25 items-center justify-center border-y border-line px-4 py-5"
           style={{
             background: page === "dark" ? brand.darkBg : brand.lightBg,
           }}
@@ -140,23 +117,27 @@ export function BadgePicker({
             style={{ maxWidth: "100%", height: "auto" }}
           />
         </div>
-        <figcaption className="text-13 text-muted" aria-live="polite">
-          {note}
-        </figcaption>
-      </figure>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <Snippet
-          label={copy.forWebsite}
-          code={badgeHtml(snippetId, style)}
-          copyLabel={copy.copyHtml}
-        />
-        <Snippet
-          label={copy.forReadme}
-          code={badgeMarkdown(snippetId, style)}
-          copyLabel={copy.copyMarkdown}
-        />
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+          <ChipGroup
+            variant="segmented"
+            label={copy.format}
+            options={FORMATS.map((value) => ({
+              value,
+              label: copy.formats[value],
+            }))}
+            value={format}
+            onChange={setFormat}
+          />
+          <CopyButton key={code} text={code} label={copy.copy} />
+        </div>
+        <pre className="m-0 overflow-x-auto border-t border-line bg-surface-2 px-4 py-3.5 font-mono text-xs leading-relaxed">
+          {code}
+        </pre>
       </div>
+      <p className="text-13 text-muted" aria-live="polite">
+        {note}
+      </p>
     </div>
   );
 }

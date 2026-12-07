@@ -209,7 +209,7 @@ export default async function McpDetailPage({ params }: PageProps) {
                 />
               </div>
 
-              <div className="pm-card flex flex-col gap-5 p-6">
+              <div className="pm-card flex flex-col gap-4 p-6">
                 <div className="flex flex-col gap-1.5">
                   <h2 className="pm-h3 text-xl">{listingBadgeCopy.heading}</h2>
                   <p className="text-sm text-muted">

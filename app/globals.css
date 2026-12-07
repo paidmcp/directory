@@ -407,6 +407,52 @@ html {
     color: var(--bg);
   }
 
+  /* A compact pick-one control: the options share one bordered box. */
+  .pm-seg {
+    display: inline-flex;
+    gap: 2px;
+    max-width: 100%;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    overflow-x: auto;
+  }
+
+  .pm-seg-btn {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.78125rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .pm-seg-btn:hover {
+    color: var(--text);
+  }
+
+  .pm-seg-btn[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--line-2);
+  }
+
+  /* Taller under a finger than under a mouse pointer. */
+  @media (pointer: coarse) {
+    .pm-seg-btn {
+      min-height: 36px;
+    }
+  }
+
   .pm-tchip {
     position: relative;
     min-height: 30px;

@@ -19,13 +19,24 @@ export function ChipGroup<T extends string | number>({
   options: Option<T>[];
   value: T;
   onChange: (value: T) => void;
-  /** "terminal" chips sit on the always-dark terminal surface. */
-  variant?: "page" | "terminal";
+  /**
+   * "terminal" chips sit on the always-dark terminal surface. "segmented" is
+   * the compact form: the options share one box.
+   */
+  variant?: "page" | "terminal" | "segmented";
   mono?: boolean;
 }) {
-  const chip = variant === "terminal" ? "pm-tchip" : "pm-chip";
+  const chip = {
+    page: "pm-chip",
+    terminal: "pm-tchip",
+    segmented: "pm-seg-btn",
+  }[variant];
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    <div
+      role="group"
+      aria-label={label}
+      className={variant === "segmented" ? "pm-seg" : "flex flex-wrap gap-2"}
+    >
       {options.map((option) => (
         <button
           key={option.value}

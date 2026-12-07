@@ -77,11 +77,11 @@ export const afterMerge =
 
 /** The badge every listing gets, at /badge/<id>.svg. */
 export const listingBadgeCopy = {
-  heading: "Show the listing on your website or README",
-  body: "Every listing has a badge with its lowest price per call. It follows the prices in directory.json, and it links readers to your listing. Pick a size and a theme to match your page, then copy the code.",
+  heading: "Badge for your website or README",
+  body: "Every listing has a badge with its lowest price per call. It follows the prices in directory.json and links readers to your listing.",
   /** On a listing page, where the code carries that listing's id. */
   maintainer:
-    "Maintain this server? Pick a size and a theme to match your page, then copy the code. The badge shows your lowest price and links here.",
+    "Maintain this server? The badge shows your lowest price and links to this page.",
   markdown: badgeMarkdown("<your-id>"),
   html: badgeHtml("<your-id>", { size: "standard" }),
   options:
@@ -90,13 +90,13 @@ export const listingBadgeCopy = {
   sizes: {
     compact: {
       label: "Compact",
-      note: "20 px tall. Sits in a row of README badges.",
+      note: "20 px tall, for a row of README badges.",
     },
     standard: {
       label: "Standard",
-      note: "40 px tall. For a footer or a header.",
+      note: "40 px tall, for a footer or header.",
     },
-    card: { label: "Card", note: "60 px tall. For a pricing or docs page." },
+    card: { label: "Card", note: "60 px tall, for a pricing or docs page." },
   },
   theme: "Theme",
   themes: {
@@ -109,14 +109,15 @@ export const listingBadgeCopy = {
     },
     auto: {
       label: "Auto",
-      note: "Auto shows the light badge or the dark one to match each visitor's system setting.",
+      note: "Auto follows each visitor's light or dark system setting.",
     },
   },
-  page: "Your page is",
+  page: "Your page",
   pages: { light: "Light", dark: "Dark" },
-  preview: "Preview",
+  preview: "Badge preview",
+  format: "Code format",
+  formats: { html: "HTML", markdown: "Markdown" },
   forWebsite: "For a website (HTML)",
   forReadme: "For a README (Markdown)",
-  copyHtml: "Copy HTML",
-  copyMarkdown: "Copy Markdown",
+  copy: "Copy",
 };
