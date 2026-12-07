@@ -905,6 +905,27 @@
       ],
       "tags": ["base", "x402", "security", "defi", "nft", "kyb", "pdf", "ai"],
       "addedAt": "2026-11-28"
+    },
+    {
+      "id": "veritas-polytope-oracle",
+      "name": "Veritas Polytope & Oracle Shield",
+      "tagline": "Exact rational polytope Farkas arbitrage, S2-27 ambiguity shield & ZK R1CS twin-witness",
+      "description": "Exact-Fraction Farkas Simplex arbitrage verifier over prediction-market polytopes, UMA/cross-venue clause ambiguity risk scorer, and finite-field R1CS underconstraint twin-witness prover settled on Base USDC via x402.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/veritas-axiom-oracle",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/veritas_polytope_oracle_arb_shield_pro",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "veritas_polytope_oracle_arb_shield_pro",
+          "description": "Farkas rational polytope arb LP, Bregman projection, S2-27 clause shield & ZK twin-witness",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": ["base", "x402", "arbitrage", "defi", "zk", "prediction-markets"],
+      "addedAt": "2026-12-07"
     }
   ]
 }
