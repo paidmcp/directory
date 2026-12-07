@@ -432,7 +432,11 @@ const guides: Record<string, () => string> = {
       afterMerge,
       `## ${listingBadgeCopy.heading}`,
       listingBadgeCopy.body,
+      listingBadgeCopy.forReadme,
       fence(listingBadgeCopy.markdown, "text"),
+      listingBadgeCopy.forWebsite,
+      fence(listingBadgeCopy.html, "html"),
+      listingBadgeCopy.options,
     ),
 };
 

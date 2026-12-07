@@ -1,4 +1,4 @@
-import { badgeMarkdown } from "../badge";
+import { badgeHtml, badgeMarkdown } from "../badge-style";
 import { LIMITS } from "../listing-rules.mjs";
 import { GITHUB } from "../site";
 import type { GuideMeta, Step } from "./types";
@@ -75,11 +75,48 @@ export const ciChecks = [
 export const afterMerge =
   "After merge, every listing is re-checked daily. Listings whose endpoint stops responding may be removed.";
 
-/** The README badge every listing gets, at /badge/<id>.svg. */
+/** The badge every listing gets, at /badge/<id>.svg. */
 export const listingBadgeCopy = {
-  heading: "Show the listing in your README",
-  body: "Every listing has a badge with its lowest price per call. It is rebuilt with the site, so it follows the prices in directory.json, and it links readers to your listing.",
+  heading: "Show the listing on your website or README",
+  body: "Every listing has a badge with its lowest price per call. It follows the prices in directory.json, and it links readers to your listing. Pick a size and a theme to match your page, then copy the code.",
+  /** On a listing page, where the code carries that listing's id. */
+  maintainer:
+    "Maintain this server? Pick a size and a theme to match your page, then copy the code. The badge shows your lowest price and links here.",
   markdown: badgeMarkdown("<your-id>"),
-  /** On a listing page, where the snippet carries that listing's id. */
-  maintainer: "Maintain this server? Add the badge to your README.",
+  html: badgeHtml("<your-id>", { size: "standard" }),
+  options:
+    "Sizes: `compact`, `standard`, `card`. Themes: `dark`, `light`, `lime`, `outline`, `outline-dark`, `auto`. Add them to the badge's address, as in `?theme=light&size=standard`.",
+  size: "Size",
+  sizes: {
+    compact: {
+      label: "Compact",
+      note: "20 px tall. Sits in a row of README badges.",
+    },
+    standard: {
+      label: "Standard",
+      note: "40 px tall. For a footer or a header.",
+    },
+    card: { label: "Card", note: "60 px tall. For a pricing or docs page." },
+  },
+  theme: "Theme",
+  themes: {
+    dark: { label: "Dark", note: "" },
+    light: { label: "Light", note: "" },
+    lime: { label: "Lime", note: "" },
+    outline: {
+      label: "Outline",
+      note: "Outline has no background, so it takes the colour of your page.",
+    },
+    auto: {
+      label: "Auto",
+      note: "Auto shows the light badge or the dark one to match each visitor's system setting.",
+    },
+  },
+  page: "Your page is",
+  pages: { light: "Light", dark: "Dark" },
+  preview: "Preview",
+  forWebsite: "For a website (HTML)",
+  forReadme: "For a README (Markdown)",
+  copyHtml: "Copy HTML",
+  copyMarkdown: "Copy Markdown",
 };

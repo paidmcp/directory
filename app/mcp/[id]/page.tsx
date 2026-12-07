@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeImage } from "@/components/BadgeImage";
+import { BadgePicker } from "@/components/BadgePicker";
 import { CollectionLinks } from "@/components/CollectionLinks";
 import { ConnectCard } from "@/components/ConnectCard";
-import { CopyButton } from "@/components/CopyButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   SampleCall,
@@ -15,7 +14,6 @@ import {
 import { CheckList } from "@/components/ui/CheckList";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { PageHero } from "@/components/ui/PageHero";
-import { badgeMarkdown } from "@/lib/badge";
 import { capsSummary } from "@/lib/caps";
 import { clientChains, paymentOptions } from "@/lib/chains";
 import { collectionsFor, getCollection } from "@/lib/collections";
@@ -209,16 +207,16 @@ export default async function McpDetailPage({ params }: PageProps) {
                   items={endpointChecks}
                   className="grid gap-x-7 gap-y-3.5 text-sm leading-normal text-muted sm:grid-cols-2"
                 />
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line pt-4 text-13 text-muted">
-                  <BadgeImage id={mcp.id} />
-                  <span className="min-w-0 flex-[1_1_220px]">
+              </div>
+
+              <div className="pm-card flex flex-col gap-5 p-6">
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="pm-h3 text-xl">{listingBadgeCopy.heading}</h2>
+                  <p className="text-sm text-muted">
                     {listingBadgeCopy.maintainer}
-                  </span>
-                  <CopyButton
-                    text={badgeMarkdown(mcp.id)}
-                    label="Copy Markdown"
-                  />
+                  </p>
                 </div>
+                <BadgePicker id={mcp.id} />
               </div>
             </div>
 

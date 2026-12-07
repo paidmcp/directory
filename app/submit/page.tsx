@@ -1,5 +1,4 @@
-import { BadgeImage } from "@/components/BadgeImage";
-import { CopyButton } from "@/components/CopyButton";
+import { BadgePicker } from "@/components/BadgePicker";
 import { JsonLd } from "@/components/JsonLd";
 import { ListingBuilder } from "@/components/ListingBuilder";
 import { CheckList } from "@/components/ui/CheckList";
@@ -81,20 +80,14 @@ export default function SubmitPage() {
               {afterMerge}
             </p>
           </div>
-          <div className="pm-card flex flex-col gap-4 p-7 lg:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="pm-card flex flex-col gap-5 p-7 lg:col-span-2">
+            <div className="flex flex-col gap-2">
               <h2 className="pm-h3 text-xl">{listingBadgeCopy.heading}</h2>
-              <BadgeImage id={EXAMPLE_LISTING_ID} />
+              <p className="max-w-[70ch] text-15 text-muted">
+                {listingBadgeCopy.body}
+              </p>
             </div>
-            <p className="max-w-[70ch] text-15 text-muted">
-              {listingBadgeCopy.body}
-            </p>
-            <pre className="pm-code whitespace-pre-wrap break-all">
-              {listingBadgeCopy.markdown}
-            </pre>
-            <div>
-              <CopyButton text={listingBadgeCopy.markdown} />
-            </div>
+            <BadgePicker id={EXAMPLE_LISTING_ID} snippetId="<your-id>" />
           </div>
         </div>
       </section>

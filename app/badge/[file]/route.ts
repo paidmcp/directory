@@ -1,24 +1,18 @@
-import { listingBadge } from "@/lib/badge";
-import { getMcp, mcps } from "@/lib/directory";
+import { badgeStyleFrom, styledBadge } from "@/lib/badge";
+import { getMcp } from "@/lib/directory";
 
-// One badge per listing, at /badge/<id>.svg, built with the site so it
-// follows the listing's prices.
-export const dynamic = "force-static";
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return mcps.map((mcp) => ({ file: `${mcp.id}.svg` }));
-}
-
+// One badge per listing, at /badge/<id>.svg. It reads the listing's prices,
+// and its size and theme from the address: ?theme=light&size=standard.
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ file: string }> },
 ) {
   const { file } = await params;
   const mcp = file.endsWith(".svg") ? getMcp(file.slice(0, -4)) : undefined;
   if (!mcp) return new Response("Not found", { status: 404 });
 
-  return new Response(listingBadge(mcp), {
+  const style = badgeStyleFrom(new URL(request.url).searchParams);
+  return new Response(styledBadge(mcp, style), {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

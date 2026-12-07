@@ -33,7 +33,7 @@ The homepage lists live listings first and lets visitors filter by type.
 - `/setup` and `/setup/<app>`: how to add paidmcp-client to one MCP app (Claude Desktop, Claude Code, VS Code, Codex). The facts per app are in `lib/content/setup.ts`, each with a link to the app's own documentation
 - `/tag/<tag>` and `/chain/<chain>`: the listings that share a tag or accept payment on a chain. A tag gets a page once three listings use it; nothing needs adding by hand.
 - `/feed.xml`: an Atom feed of the listings, newest first (`/changelog.xml` is the feed of client releases)
-- `/badge/<id>.svg`: a badge with a listing's lowest price per call, for the server's README
+- `/badge/<id>.svg`: a badge with a listing's lowest price per call, for the server's README or website. `?theme=` and `?size=` pick its look.
 - JSON-LD on the home page (site, organization, listing index, FAQ) and on listing pages (software, price range, breadcrumb)
 - `skills/paidmcp/SKILL.md`: an agent skill that teaches an agent to find tools here, show prices first and pay only through `paidmcp-client`
 
@@ -48,7 +48,7 @@ The site shows the skill (a hero tab and the "let your agent do it" path on `/co
   - `lib/listing-rules.mjs`: the listing rules, used by `scripts/validate-directory.mjs` in CI and by the listing builder on `/submit`.
   - `lib/directory.ts`: the listings. Server only; client components receive what they need as props, so `directory.json` is never shipped to the browser.
   - `lib/format.ts`, `lib/caps.ts`: price formatting, connect configs, and `paidmcp-client`'s default spend caps with the one function that decides what they do to a call.
-  - `lib/collections.ts`: the tag and chain pages, built from the listings. `lib/badge.ts` draws the README badge.
+  - `lib/collections.ts`: the tag and chain pages, built from the listings. `lib/badge.ts` draws the listing badge; `scripts/badge-glyphs.mjs` rebuilds its text outlines.
   - `lib/guides.json`: the list of guide pages. It feeds the Markdown rewrites in `next.config.js`, the sitemap and `llms.txt`. A new guide needs an entry there, a page in `app/`, and its content in `lib/content/` and `lib/markdown.ts`.
   - `lib/brand.ts`: brand colours for generated images. `app/globals.css` holds the same colours as CSS tokens and `app/icon.svg` is the static favicon; a colour change touches all three.
 - `app/globals.css`: design tokens, component classes and motion. Tailwind utilities map onto the tokens (`bg-surface`, `text-muted`, `text-accent`, `font-head`, `font-mono`). Motion is CSS only, uses transform and opacity, and is switched off under `prefers-reduced-motion`.
