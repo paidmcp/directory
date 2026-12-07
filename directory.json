@@ -905,6 +905,47 @@
       ],
       "tags": ["base", "x402", "security", "defi", "nft", "kyb", "pdf", "ai"],
       "addedAt": "2026-11-28"
+    },
+    {
+      "id": "apex-platform-genome-radar",
+      "name": "Apex Platform Genome Radar",
+      "tagline": "Top 116 Agent-Native platforms & YC25/26 standouts: S/A/B launches, X viral video hooks & diff_feed",
+      "description": "Zero-dependency external platform genome & launch radar on Base Mainnet x402 USDC ($0.05/call, 10% ArchiveCache hit, $0 fake-200/SSRF void). Exposes 5 modes across 116 platforms and 1,286+ S/A/B productized launches: leaderboard, launches, dissect (with live SSRF-safe HTTPS probe & sibling failover), x_videos, and monotonic diff_feed.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/apex-platform-genome-radar",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/use/apex_platform_genome_radar_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "leaderboard",
+          "description": "Ranked Top 116 Agent-Native platforms by verification confidence, S-tier output & llms.txt depth",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "launches",
+          "description": "Filterable S/A/B productized secondary launches, playgrounds & legacy cost displacement",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "dissect",
+          "description": "Deep 4-dimension platform genome dissection & live SSRF-safe public HTTPS probe",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "x_videos",
+          "description": "Deduplicated X viral launch video & product demo persuasion patterns",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "diff_feed",
+          "description": "Monotonic cursor delta feed for zero-redundant-token agents",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": ["base", "x402", "ai-agents", "market-intelligence", "yc", "mcp", "data"],
+      "addedAt": "2026-12-08"
     }
   ]
 }
