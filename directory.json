@@ -10,7 +10,10 @@
       "endpoint": "https://crypto-prices.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "get_price",
@@ -28,7 +31,11 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["crypto", "data", "prices"],
+      "tags": [
+        "crypto",
+        "data",
+        "prices"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -41,7 +48,10 @@
       "endpoint": "https://persian-translation.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "translate_to_persian",
@@ -59,7 +69,11 @@
           "priceUsdt": 0.005
         }
       ],
-      "tags": ["translation", "persian", "llm"],
+      "tags": [
+        "translation",
+        "persian",
+        "llm"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -72,7 +86,10 @@
       "endpoint": "https://spanish-bureaucracy.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "interpret_aeat_letter",
@@ -95,7 +112,12 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["spain", "tax", "bureaucracy", "llm"],
+      "tags": [
+        "spain",
+        "tax",
+        "bureaucracy",
+        "llm"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -108,7 +130,9 @@
       "endpoint": "https://sigtap-mcp.sigtap.workers.dev",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "deliverability_audit",
@@ -171,7 +195,13 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["email", "domain", "developer-tools", "crypto", "x402"],
+      "tags": [
+        "email",
+        "domain",
+        "developer-tools",
+        "crypto",
+        "x402"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -184,7 +214,9 @@
       "endpoint": "https://penniless-json-repair.sjaman.workers.dev",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "repair_json",
@@ -232,7 +264,12 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["data", "utilities", "developer-tools", "x402"],
+      "tags": [
+        "data",
+        "utilities",
+        "developer-tools",
+        "x402"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -245,7 +282,11 @@
       "endpoint": "https://47620.xyz",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "polygon", "solana"],
+      "chains": [
+        "base",
+        "polygon",
+        "solana"
+      ],
       "tools": [
         {
           "name": "health",
@@ -288,7 +329,14 @@
           "priceUsdt": 0.002
         }
       ],
-      "tags": ["crypto", "blockchain", "data", "solana", "polygon", "security"],
+      "tags": [
+        "crypto",
+        "blockchain",
+        "data",
+        "solana",
+        "polygon",
+        "security"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -301,7 +349,9 @@
       "endpoint": "https://x402.tokenizen.nl",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "scan_contract",
@@ -309,7 +359,13 @@
           "priceUsdt": 5
         }
       ],
-      "tags": ["security", "solidity", "smart-contract", "audit", "defi"],
+      "tags": [
+        "security",
+        "solidity",
+        "smart-contract",
+        "audit",
+        "defi"
+      ],
       "addedAt": "2026-11-16"
     },
     {
@@ -321,7 +377,9 @@
       "github": "https://github.com/bshelby88/raen-mcp",
       "endpoint": "https://raen-mcp-gateway.fly.dev",
       "listingType": "live",
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "raen_law_lookup",
@@ -370,7 +428,9 @@
       "endpoint": "https://mvqz0m8d6g.execute-api.ap-northeast-1.amazonaws.com/paid",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "package_advisories",
@@ -404,7 +464,9 @@
       "endpoint": "https://x402-web3-fin-gateway.vercel.app",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "validate_multichain_address",
@@ -472,7 +534,14 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["security", "crypto", "defi", "finance", "audit", "x402"],
+      "tags": [
+        "security",
+        "crypto",
+        "defi",
+        "finance",
+        "audit",
+        "x402"
+      ],
       "addedAt": "2026-11-24"
     },
     {
@@ -484,7 +553,9 @@
       "github": "https://github.com/idev9101-max/atlasdata",
       "endpoint": "https://x402atlas.xyz",
       "listingType": "live",
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "scan_prompt_injection",
@@ -533,7 +604,9 @@
       "endpoint": "https://novacraft-x402-api-981337528602.us-central1.run.app",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "solidity_triage",
@@ -551,7 +624,15 @@
           "priceUsdt": 0.03
         }
       ],
-      "tags": ["security", "solidity", "web3", "defi", "video", "ai", "base"],
+      "tags": [
+        "security",
+        "solidity",
+        "web3",
+        "defi",
+        "video",
+        "ai",
+        "base"
+      ],
       "addedAt": "2026-11-27"
     },
     {
@@ -564,7 +645,10 @@
       "endpoint": "https://kestrova-api.onrender.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "tools": [
         {
           "name": "contract_risk_verdict",
@@ -608,7 +692,9 @@
       "endpoint": "https://minia2a.uk",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "x402-format-bytes",
@@ -783,7 +869,10 @@
       "endpoint": "https://painpoint.sicbot.cn",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "tools": [
         {
           "name": "painpoint_deep_dossier",
@@ -791,7 +880,12 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["research", "developer-tools", "competitor-intel", "saas"],
+      "tags": [
+        "research",
+        "developer-tools",
+        "competitor-intel",
+        "saas"
+      ],
       "addedAt": "2026-12-04"
     },
     {
@@ -804,7 +898,10 @@
       "endpoint": "https://x402.sicbot.cn",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "tools": [
         {
           "name": "doc_clean_structure",
@@ -817,7 +914,13 @@
           "priceUsdt": 0.03
         }
       ],
-      "tags": ["rag", "web3", "security", "data-cleaning", "utilities"],
+      "tags": [
+        "rag",
+        "web3",
+        "security",
+        "data-cleaning",
+        "utilities"
+      ],
       "addedAt": "2026-12-04"
     },
     {
@@ -830,7 +933,9 @@
       "endpoint": "https://x402.baseguard402.xyz",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "kyb_check",
@@ -903,8 +1008,48 @@
           "priceUsdt": 0.02
         }
       ],
-      "tags": ["base", "x402", "security", "defi", "nft", "kyb", "pdf", "ai"],
+      "tags": [
+        "base",
+        "x402",
+        "security",
+        "defi",
+        "nft",
+        "kyb",
+        "pdf",
+        "ai"
+      ],
       "addedAt": "2026-11-28"
+    },
+    {
+      "id": "evm-patch-drift-oracle",
+      "name": "EVM Patch-Drift & Pre-Tx Security Oracle",
+      "tagline": "Live EVM proxy resolution, Sourcify v2 + Routescan drift check, and RFC 9116 security evidence ($0.18 Base USDC x402)",
+      "description": "Pure-stdlib Python MCP and HTTP 402 x402 security organ resolving EIP-1967, EIP-1822, Beacon, OpenZeppelin, and EIP-1167 proxies across 8 EVM chains, cross-checking runtime bytecode against Sourcify v2 + Routescan, running read-only view probes, and resolving RFC 9116 security.txt contacts with canonical SHA-256 receipts.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/evm-patch-drift-oracle",
+      "endpoint": "https://evm-patch-drift-oracle.onrender.com/x402/pre-tx-security-evidence",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": [
+        "base"
+      ],
+      "tools": [
+        {
+          "name": "pre_tx_security_evidence",
+          "description": "Pre-tx EVM proxy safety, Sourcify v2 + Routescan bytecode drift cross-check, RFC 9116 security.txt lookup, and GREEN/AMBER/RED risk grade ($0.18 USDC on Base x402 -> ...4d7B)",
+          "priceUsdt": 0.18
+        }
+      ],
+      "tags": [
+        "evm",
+        "security",
+        "defi",
+        "sourcify",
+        "proxy",
+        "x402",
+        "base"
+      ],
+      "addedAt": "2026-12-07"
     }
   ]
 }
