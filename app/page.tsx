@@ -17,7 +17,7 @@ import { CAPS } from "@/lib/caps";
 import { toCard } from "@/lib/card";
 import { clientTestnets, paymentOptions } from "@/lib/chains";
 import { chainCollections, tagCollections } from "@/lib/collections";
-import { collectionCopy } from "@/lib/content/collections";
+import { collectionCopy, collectionIndex } from "@/lib/content/collections";
 import { home, homeFaq, paidCallSteps } from "@/lib/content/home";
 import { liveChains, liveMcps, liveStats } from "@/lib/directory";
 import { money, usd } from "@/lib/format";
@@ -215,8 +215,16 @@ export default function HomePage() {
             </div>
             <CollectionLinks
               groups={[
-                { label: collectionCopy.byTopic, items: tagCollections },
-                { label: collectionCopy.byChain, items: chainCollections },
+                {
+                  label: collectionCopy.byTopic,
+                  href: collectionIndex.tag.path,
+                  items: tagCollections,
+                },
+                {
+                  label: collectionCopy.byChain,
+                  href: collectionIndex.chain.path,
+                  items: chainCollections,
+                },
               ]}
             />
           </div>

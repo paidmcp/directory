@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { collections } from "@/lib/collections";
 import { clientFeatures, clientPath } from "@/lib/content/client";
+import { collectionIndex } from "@/lib/content/collections";
 import { setupApps, setupPath } from "@/lib/content/setup";
 import { mcps } from "@/lib/directory";
 import { mcpPath } from "@/lib/format";
@@ -34,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
       lastModified: mcp.addedAt,
+    })),
+    ...Object.values(collectionIndex).map((index) => ({
+      url: `${SITE_URL}${index.path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
     ...collections.map((collection) => ({
       url: `${SITE_URL}${collection.path}`,

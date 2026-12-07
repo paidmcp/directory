@@ -1,7 +1,13 @@
 import "server-only";
 import { chains as allChains, type Chain } from "./chains";
 import { listedChains, mcps } from "./directory";
-import { priceBounds, priceRange, type Mcp, type Tool } from "./format";
+import {
+  TITLE_ROOM,
+  priceBounds,
+  priceRange,
+  type Mcp,
+  type Tool,
+} from "./format";
 
 /**
  * Collection pages: the listings that share a tag (/tag/<tag>) or accept
@@ -71,7 +77,6 @@ function counts(listings: Mcp[]) {
  * Search results cut a title at about 60 characters and a description at
  * about 160, so a long tag gives up the optional part instead of being cut.
  */
-const TITLE_ROOM = 52;
 const SUMMARY_ROOM = 175;
 
 const fit = (text: string, extra: string, room: number) =>
@@ -170,6 +175,14 @@ export function getCollection(
 ): Collection | undefined {
   return collections.find(
     (collection) => collection.kind === kind && collection.slug === slug,
+  );
+}
+
+/** "10 servers · 54 tools · $0.001 to $5.00 per call" */
+export function collectionFacts(collection: Collection): string {
+  const { servers, tools, prices } = counts(collection.mcps);
+  return [servers.replace("paid MCP ", ""), tools, `${prices} per call`].join(
+    " · ",
   );
 }
 

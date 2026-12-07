@@ -4,7 +4,7 @@ import { connectCommand, managedConfig, usd, type Mcp } from "../format";
 import type { FaqItem, GuideMeta, Step } from "./types";
 
 export const connectGuide: GuideMeta & { lead: string } = {
-  metaTitle: "Connect and pay: use paid MCP servers with spend caps",
+  metaTitle: "Connect and pay: paid MCP servers with spend caps",
   title: "Connect and pay",
   summary: `Connect a paid MCP server in four steps. Start free on ${clientTestnets()}, then pay per call in USDC or USDT0 with per-call, session and daily caps.`,
   covers: "wallet setup, spend caps, going live",

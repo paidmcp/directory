@@ -1,5 +1,6 @@
 import { BadgeImage } from "@/components/BadgeImage";
 import { CopyButton } from "@/components/CopyButton";
+import { JsonLd } from "@/components/JsonLd";
 import { ListingBuilder } from "@/components/ListingBuilder";
 import { CheckList } from "@/components/ui/CheckList";
 import { PageHero } from "@/components/ui/PageHero";
@@ -14,6 +15,7 @@ import {
   submitSteps,
 } from "@/lib/content/submit";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema } from "@/lib/schema";
 import { EXAMPLE_LISTING_ID } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -25,6 +27,11 @@ export const metadata = pageMetadata({
 export default function SubmitPage() {
   return (
     <main>
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: submitGuide.title, path: "/submit" }]),
+        ]}
+      />
       <PageHero
         eyebrow="Submit a listing"
         title={

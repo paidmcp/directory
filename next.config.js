@@ -21,6 +21,8 @@ const markdownPages = [
     route: "/md/:guide",
   },
   { page: "/mcp/:id", file: "/mcp/:id.md", route: "/md/mcp/:id" },
+  { page: "/tag", file: "/tag.md", route: "/md/tag" },
+  { page: "/chain", file: "/chain.md", route: "/md/chain" },
   { page: "/tag/:tag", file: "/tag/:tag.md", route: "/md/tag/:tag" },
   {
     page: "/chain/:chain",

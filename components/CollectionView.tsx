@@ -12,7 +12,7 @@ import {
   tagCollections,
   type Collection,
 } from "@/lib/collections";
-import { collectionCopy } from "@/lib/content/collections";
+import { collectionCopy, collectionIndex } from "@/lib/content/collections";
 import { mcpPath, money, priceRange } from "@/lib/format";
 import { breadcrumbSchema, listingIndexSchema } from "@/lib/schema";
 
@@ -25,6 +25,7 @@ export function CollectionView({ collection }: { collection: Collection }) {
     { label: "Price per call", value: priceRange(tools) },
   ];
   const cheapest = cheapestTools(collection);
+  const index = collectionIndex[collection.kind];
   const others = (list: Collection[]) =>
     list.filter((other) => other.path !== collection.path);
 
@@ -32,7 +33,10 @@ export function CollectionView({ collection }: { collection: Collection }) {
     <main>
       <JsonLd
         data={[
-          breadcrumbSchema([{ name: collection.label, path: collection.path }]),
+          breadcrumbSchema([
+            { name: index.crumb, path: index.path },
+            { name: collection.label, path: collection.path },
+          ]),
           listingIndexSchema(collection.mcps, collection.title),
         ]}
       />
@@ -47,9 +51,11 @@ export function CollectionView({ collection }: { collection: Collection }) {
               Directory
             </Link>
             <span aria-hidden="true">/</span>
-            <span>
-              {collection.kind} / {collection.slug}
-            </span>
+            <Link href={index.path} className="pm-link">
+              {collection.kind}
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span>{collection.slug}</span>
           </nav>
         }
         title={collection.title}
@@ -109,9 +115,14 @@ export function CollectionView({ collection }: { collection: Collection }) {
           <h2 className="pm-h2">{collectionCopy.more}</h2>
           <CollectionLinks
             groups={[
-              { label: collectionCopy.byTopic, items: others(tagCollections) },
+              {
+                label: collectionCopy.byTopic,
+                href: collectionIndex.tag.path,
+                items: others(tagCollections),
+              },
               {
                 label: collectionCopy.byChain,
+                href: collectionIndex.chain.path,
                 items: others(chainCollections),
               },
             ]}

@@ -141,7 +141,7 @@ export const clientFeatures: ClientFeature[] = [
     metaTitle: "AI agent spending limits for paid MCP tools",
     title: "Spend limits",
     summary:
-      "Give your AI agent a budget: per-call, session and daily caps that paidmcp-client reserves before any x402 payment is signed, so even parallel calls cannot overspend.",
+      "Give your AI agent a budget: per-call, session and daily caps that paidmcp-client reserves before an x402 payment is signed, so parallel calls cannot overspend.",
     covers: "per-call, session and daily caps",
     headline: ["Give your agent a budget,", "not a credit card."],
     lead: `paidmcp-client checks four limits before it signs anything: a price cap per call, a total per session, a total per day, and a threshold above which you approve each payment yourself. The defaults are ${usd(CAPS.perCall)}, ${usd(CAPS.session)}, ${usd(CAPS.daily)} and ${usd(CAPS.confirmAbove)}.`,
@@ -316,7 +316,7 @@ export const clientFeatures: ClientFeature[] = [
     metaTitle: "x402 payment security: what paidmcp-client refuses",
     title: "What it refuses to sign",
     summary:
-      "paidmcp-client signs only the plain x402 exact payment, in official stablecoin contracts, to a valid payee, with short validity. Every check runs again right before signing.",
+      "paidmcp-client signs only the plain x402 exact payment, in official stablecoin contracts, to a valid payee, with short validity. Checked again before signing.",
     covers: "every check before a payment is signed",
     headline: ["Checks before", "every signature."],
     lead: "A paid server tells the client what to pay. paidmcp-client treats that request as untrusted and refuses anything outside a narrow, known-good shape, before your limits are even considered.",
@@ -604,7 +604,7 @@ export const clientFeatures: ClientFeature[] = [
     metaTitle: "One MCP config entry for every paid MCP tool",
     title: "Directory mode",
     summary:
-      "One entry in your MCP config lets your agent search every paid tool listed on PaidMCP, read its schema and pay for a call, inside your caps and never above the listed price.",
+      "One entry in your MCP config lets your agent search every paid tool listed on PaidMCP, read its schema and pay for a call, inside your caps and the listed price.",
     covers: "one config entry that finds and pays any listed server",
     headline: ["One entry in your config,", "every listed server."],
     lead: "Instead of adding servers one by one, add the directory once. Your agent searches the listed tools, sees each price before it calls, and pays from the same wallet with the same caps. Needs paidmcp-client 0.7.0 or newer.",

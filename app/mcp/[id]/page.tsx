@@ -30,6 +30,7 @@ import {
   managedConfig,
   mcpPath,
   nativeConfig,
+  listingTitle,
   priceRange,
   toolCount,
 } from "@/lib/format";
@@ -53,7 +54,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     path: mcpPath(mcp.id),
-    title: `${mcp.name}: paid MCP server, ${priceRange(mcp.tools)} per call`,
+    title: listingTitle(mcp),
     description: `${mcp.tagline}. ${toolCount(mcp.tools)}, pay per call with ${paymentOptions(mcp.chains)} over x402.`,
   });
 }

@@ -48,6 +48,30 @@ export function priceRange(tools: Tool[]): string {
   return low === high ? money(low) : `${money(low)} to ${money(high)}`;
 }
 
+/**
+ * Search results cut a title at about 60 characters, and the layout adds
+ * " | PaidMCP" (10). A page title has this much room.
+ */
+export const TITLE_ROOM = 50;
+
+/**
+ * A listing's page title: its name, what it is and its prices, giving up the
+ * optional parts from the end until the whole fits in a search result.
+ */
+export function listingTitle(mcp: Pick<Mcp, "name" | "tools">): string {
+  const kind = `${mcp.name}: paid MCP server`;
+  const candidates = [
+    `${kind}, ${priceRange(mcp.tools)} per call`,
+    `${kind}, from ${money(priceBounds(mcp.tools).low)}`,
+    kind,
+  ];
+  return (
+    candidates.find((title) => title.length <= TITLE_ROOM) ??
+    // A name this long fills the title on its own.
+    mcp.name
+  );
+}
+
 /** "1 tool", "12 tools". */
 export function toolCount(tools: Tool[]): string {
   return `${tools.length} ${tools.length === 1 ? "tool" : "tools"}`;

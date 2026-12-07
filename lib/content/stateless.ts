@@ -18,10 +18,10 @@ export const statelessGuide: GuideMeta & {
   headline: [string, string];
   lead: string;
 } = {
-  metaTitle: "Paid MCP tools on the stateless MCP spec (2026-07-28)",
+  metaTitle: "Paid MCP tools on the stateless spec (2026-07-28)",
   title: "Paid tools on stateless MCP",
   summary:
-    "What MCP revision 2026-07-28 changes for paid MCP servers and x402 payments: what we tested, which clients and servers still work together, and what to check in your server.",
+    "What MCP revision 2026-07-28 changes for paid MCP servers and x402 payments: what we tested, which clients and servers work together, and what to check.",
   covers: "MCP 2026-07-28, x402 payments without sessions, test results",
   headline: ["Paid MCP tools on the", "stateless spec."],
   lead: "MCP revision 2026-07-28 removes sessions and the opening handshake. Paying for a tool call works as before. What changes is which clients and servers can talk to each other, and where a payment check must look.",

@@ -35,7 +35,7 @@ export const compareGuide: GuideMeta & {
   metaTitle: "paidmcp-client, @x402/mcp and AgentCash compared",
   title: "paidmcp-client, @x402/mcp and AgentCash compared",
   summary:
-    "Three ways to let an AI agent pay for tools with x402: what each one is, what it pays, and how each one limits spending. Based on each project's published package.",
+    "Three ways to let an AI agent pay for tools with x402: what each one is, what it pays and how it limits spending. Based on each published package.",
   covers: "x402 MCP clients compared: spending limits, approvals, chains",
   headline: ["Three ways to let an agent pay,", "compared."],
   lead: "paidmcp-client, the official @x402/mcp library and AgentCash all sign x402 payments for an AI agent. They are different kinds of thing, built for different jobs.",

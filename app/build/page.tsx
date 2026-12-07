@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import {
   BuildPriceProvider,
   EarningsCalculator,
@@ -17,6 +18,7 @@ import {
   templateHandles,
 } from "@/lib/content/build";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema } from "@/lib/schema";
 import { GITHUB } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -28,6 +30,9 @@ export const metadata = pageMetadata({
 export default function BuildPage() {
   return (
     <main>
+      <JsonLd
+        data={[breadcrumbSchema([{ name: buildGuide.title, path: "/build" }])]}
+      />
       <BuildPriceProvider>
         <PageHero
           size="display"

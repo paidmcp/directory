@@ -1,6 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { ImageResponse } from "next/og";
 import { Logo } from "@/components/Logo";
 import { brand } from "./brand";
 
@@ -137,4 +138,12 @@ export function PageImage({
       </div>
     </OgFrame>
   );
+}
+
+/** The PNG for a guide-style page, ready to return from an opengraph-image route. */
+export async function pageImage(props: Parameters<typeof PageImage>[0]) {
+  return new ImageResponse(<PageImage {...props} />, {
+    ...OG_SIZE,
+    fonts: await ogFonts(),
+  });
 }

@@ -28,7 +28,7 @@ import {
   pricingRules,
   pricingTopics,
 } from "./content/pricing";
-import { collectionCopy } from "./content/collections";
+import { collectionCopy, collectionIndex } from "./content/collections";
 import {
   capOutcomeText,
   connectFaq,
@@ -221,6 +221,18 @@ const collectionLists = () =>
     `### ${collectionCopy.byChain}`,
     bullets(chainCollections.map(collectionLink)),
   ].join("\n\n");
+
+function collectionIndexMarkdown(kind: Collection["kind"]): string {
+  const index = collectionIndex[kind];
+  return page(
+    index.title,
+    index.summary,
+    index.lead,
+    bullets(
+      (kind === "tag" ? tagCollections : chainCollections).map(collectionLink),
+    ),
+  );
+}
 
 function collectionMarkdown(collection: Collection): string {
   return page(
@@ -565,6 +577,9 @@ export function markdownFor(slug: string[]): string | null {
     const mcp = getMcp(slug[1]);
     return mcp ? listingMarkdown(mcp) : null;
   }
+  if (slug.length === 1 && (slug[0] === "tag" || slug[0] === "chain")) {
+    return collectionIndexMarkdown(slug[0]);
+  }
   if (slug.length === 2 && (slug[0] === "tag" || slug[0] === "chain")) {
     const collection = getCollection(slug[0], slug[1]);
     return collection ? collectionMarkdown(collection) : null;
@@ -582,6 +597,8 @@ export function markdownPaths(): string[][] {
     ["setup"],
     ...setupApps.map((app) => ["setup", app.slug]),
     ...mcps.map((mcp) => ["mcp", mcp.id]),
+    ["tag"],
+    ["chain"],
     ...collections.map((collection) => [collection.kind, collection.slug]),
   ];
 }
