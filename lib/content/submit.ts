@@ -55,6 +55,7 @@ export const beforeSubmit = [
   "A README with setup steps and pricing details.",
   "Sensible per-call pricing, listed for paid tools only.",
   "A maintainer contact in the PR and in your README.",
+  "Tools that fit the listing policy on /terms: no CAPTCHA solving, people data, market manipulation or other tools we don't list.",
 ];
 
 export const ciChecks = [
