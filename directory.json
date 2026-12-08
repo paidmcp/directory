@@ -1109,6 +1109,35 @@
         "formal-verification"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-multi-tsa-rfc3161",
+      "name": "Multi-TSA RFC 3161 Failover Timestamping",
+      "tagline": "Active-active RFC 3161 timestamping across DigiCert, Sectigo, and FreeTSA with CMS verification",
+      "description": "High-availability RFC 3161 cryptographic timestamping molecule building ASN.1 DER TimeStampReq envelopes with active-active failover across DigiCert, Sectigo, and FreeTSA. Verifies ASN.1 TimeStampResp, CMS SignedData, TSTInfo, and RSA PKCS#1 v1.5 / ECDSA P-256 & P-384 signatures fail-closed on Base Mainnet USDC via x402 ($0.015/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/multi_tsa_rfc3161_failover_molecule",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "multi_tsa_rfc3161_failover_molecule",
+          "description": "Active-active DigiCert/Sectigo/FreeTSA RFC 3161 timestamping with full ASN.1 CMS signature verification ($0.015)",
+          "priceUsdt": 0.015
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "timestamping",
+        "rfc3161",
+        "cryptography",
+        "security",
+        "verification"
+      ],
+      "addedAt": "2026-12-08"
     }
   ]
 }
