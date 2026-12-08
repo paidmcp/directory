@@ -976,6 +976,78 @@
       ],
       "tags": ["base", "x402", "arbitrage", "defi", "zk", "prediction-markets"],
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "veritas-sec-gaap-falsifier",
+      "name": "Veritas SEC EDGAR GAAP Conservation Falsifier",
+      "tagline": "Exact-Fraction SEC EDGAR XBRL & bond covenant conservation verifier with RFC-3161 seal",
+      "description": "Live official SEC EDGAR XBRL & Form 8-K (Items 1.03/1.05/2.04/4.02) conservation verifier checking balance sheet equality, Sloan accrual ratios, YoY AR-vs-Revenue divergence, and J.Crew covenant baskets with DigiCert/FreeTSA RFC-3161 timestamps. $0.15 per verified run on Base Mainnet USDC via x402 ($0 fail-closed).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/veritas-axiom-oracle",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/veritas_sec_gaap_smt_falsifier_pro",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "veritas_sec_gaap_smt_falsifier_pro",
+          "description": "Exact-Fraction SEC EDGAR XBRL & bond covenant GAAP conservation verifier + RFC-3161 TSA ($0.15, $0 fail)",
+          "priceUsdt": 0.15
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "sec",
+        "finance",
+        "accounting",
+        "formal-verification"
+      ],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "veritas-axiom-oracle-x402",
+      "name": "Veritas Axiom Oracle (Flash-Arb, GAAP, Circom ZK & Lean 4)",
+      "tagline": "Base/Arb flash-arb & Aave V3 oracle, SEC GAAP UNSAT proofs, Circom ZK & Lean 4 certs",
+      "description": "Live 24x7 sovereign formal verification and on-chain market clearing oracle settling Base Mainnet USDC via x402: Base/Arbitrum 4-venue DEX spreads & Aave V3 health factors ($0.50), live 18-company SEC EDGAR GAAP UNSAT cores ($0.25), 10-repo/399-template Circom Groebner-basis & Z3 defensive audit dossier ($1.00), and Lean 4.36.0 33-theorem + 28 live settlement certificates ($0.25).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/veritas-axiom-oracle",
+      "endpoint": "https://veritas.fastmesh.dev/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "veritas_flash_arb_signal",
+          "description": "Unblinded Base/Arb 4-venue DEX spreads, live Base Aave V3 health factors & VeritasFlashPredator ABI calldata",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "veritas_sec_gaap_proof",
+          "description": "Live 18-company SEC EDGAR GAAP conservation UNSAT cores & Lean 4.36.0 certificate hashes",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "veritas_zk_formal_audit",
+          "description": "10-repo / 399-template Circom Groebner-basis & Z3 formal verification dossier + defensive patch diffs",
+          "priceUsdt": 1
+        },
+        {
+          "name": "veritas_lean4_certificate",
+          "description": "Lean 4.36.0 kernel-verified 33-theorem library metadata & 28 live settlement certificates",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "defi",
+        "arbitrage",
+        "zk",
+        "lean4",
+        "formal-verification"
+      ],
+      "addedAt": "2026-12-08"
     }
   ]
 }
