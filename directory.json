@@ -997,6 +997,118 @@
       ],
       "tags": ["base", "x402", "escrow", "pricing", "fintech", "mcp", "ai"],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "cash-mouth-pain-poacher",
+      "name": "Cash-Mouth Pain Poach Converter",
+      "tagline": "Live HN & GitHub SaaS price-hike pain interceptor with Myerson counter-offer synthesis",
+      "description": "Scans live Hacker News and GitHub discussions for incumbent SaaS price-hike and outage complaints, filters out non-commercial noise, and synthesizes IC/IR 3-tier Myerson counter-offer packets settled on Base Mainnet USDC via x402 ($0.05/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/cash-mouth-clearing",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "cash_mouth_pain_poach_converter",
+          "description": "Live HN/GitHub SaaS price-hike pain interceptor and Myerson counter-offer synthesizer ($0.05)",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": ["base", "x402", "sales", "pricing", "intelligence", "mcp"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "iron-router-llm-proxy",
+      "name": "Iron Router V2 LLM Proxy",
+      "tagline": "OpenAI-compatible /v1/chat/completions cost-cutting proxy with signed savings receipts",
+      "description": "Stateless OpenAI-compatible chat-completions router cutting LLM token spend with deterministic cache/model routing and cryptographic savings receipts, settled on Base Mainnet USDC via x402 ($0.10/call). Backed by open-source iron-atoms toolkit.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/iron-atoms",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/iron_router_live_proxy_actuator_v2",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "iron_router_live_proxy_actuator_v2",
+          "description": "OpenAI-compatible /v1/chat/completions cost-reduction proxy with signed savings receipt ($0.10)",
+          "priceUsdt": 0.1
+        }
+      ],
+      "tags": ["base", "x402", "llm", "proxy", "finops", "ai"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-email-deliverability",
+      "name": "Email MX/SPF/DMARC & Disposable Verifier",
+      "tagline": "DNS-over-HTTPS MX, SPF, DMARC policy parser and disposable-domain deliverability scorer",
+      "description": "Normalizes IDNA domains, rejects private/invalid TLDs, queries DNS-over-HTTPS MX/TXT/DMARC/A/AAAA records, parses SPF and DMARC enforcement policies, detects disposable email providers, and returns a 0-100 deliverability score on Base USDC via x402 ($0.01 minimum).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
+          "description": "Live DoH MX/SPF/DMARC policy audit and disposable email deliverability scorer ($0.01 min)",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": ["base", "x402", "email", "dns", "security", "verification"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-us-web-markdown",
+      "name": "US Zero-RAM Web-to-Markdown Witness",
+      "tagline": "SSRF-hardened US-egress web-to-Markdown fetcher with RFC 3161 FreeTSA timestamp proof",
+      "description": "SSRF-hardened US-direct HTTP/HTTPS web-to-Markdown extractor validating every redirect hop against private/loopback IP ranges and sealing fetched content hashes with RFC 3161 FreeTSA cryptographic timestamps on Base Mainnet USDC via x402 ($0.02/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/us_zero_ram_web_markdown_fetch_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "us_zero_ram_web_markdown_fetch_live",
+          "description": "SSRF-hardened US-direct web-to-Markdown fetch with RFC 3161 FreeTSA witness ($0.02)",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["base", "x402", "scraping", "markdown", "web", "security"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "veritas-sec-gaap-falsifier",
+      "name": "Veritas SEC EDGAR GAAP Conservation Falsifier",
+      "tagline": "Exact-Fraction SEC EDGAR XBRL & bond covenant conservation verifier with RFC-3161 seal",
+      "description": "Live official SEC EDGAR XBRL & Form 8-K (Items 1.03/1.05/2.04/4.02) conservation verifier checking balance sheet equality, Sloan accrual ratios, YoY AR-vs-Revenue divergence, and J.Crew covenant baskets with DigiCert/FreeTSA RFC-3161 timestamps. $0.15 per verified run on Base Mainnet USDC via x402 ($0 fail-closed).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/veritas-axiom-oracle",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/veritas_sec_gaap_smt_falsifier_pro",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "veritas_sec_gaap_smt_falsifier_pro",
+          "description": "Exact-Fraction SEC EDGAR XBRL & bond covenant GAAP conservation verifier + RFC-3161 TSA ($0.15, $0 fail)",
+          "priceUsdt": 0.15
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "sec",
+        "finance",
+        "accounting",
+        "formal-verification"
+      ],
+      "addedAt": "2026-12-08"
     }
   ]
 }
