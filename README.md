@@ -90,8 +90,8 @@ Listings are stored in `directory.json` and updated via pull requests.
 
 Listings must also fit the listing policy in the [terms](https://paidmcp.dev/terms). We decline or remove servers and tools in these categories, however well they work:
 
-- Getting around protections: CAPTCHA solving, bypassing logins, paywalls, rate limits or bot detection, and reading content that sits behind a login.
-- Personal data about individuals: people search, finding or enriching someone's contact details, tracking people, OSINT on people, and linking wallets or accounts to real-world identities. Data about companies, domains and public infrastructure is fine.
+- Getting around access controls: bypassing logins, paywalls or rate limits, and reading content that sits behind a login.
+- Tools built to target individuals: people search, finding or enriching someone's contact details, tracking people, and linking wallets or accounts to real-world identities. General security and recon tools, and data about companies, domains and public infrastructure, are fine.
 - Copying other services: tools built to probe, clone, reverse-engineer or take over another company's product against its terms.
 - Investment advice and market manipulation: tools that promise profits, present their output as investment advice, or help front-run, sandwich or otherwise manipulate other users' trades. Market data and analysis, such as prices, spreads, yields, odds and loan health, is fine.
 - Gambling and betting services.
