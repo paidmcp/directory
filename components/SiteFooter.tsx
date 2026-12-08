@@ -14,6 +14,7 @@ const groups = [
       { href: "/pricing", label: "What tools cost" },
       { href: "/stateless-mcp", label: "Stateless MCP" },
       { href: "/submit", label: "Submit a listing" },
+      { href: "/terms", label: "Terms and listing policy" },
     ],
   },
   {
@@ -89,7 +90,12 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-5 text-13 text-faint">
-          <span>MIT licensed. Listings are maintained by their authors.</span>
+          <span>
+            MIT licensed. Listings are maintained by their authors.{" "}
+            <Link href="/terms" className="pm-link">
+              Terms and listing policy
+            </Link>
+          </span>
           <span className="font-mono">built on x402</span>
         </div>
       </div>

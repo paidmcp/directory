@@ -30,6 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/terms`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...mcps.map((mcp) => ({
       url: `${SITE_URL}${mcpPath(mcp.id)}`,
       changeFrequency: "weekly" as const,
