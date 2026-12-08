@@ -976,6 +976,132 @@
       ],
       "tags": ["base", "x402", "arbitrage", "defi", "zk", "prediction-markets"],
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "cash-mouth-pain-poacher",
+      "name": "Cash-Mouth Pain Poach Converter",
+      "tagline": "Live HN & GitHub SaaS price-hike pain interceptor with Myerson counter-offer synthesis",
+      "description": "Scans live Hacker News and GitHub discussions for incumbent SaaS price-hike and outage complaints, filters out non-commercial noise, and synthesizes IC/IR 3-tier Myerson counter-offer packets settled on Base Mainnet USDC via x402 ($0.05/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/cash-mouth-clearing",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "cash_mouth_pain_poach_converter",
+          "description": "Live HN/GitHub SaaS price-hike pain interceptor and Myerson counter-offer synthesizer ($0.05)",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": ["base", "x402", "sales", "pricing", "intelligence", "mcp"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "iron-router-llm-proxy",
+      "name": "Iron Router V2 LLM Proxy",
+      "tagline": "OpenAI-compatible /v1/chat/completions cost-cutting proxy with signed savings receipts",
+      "description": "Stateless OpenAI-compatible chat-completions router cutting LLM token spend with deterministic cache/model routing and cryptographic savings receipts, settled on Base Mainnet USDC via x402 ($0.10/call). Backed by open-source iron-atoms toolkit.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/iron-atoms",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/iron_router_live_proxy_actuator_v2",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "iron_router_live_proxy_actuator_v2",
+          "description": "OpenAI-compatible /v1/chat/completions cost-reduction proxy with signed savings receipt ($0.10)",
+          "priceUsdt": 0.1
+        }
+      ],
+      "tags": ["base", "x402", "llm", "proxy", "finops", "ai"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-people-router",
+      "name": "Bazaar People Contact Router",
+      "tagline": "Verified-only B2B corporate contact & MX/SPF/DMARC/Entra enrichment with 10% repeat cache",
+      "description": "Zero-dependency B2B people and corporate domain contact enrichment waterfall combining DNS-over-HTTPS MX/Null-MX/SPF/DMARC, Microsoft Entra tenant verification, and first-party org discovery with cross-tenant ArchiveCache (10% repeat cost, $0 on miss) on Base USDC via x402.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/bazaar-people",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_routed_v1",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "bazaar_people_routed_v1",
+          "description": "Verified-only corporate contact & MX/SPF/DMARC/Entra enrichment router ($0.025 cold, $0 miss)",
+          "priceUsdt": 0.025
+        }
+      ],
+      "tags": ["base", "x402", "enrichment", "sales", "email", "data"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-email-deliverability",
+      "name": "Email MX/SPF/DMARC & Disposable Verifier",
+      "tagline": "DNS-over-HTTPS MX, SPF, DMARC policy parser and disposable-domain deliverability scorer",
+      "description": "Normalizes IDNA domains, rejects private/invalid TLDs, queries DNS-over-HTTPS MX/TXT/DMARC/A/AAAA records, parses SPF and DMARC enforcement policies, detects disposable email providers, and returns a 0-100 deliverability score on Base USDC via x402 ($0.01 minimum).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
+          "description": "Live DoH MX/SPF/DMARC policy audit and disposable email deliverability scorer ($0.01 min)",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": ["base", "x402", "email", "dns", "security", "verification"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-us-web-markdown",
+      "name": "US Zero-RAM Web-to-Markdown Witness",
+      "tagline": "SSRF-hardened US-egress web-to-Markdown fetcher with RFC 3161 FreeTSA timestamp proof",
+      "description": "SSRF-hardened US-direct HTTP/HTTPS web-to-Markdown extractor validating every redirect hop against private/loopback IP ranges and sealing fetched content hashes with RFC 3161 FreeTSA cryptographic timestamps on Base Mainnet USDC via x402 ($0.02/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/us_zero_ram_web_markdown_fetch_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "us_zero_ram_web_markdown_fetch_live",
+          "description": "SSRF-hardened US-direct web-to-Markdown fetch with RFC 3161 FreeTSA witness ($0.02)",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["base", "x402", "scraping", "markdown", "web", "security"],
+      "addedAt": "2026-12-08"
+    },
+    {
+      "id": "ironhand-protocol-distiller",
+      "name": "IronHand Protocol Cleanroom Distiller",
+      "tagline": "Active Mealy L* cleanroom SaaS protocol distiller & contingency savings compiler",
+      "description": "Active Mealy L* state-machine cleanroom SaaS replacement analyzer and 25%-40% contingency recovery contract compiler for high-spend enterprise software stacks, settled on Base Mainnet USDC via x402 ($0.25/call). Backed by open-source ironhand-apex.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/ironhand-apex",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/ironhand_protocol_parasite_distiller_v1",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "ironhand_protocol_parasite_distiller_v1",
+          "description": "Active Mealy L* cleanroom SaaS takeover analyzer and 25%-40% contingency compiler ($0.25)",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": ["base", "x402", "enterprise", "finops", "automation", "ai"],
+      "addedAt": "2026-12-08"
     }
   ]
 }
