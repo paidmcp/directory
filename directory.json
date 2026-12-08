@@ -1109,6 +1109,37 @@
         "formal-verification"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "scavenger-security-labs",
+      "name": "Scavenger Security Labs",
+      "tagline": "On-chain Solana SPL & 5-chain EVM security audits via x402",
+      "description": "Pay-per-call x402 v2 security microservice & Remote MCP on Base USDC. Runs live Solana SPL rug-pull concentration audits (solana_rug_check, $0.05), 5-chain EVM token risk & DEX liquidity scans across Base/ETH/Arbitrum/Optimism/BSC (evm_token_check, $0.03), and EVM/x402 bytecode & EIP-3009 hook inspection (evm_hook_check, $0.02).",
+      "author": "scavenger-osan",
+      "github": "https://api.leanupjs.org/docs",
+      "endpoint": "https://api.leanupjs.org",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "solana_rug_check",
+          "description": "Live Solana SPL token authority, top-10 holder concentration, DEX liquidity, and 0-100 risk score ($0.05)",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "evm_token_check",
+          "description": "5-chain EVM token risk, proxy/admin selector, and DEX liquidity audit across Base/ETH/Arb/OP/BSC ($0.03)",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "evm_hook_check",
+          "description": "Live EVM bytecode disassembly, EIP-1967/1167 proxy, and EIP-3009 hook security inspection ($0.02)",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["security", "x402", "base", "evm", "solana", "defi", "mcp"],
+      "addedAt": "2026-12-08"
     }
   ]
 }
