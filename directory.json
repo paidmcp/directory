@@ -1109,6 +1109,35 @@
         "formal-verification"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-evm-patch-drift-oracle",
+      "name": "8-Chain EVM Proxy & Patch-Drift Oracle",
+      "tagline": "8-chain EVM proxy resolver, Sourcify v2 source metadata & read-only contract drift witness",
+      "description": "Fixed-allowlist 8-chain PublicNode JSON-RPC defensive contract inspector resolving EIP-1967, Beacon, ZeppelinOS, and EIP-1167 proxies, cross-checking Sourcify v2 verified compilation metadata, and running read-only Keccak-256 eth_call probes on any contract or 14 L1/L2 DeFi protocol presets with FreeTSA RFC 3161 sealing on Base Mainnet USDC via x402 ($0.05/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/evm-patch-drift-oracle",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/evm_patch_drift_oracle_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "evm_patch_drift_oracle_live",
+          "description": "8-chain EVM proxy resolution, Sourcify v2 metadata & read-only eth_call drift check with RFC 3161 seal ($0.05)",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "evm",
+        "security",
+        "defi",
+        "sourcify",
+        "smart-contracts"
+      ],
+      "addedAt": "2026-12-08"
     }
   ]
 }
