@@ -1109,6 +1109,27 @@
         "formal-verification"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "bazaar-us-tls-dnssec-witness",
+      "name": "US-Direct TLS, DNSSEC & DMARC Witness",
+      "tagline": "Live US-direct TLS leaf cert SHA-256, Cloudflare DoH DNSSEC/CAA/SPF/DMARC & FreeTSA witness",
+      "description": "SSRF-hardened US-direct TCP/443 TLS leaf certificate SHA-256 inspector combined with Cloudflare DNS-over-HTTPS DNSSEC (AD flag), CAA, MX, SPF, and DMARC policy verification, sealed with a live FreeTSA RFC 3161 cryptographic timestamp on Base Mainnet USDC via x402 ($0.02/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/causal-bazaar-cards",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/us_tls_dnssec_dmarc_witness_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "us_tls_dnssec_dmarc_witness_live",
+          "description": "US-direct TLS leaf cert SHA-256, Cloudflare DoH DNSSEC/CAA/MX/SPF/DMARC audit & FreeTSA RFC 3161 seal ($0.02)",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["base", "x402", "tls", "dnssec", "dmarc", "domain", "security"],
+      "addedAt": "2026-12-08"
     }
   ]
 }
