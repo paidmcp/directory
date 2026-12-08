@@ -1109,6 +1109,35 @@
         "formal-verification"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "notary-codex-merkle-verifier",
+      "name": "Notary Codex Formal Merkle Verifier",
+      "tagline": "Lean 4.36.0-verified contract state-machine notary & exact-fraction conservation Merkle verifier",
+      "description": "Deterministic mathematical notary powered by the open-source Lean 4.36.0-verified notary-codex-protocol (0-sorryAx commercial contract state machine). Runs exhaustive transition unambiguity checks, exact-Fraction 0/1 conservation transfer audits, binary Merkle root generation, and OpenSSL Ed25519 + FreeTSA RFC 3161 sealing on Base Mainnet USDC via x402 ($0.05/call).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/notary-codex-protocol",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/notary_codex_merkle_verifier_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "notary_codex_merkle_verifier_live",
+          "description": "Lean 4.36.0 contract unambiguity proof, exact-Fraction conservation Merkle audit & Ed25519/RFC 3161 seal ($0.05)",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "formal-verification",
+        "lean4",
+        "merkle",
+        "ed25519",
+        "contracts"
+      ],
+      "addedAt": "2026-12-08"
     }
   ]
 }
