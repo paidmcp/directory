@@ -823,13 +823,13 @@
     {
       "id": "baseguard402",
       "name": "BaseGuard402",
-      "tagline": "14 Base x402 v2 USDC APIs: PDF/Web-to-Markdown, domain intel, EU-VAT/KYB, ERC-20 audit & NFT alpha",
-      "description": "Autonomous Base Mainnet x402 v2 microservice suite with 14 pay-per-call USDC tools ($0.01-$0.08, no API keys, zero-settle on 503): SSRF-safe PDF-to-Markdown extractor, domain/TLS/RDAP phishing intel, live EU-VAT (VIES) & FATF/OFAC KYB check, x402 endpoint verifier, Base wallet anti-Sybil score, ERC-20 honeypot & Uniswap V3 audit, web-to-Markdown, SSRF-safe QA audit, Base NFT alpha/valuation, smart-money consensus, Limitless prediction edges, deep research & ad-copy.",
+      "tagline": "14 Base x402 v2 USDC APIs + free live trial: PDF/Web-to-Markdown, domain intel, EU-VAT/KYB & ERC-20 audit",
+      "description": "Base Mainnet x402 v2 suite with 14 pay-per-call USDC tools ($0.01-$0.08, no API keys, zero-settle on 503) plus a free_trial_preview tool (2 custom live scans/day per IP + cached showcase): SSRF-safe PDF-to-Markdown, domain/TLS/RDAP intel, live EU-VAT (VIES) & FATF/OFAC KYB check, x402 verifier, Base wallet anti-Sybil score, ERC-20 honeypot audit, web-to-Markdown, QA audit, Base NFT alpha/valuation, smart-money signals, Limitless prediction edges, deep research & ad-copy. Supports HTTP PAYMENT-SIGNATURE & MCP _meta['x402/payment'].",
       "author": "mirkoleesch-ai",
       "github": "https://github.com/mirkoleesch-ai/baseguard402-mcp",
       "endpoint": "https://x402.baseguard402.xyz",
       "listingType": "live",
-      "trialSupported": false,
+      "trialSupported": true,
       "chains": ["base"],
       "tools": [
         {
