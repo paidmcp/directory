@@ -976,6 +976,27 @@
       ],
       "tags": ["base", "x402", "arbitrage", "defi", "zk", "prediction-markets"],
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "cash-mouth-clearinghouse",
+      "name": "Cash-Mouth Outcome Clearinghouse",
+      "tagline": "Myerson IC/IR 3-tier pricing & 10,000-bps outcome escrow settled on Base USDC",
+      "description": "Synthesizes Incentive-Compatible / Individually-Rational (IC/IR) 3-tier Myerson pricing menus and exact-fraction 10,000-bps outcome escrow contracts settled on Base Mainnet USDC via x402 ($0.025/call). Backed by open-source MIT clearinghouse at clear.fastmesh.dev.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/cash-mouth-clearing",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_myerson_menu_escrow",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "cash_mouth_myerson_menu_escrow",
+          "description": "Synthesize IC/IR 3-tier Myerson menus and exact-fraction 10,000-bps outcome escrow contracts ($0.025)",
+          "priceUsdt": 0.025
+        }
+      ],
+      "tags": ["base", "x402", "escrow", "pricing", "fintech", "mcp", "ai"],
+      "addedAt": "2026-12-08"
     }
   ]
 }
