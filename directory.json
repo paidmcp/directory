@@ -1311,6 +1311,36 @@
         "lean4"
       ],
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "crossborder-rfi-taa-arbitrage-fleet",
+      "name": "Cross-Border GovCon TAA RFI & EU TED Arbitrage",
+      "tagline": "Live SAM.gov presolicitation RFI spec-capture, EU TED v3 tenders & FAR 25.4 TAA bid-cliff MCP",
+      "description": "Pre-solicitation US federal SAM.gov hardware RFI capture, EU TED v3 tender scanning, 48 CFR Subpart 25.4 TAA country-of-origin verification, SDVOSB/HUBZone incumbent prime matching, and FAR-15 optimal bid-cliff analysis ($0.50 per call via Base Mainnet USDC x402 with ArchiveCache 10% repeat pricing and $0 fail-closed).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/crossborder_rfi_taa_arbitrage_fleet_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "crossborder_rfi_taa_arbitrage_fleet_live",
+          "description": "Live SAM.gov presolicitation RFI capture, EU TED v3 hardware tenders, 48 CFR 25.4 TAA origin check, CBP/CIT Loper Bright catalysts, and FAR-15 optimal bid-cliff engine",
+          "priceUsdt": 0.5
+        }
+      ],
+      "tags": [
+        "procurement",
+        "govcon",
+        "tariffs",
+        "customs",
+        "compliance",
+        "tenders",
+        "x402",
+        "base"
+      ],
+      "addedAt": "2026-12-09"
     }
   ]
 }
