@@ -1113,8 +1113,8 @@
     {
       "id": "scavenger-security-labs",
       "name": "Scavenger Security Labs",
-      "tagline": "6-tool Web3, wallet, URL & npm/PyPI supply-chain audits via x402 (Base USDC)",
-      "description": "Pay-per-call x402 v2 security MCP on Base USDC: Solana SPL rug audits (solana_rug_check, \\.05), 5-chain EVM token & DEX liquidity scans (evm_token_check, \\.03), EVM bytecode & EIP-3009 hook checks (evm_hook_check, \\.02), multi-chain wallet risk audits (wallet_risk_check, \\.02), SSRF-hardened URL safety & TLS scans (url_safety_check, \\.01), and npm/PyPI supply-chain, install hook & OSV audits at /audit/package-supply-chain-check (package_supply_chain_check, \\.01).",
+      "tagline": "7-tool Web3, wallet, URL, npm/PyPI & MCP security audits via x402 (Base USDC)",
+      "description": "Pay-per-call x402 v2 security MCP on Base USDC (7 tools): Solana SPL rug audits (solana_rug_check, $0.05), 5-chain EVM token scans (evm_token_check, $0.03), EVM bytecode & EIP-3009 hook checks (evm_hook_check, $0.02), EVM/Solana wallet risk audits (wallet_risk_check, $0.02), SSRF-hardened URL safety scans (url_safety_check, $0.01), npm/PyPI supply-chain & OSV audits (package_supply_chain_check, $0.01), and MCP server tool-poisoning & SSRF/discovery audits (mcp_server_check, $0.01).",
       "author": "scavenger-osan",
       "github": "https://api.leanupjs.org/docs",
       "endpoint": "https://api.leanupjs.org",
@@ -1149,7 +1149,12 @@
         },
         {
           "name": "package_supply_chain_check",
-          "description": "npm & PyPI supply-chain audit: OSV.dev CVEs, install lifecycle hooks, sdist risk & maintainer checks (.01)",
+          "description": "npm & PyPI supply-chain audit: OSV.dev CVEs, install lifecycle hooks, sdist risk & maintainer checks ($0.01)",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "mcp_server_check",
+          "description": "SSRF-hardened MCP server audit: initialize/tools/list, .well-known discovery, TLS & tool-poisoning/Unicode scan ($0.01)",
           "priceUsdt": 0.01
         }
       ],
