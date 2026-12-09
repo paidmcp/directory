@@ -1113,8 +1113,8 @@
     {
       "id": "scavenger-security-labs",
       "name": "Scavenger Security Labs",
-      "tagline": "4-tool Web3 & AI agent URL security audits via x402 (Base USDC)",
-      "description": "Pay-per-call x402 v2 security microservice & Remote MCP on Base USDC. Runs live Solana SPL rug-pull concentration audits (solana_rug_check, $0.05), 5-chain EVM token risk & DEX liquidity scans across Base/ETH/Arbitrum/Optimism/BSC (evm_token_check, $0.03), EVM/x402 bytecode & EIP-3009 hook inspection (evm_hook_check, $0.02), and SSRF-hardened URL safety, DNS/IP, TLS, redirect & prompt-injection/phishing checks (url_safety_check, $0.01).",
+      "tagline": "5-tool Web3 wallet, token & URL security audits via x402 (Base USDC)",
+      "description": "Pay-per-call x402 v2 security microservice & Remote MCP on Base USDC. Runs live Solana SPL rug-pull concentration audits (solana_rug_check, $0.05), 5-chain EVM token risk & DEX liquidity scans across Base/ETH/Arbitrum/Optimism/BSC (evm_token_check, $0.03), EVM/x402 bytecode & EIP-3009 hook inspection (evm_hook_check, $0.02), multi-chain EVM & Solana wallet/address risk & balance audits at /audit/wallet-risk-check (wallet_risk_check, $0.02), and SSRF-hardened URL safety, DNS/IP, TLS, redirect & prompt-injection/phishing checks (url_safety_check, $0.01).",
       "author": "scavenger-osan",
       "github": "https://api.leanupjs.org/docs",
       "endpoint": "https://api.leanupjs.org",
@@ -1138,6 +1138,11 @@
           "priceUsdt": 0.02
         },
         {
+          "name": "wallet_risk_check",
+          "description": "Multi-chain EVM & Solana wallet/address risk, contract/proxy classification, gas & USDC balance audit ($0.02)",
+          "priceUsdt": 0.02
+        },
+        {
           "name": "url_safety_check",
           "description": "SSRF-hardened URL safety, public-IP DNS, TLS cert, redirect chain, and prompt-injection/phishing audit ($0.01)",
           "priceUsdt": 0.01
@@ -1149,8 +1154,8 @@
         "base",
         "evm",
         "solana",
+        "wallet-risk",
         "url-safety",
-        "ssrf",
         "mcp"
       ],
       "addedAt": "2026-12-08"
