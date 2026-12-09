@@ -1314,7 +1314,7 @@
     },
     {
       "id": "epistemic-verify-x402",
-      "name": "Epistemic Liquidation — AI Eval, GRIM/GRIMMER & Roofline Verifier",
+      "name": "Epistemic Verify — AI Eval, GRIM/GRIMMER & Roofline",
       "tagline": "Deterministic AI eval-harness AST auditor, exact GRIM/GRIMMER paper math & GPU HBM roofline physics verifier",
       "description": "Stateless Cloudflare Edge deterministic verification server exposing exact integer-scale GRIM/GRIMMER statistical impossibility audits, GPU HBM memory-bandwidth roofline decode bounds, and Python AI eval-harness AST defect scanning (powering upstream fixes in EleutherAI, SWE-bench, Ragas, Braintrust autoevals, and LangChain openevals), settled in Base USDC via x402.",
       "author": "pjrpjr",
