@@ -1277,6 +1277,40 @@
         "contracts"
       ],
       "addedAt": "2026-12-08"
+    },
+    {
+      "id": "veritas-formal-verifier",
+      "name": "Veritas Formal ZK & Lean 4 Verifier",
+      "tagline": "Defensive Circom Groebner-basis/Z3 circuit auditor and Lean 4.36.0 formal theorem certificates",
+      "description": "Defensive formal-verification server providing on-demand Circom R1CS Groebner-basis and Z3 underconstraint auditing (audited across 10 production ZK repos / 399 templates) plus Lean 4.36.0 machine-checked theorem certificates with RFC-3161 timestamps, settled in Base USDC via x402.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/veritas-axiom-oracle",
+      "endpoint": "https://veritas.fastmesh.dev/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "veritas_zk_formal_audit",
+          "description": "Defensive Circom R1CS Groebner-basis and Z3 formal verification dossier ($1.00 USDC on Base)",
+          "priceUsdt": 1
+        },
+        {
+          "name": "veritas_lean4_certificate",
+          "description": "Lean 4.36.0 kernel-verified 33-theorem and 28 live settlement certificate package ($0.25 USDC on Base)",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "zk",
+        "circom",
+        "formal-verification",
+        "security",
+        "lean4"
+      ],
+      "addedAt": "2026-12-09"
     }
   ]
 }
