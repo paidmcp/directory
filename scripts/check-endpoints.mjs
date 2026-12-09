@@ -23,6 +23,10 @@ import path from "node:path";
 
 const TIMEOUT_MS = 20_000;
 const PROTOCOL_VERSION = "2025-06-18";
+// tools/list is paginated (MCP 2025-06-18 nextCursor). A server with a large
+// catalog returns one page per request, so the checker must follow cursors or
+// it judges a partial list. The cap only stops a server that never terminates.
+const MAX_TOOL_PAGES = 200;
 
 function parseArgs(argv) {
   const args = { ids: [], changed: null, report: null };
@@ -515,11 +519,26 @@ async function checkListing(mcp) {
     }
     await session.notify("notifications/initialized");
 
-    const list = await session.request("tools/list", {});
-    const liveTools = list.message?.result?.tools;
-    if (!Array.isArray(liveTools)) {
-      result.notes.push(`tools/list failed (HTTP ${list.status})`);
-      return result;
+    const liveTools = [];
+    let cursor;
+    for (let page = 0; page < MAX_TOOL_PAGES; page++) {
+      const list = await session.request(
+        "tools/list",
+        cursor ? { cursor } : {},
+      );
+      const tools = list.message?.result?.tools;
+      if (!Array.isArray(tools)) {
+        result.notes.push(`tools/list failed (HTTP ${list.status})`);
+        return result;
+      }
+      liveTools.push(...tools);
+      cursor = list.message?.result?.nextCursor;
+      if (typeof cursor !== "string" || cursor === "") break;
+    }
+    if (typeof cursor === "string" && cursor !== "") {
+      result.notes.push(
+        `tools/list did not finish within ${MAX_TOOL_PAGES} pages; judging the union read so far`,
+      );
     }
     const liveByName = new Map(liveTools.map((tool) => [tool.name, tool]));
     const missing = mcp.tools
