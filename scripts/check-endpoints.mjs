@@ -579,7 +579,7 @@ async function checkListing(mcp) {
     result.ok = acceptance.ok && missing.length === 0;
     if (acceptance.ok) {
       result.notes.push(
-        `${liveTools.length} live tools; "${probe.name}" requires payment (${request.style}) and ${acceptance.note}`,
+        `${liveByName.size} live tools; "${probe.name}" requires payment (${request.style}) and ${acceptance.note}`,
         ...chainNotes(mcp, request.challenge),
       );
     } else {
