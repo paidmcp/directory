@@ -1341,6 +1341,75 @@
         "base"
       ],
       "addedAt": "2026-12-07"
+    },
+    {
+      "id": "crossborder-rfi-taa-arbitrage-fleet",
+      "name": "Cross-Border GovCon TAA RFI & EU TED Arbitrage",
+      "tagline": "Live SAM.gov presolicitation RFI spec-capture, EU TED v3 tenders & FAR 25.4 TAA bid-cliff MCP",
+      "description": "Pre-solicitation US federal SAM.gov hardware RFI capture, EU TED v3 tender scanning, 48 CFR Subpart 25.4 TAA country-of-origin verification, SDVOSB/HUBZone incumbent prime matching, and FAR-15 optimal bid-cliff analysis ($0.50 per call via Base Mainnet USDC x402 with ArchiveCache 10% repeat pricing and $0 fail-closed).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/crossborder_rfi_taa_arbitrage_fleet_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "crossborder_rfi_taa_arbitrage_fleet_live",
+          "description": "Live SAM.gov presolicitation RFI capture, EU TED v3 hardware tenders, 48 CFR 25.4 TAA origin check, CBP/CIT Loper Bright catalysts, and FAR-15 optimal bid-cliff engine",
+          "priceUsdt": 0.5
+        }
+      ],
+      "tags": [
+        "procurement",
+        "govcon",
+        "tariffs",
+        "customs",
+        "compliance",
+        "tenders",
+        "x402",
+        "base"
+      ],
+      "addedAt": "2026-12-09"
+    },
+    {
+      "id": "epistemic-verify-x402",
+      "name": "Epistemic Verify — AI Eval, GRIM/GRIMMER & Roofline",
+      "tagline": "Deterministic AI eval-harness AST auditor, exact GRIM/GRIMMER paper math & GPU HBM roofline physics verifier",
+      "description": "Stateless Cloudflare Edge deterministic verification server exposing exact integer-scale GRIM/GRIMMER statistical impossibility audits, GPU HBM memory-bandwidth roofline decode bounds, and Python AI eval-harness AST defect scanning (powering upstream fixes in EleutherAI, SWE-bench, Ragas, Braintrust autoevals, and LangChain openevals), settled in Base USDC via x402.",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/academic-sota-falsifier-viral-engine",
+      "endpoint": "https://epistemic.fastmesh.dev/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "epistemic_grim_grimmer_audit",
+          "description": "Exact integer-scale GRIM & GRIMMER paper statistics impossibility audit with SHA-256 certificate ($0.25 USDC on Base)",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "epistemic_roofline_physics_audit",
+          "description": "GPU HBM memory-bandwidth decode tok/s roofline physics verification with SHA-256 certificate ($0.25 USDC on Base)",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "epistemic_eval_harness_scan",
+          "description": "Deterministic AI eval-harness source audit flagging unsandboxed eval/exec, silent swallows, global random.seed, and unpinned datasets ($1.00 USDC on Base)",
+          "priceUsdt": 1
+        }
+      ],
+      "tags": [
+        "base",
+        "x402",
+        "ai-evals",
+        "verification",
+        "statistics",
+        "security",
+        "mcp"
+      ],
+      "addedAt": "2026-12-09"
     }
   ]
 }
