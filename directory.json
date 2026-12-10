@@ -1311,6 +1311,36 @@
         "lean4"
       ],
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "sovereign-tariff-fleet",
+      "name": "Sovereign Tariff Exchange — Z3 Duty Drawback & HTS Inverter",
+      "tagline": "Z3 USITC 2026HTSRev24 tariff-tree inverter, 19 U.S.C. 1313(j)(2) duty-drawback matcher & US FTZ verifier",
+      "description": "Deterministic US/EU customs tariff-tree inversion (19 CFR 146.65 US FTZ, USMCA RVC & WTO Art. 8) and 19 U.S.C. 1313(j)(2) unused substitution duty drawback verification backed by live USITC 2026HTSRev24, US Census bilateral liquidity & SEC EDGAR ($0.25 per call via Base Mainnet USDC x402 with ArchiveCache 10% repeat pricing and $0 fail-closed).",
+      "author": "pjrpjr",
+      "github": "https://github.com/pjrpjr/sovereign-tariff-fleet",
+      "endpoint": "https://bazaar.fastmesh.dev/x402/cards/z3_hts_tariff_drawback_inverter_live",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "z3_hts_tariff_drawback_inverter_live",
+          "description": "Live USITC 2026HTSRev24 HTS & Chapter 99 lookup, SEC EDGAR duty-drawback target discovery, 19 U.S.C. 1313(j)(2) / 19 CFR 190 drawback verification, and US FTZ/USMCA/WTO Art. 8 origin inversion",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": [
+        "customs",
+        "tariffs",
+        "drawback",
+        "trade-compliance",
+        "sec-edgar",
+        "compliance",
+        "x402",
+        "base"
+      ],
+      "addedAt": "2026-12-07"
     }
   ]
 }
