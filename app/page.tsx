@@ -132,7 +132,9 @@ function Ticker({ hidden = false }: { hidden?: boolean }) {
 }
 
 export default function HomePage() {
-  const example = liveMcps[0];
+  // The first listing ever added, so the hero example stays the same as new
+  // listings arrive at the top of the list.
+  const example = liveMcps[liveMcps.length - 1];
 
   return (
     <main>
