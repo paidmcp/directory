@@ -1415,6 +1415,33 @@
         "mcp"
       ],
       "addedAt": "2026-12-09"
+    },
+    {
+      "id": "stunlist-x402-preflight",
+      "name": "StunList x402 Preflight",
+      "tagline": "Check an x402 seller's payment terms before your agent signs",
+      "description": "x402_preflight fetches the live 402 of the endpoint you are about to pay (it never pays it) and checks the terms: canonical stablecoin contract for the network, mainnet vs testnet, a valid payTo, integer amounts, and whether the seller's own /.well-known/x402 lists the same payTo. Returns consistent, review or do_not_pay with the issues found. Bad URLs, unreachable endpoints and non-402 URLs are never charged. The other StunList MCP tools are free, including a cached x402_preflight_lite.",
+      "author": "stunlist",
+      "github": "https://github.com/stunlist1/stunlist-mcp",
+      "endpoint": "https://stunlist.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "solana"],
+      "tools": [
+        {
+          "name": "x402_preflight",
+          "description": "Live check of an x402 endpoint's payment terms before you pay it: verdict consistent, review or do_not_pay, with issues, price and networks",
+          "priceUsdt": 0.002
+        }
+      ],
+      "tags": [
+        "x402",
+        "payment-safety",
+        "preflight",
+        "trust",
+        "developer-tools"
+      ],
+      "addedAt": "2026-12-10"
     }
   ]
 }
