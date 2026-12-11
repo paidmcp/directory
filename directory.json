@@ -1442,6 +1442,100 @@
         "developer-tools"
       ],
       "addedAt": "2026-12-10"
+    },
+    {
+      "id": "redwood-agent-supply",
+      "name": "Redwood Agent Supply",
+      "tagline": "Pay-per-call security and developer checks for agents: CVEs, package vetting, CI and agent config audits",
+      "description": "A shop of small paid tools for coding agents, each one MCP tool call paid in USDC on Base through x402. Look up CVE sources, vet a package before install, audit GitHub Actions workflows, Docker build contexts, and agent settings files, verify x402 payment headers and EVM addresses, and validate JSON Schema. Invalid input is refused before any payment is taken. Free tools list the catalog and explain each offer.",
+      "author": "Redwood Agent Supply",
+      "github": "https://github.com/thejdubb02/redwood-agent-skills",
+      "endpoint": "https://redwoodagentsupply.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "buy_sploitly-cve-lookup",
+          "description": "Source references for one CVE id from Sploitly's verified feed: publisher, source link, terms link and fetch time, for redistributable sources only. found is false when no such source mentions the...",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "buy_sploitly-preinstall-vet",
+          "description": "Check 1 to 20 exact npm or PyPI package versions before installing them. For each package: stop, caution or ok advice, warnings, known malware and exploitation flags, made-up names...",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "buy_sploitly-package-detail",
+          "description": "Full advisory report for one exact npm or PyPI package version: advisory ids, severity, known-exploited flags, public exploit tools, exact fix versions and upgrade steps. The answer comes back in...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_sploitly-package-batch-check",
+          "description": "Verdict for 1 to 20 exact npm or PyPI package versions in one call: affected status, advisory count, worst severity, and known-exploited or malware flags for each package. Advisory ids and fix...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_sploitly-lockfile-report",
+          "description": "Dependency lockfile vulnerability fix report (package-lock.json, requirements.txt, poetry.lock, uv.lock). Returns a prioritized fix order (known exploited first), exact upgrade versions, and...",
+          "priceUsdt": 1.0
+        },
+        {
+          "name": "buy_utility-github-actions-audit",
+          "description": "Static security audit of a .github/workflows/*.yml file with line numbers: unpinned actions, pull_request_target checkouts, script injection, broad permissions, secrets: inherit, risky shell pipes...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_utility-docker-context-leak",
+          "description": "Simulate Docker BuildKit .dockerignore and Dockerfile COPY/ADD instructions against relative file paths (paths only, never contents) to flag secrets and .git metadata baked into the image,...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_utility-skill-file-lint",
+          "description": "Static spec and security check for SKILL.md, AGENTS.md and CLAUDE.md: frontmatter rules, hidden Unicode and homoglyphs with offsets, risky shell, secret shapes, instruction overrides and bundle...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_utility-agent-settings-audit",
+          "description": "Check a Claude Code settings file, .mcp.json or Codex config.toml for broad permissions, bypass modes, weak deny rules, stored secrets and unpinned MCP servers, with a SHA-256 output digest....",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "buy_utility-x402-payment-verify",
+          "description": "Offline check of an x402 v1/v2 exact EVM payment header against the seller's requirements: decode, scheme, network, asset, payTo, amount, time window, nonce, EIP-712 digest and recovered signer....",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "buy_utility-evm-address-check",
+          "description": "Offline check of an EVM address before sending: hex shape, EIP-55 checksum, zero, burn and precompile addresses, and address-poisoning lookalikes that share the first and last 3, 4 or 5 hex...",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "buy_utility-json-schema-validate",
+          "description": "Deterministic JSON Schema check of one JSON document: valid flag, sorted errors with JSON Pointer paths, a fixed keyword set with unsupported keywords refused, bounded regex, SHA-256 output digest.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "buy_utility-retry-idempotency",
+          "description": "Generate a stable SHA-256 idempotency key for a tool call and intent ID, and return a conservative verdict (SAFE_TO_RETRY, DUPLICATE, RECONCILE_FIRST or DO_NOT_RETRY) from the supplied attempt...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "buy_utility-prompt-cache-diff",
+          "description": "Compare two LLM request payloads to locate the first prefix divergence and likely cause (TTL expiry, timestamp, UUID, key order, tool/system edit, or message edit) with estimated cached vs...",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": [
+        "security",
+        "developer-tools",
+        "supply-chain",
+        "cve",
+        "ci",
+        "x402",
+        "mcp"
+      ],
+      "addedAt": "2026-12-11"
     }
   ]
 }
