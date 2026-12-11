@@ -25,8 +25,10 @@ const TIMEOUT_MS = 20_000;
 const PROTOCOL_VERSION = "2025-06-18";
 // tools/list is paginated (MCP 2025-06-18 nextCursor). A server with a large
 // catalog returns one page per request, so the checker must follow cursors or
-// it judges a partial list. The cap only stops a server that never terminates.
-const MAX_TOOL_PAGES = 200;
+// it judges a partial list. The cap only stops a server that never terminates:
+// 20 pages x 20s request timeout bounds a broken server at ~400s of CI, and no
+// real catalog needs more than 20 pages.
+const MAX_TOOL_PAGES = 20;
 
 function parseArgs(argv) {
   const args = { ids: [], changed: null, report: null };
