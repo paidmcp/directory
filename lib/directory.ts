@@ -8,10 +8,20 @@ import { isLive, type Mcp } from "./format";
  * props, so directory.json never lands in a browser bundle.
  */
 
-/** Live listings first, then the PaidMCP examples, each in file order. */
-export const mcps: Mcp[] = [...(data.mcps as Mcp[])].sort(
-  (a, b) => Number(isLive(b)) - Number(isLive(a)),
-);
+/**
+ * Live listings first, newest first by `addedAt` (on the same day, the one
+ * added later to directory.json comes first), then the PaidMCP examples in
+ * file order.
+ */
+export const mcps: Mcp[] = (data.mcps as Mcp[])
+  .map((mcp, index) => ({ mcp, index }))
+  .sort((a, b) => {
+    const live = Number(isLive(b.mcp)) - Number(isLive(a.mcp));
+    if (live !== 0) return live;
+    if (!isLive(a.mcp)) return a.index - b.index;
+    return b.mcp.addedAt.localeCompare(a.mcp.addedAt) || b.index - a.index;
+  })
+  .map(({ mcp }) => mcp);
 
 export const liveMcps = mcps.filter(isLive);
 export const exampleMcps = mcps.filter((mcp) => !isLive(mcp));
