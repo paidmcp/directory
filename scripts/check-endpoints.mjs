@@ -25,10 +25,13 @@ const TIMEOUT_MS = 20_000;
 const PROTOCOL_VERSION = "2025-06-18";
 // tools/list is paginated (MCP 2025-06-18 nextCursor). A server with a large
 // catalog returns one page per request, so the checker must follow cursors or
-// it judges a partial list. The cap only stops a server that never terminates:
-// 20 pages x 20s request timeout bounds a broken server at ~400s of CI, and no
-// real catalog needs more than 20 pages.
-const MAX_TOOL_PAGES = 20;
+// it judges a partial list. Two bounds only stop a server that never
+// terminates: 200 pages, and a 120s wall-clock budget for the whole loop
+// (20s per request means 200 pages of a broken server could otherwise hold CI
+// for an hour). The loop also stops as soon as every tool named in the
+// listing has been found, so an ordinary server finishes on page 1.
+const MAX_TOOL_PAGES = 200;
+const LIST_TIME_BUDGET_MS = 120_000;
 
 function parseArgs(argv) {
   const args = { ids: [], changed: null, report: null };
@@ -522,8 +525,16 @@ async function checkListing(mcp) {
     await session.notify("notifications/initialized");
 
     const liveTools = [];
+    const wanted = new Set(mcp.tools.map((tool) => tool.name));
+    const allWantedFound = () => {
+      const found = new Set(liveTools.map((tool) => tool.name));
+      return [...wanted].every((name) => found.has(name));
+    };
     let cursor;
+    let finished = false;
+    const listStartedAt = Date.now();
     for (let page = 0; page < MAX_TOOL_PAGES; page++) {
+      if (Date.now() - listStartedAt >= LIST_TIME_BUDGET_MS) break;
       const list = await session.request(
         "tools/list",
         cursor ? { cursor } : {},
@@ -534,12 +545,19 @@ async function checkListing(mcp) {
         return result;
       }
       liveTools.push(...tools);
+      if (allWantedFound()) {
+        finished = true;
+        break;
+      }
       cursor = list.message?.result?.nextCursor;
-      if (typeof cursor !== "string" || cursor === "") break;
+      if (typeof cursor !== "string" || cursor === "") {
+        finished = true;
+        break;
+      }
     }
-    if (typeof cursor === "string" && cursor !== "") {
+    if (!finished) {
       result.notes.push(
-        `tools/list did not finish within ${MAX_TOOL_PAGES} pages; judging the union read so far`,
+        `tools/list did not finish within ${MAX_TOOL_PAGES} pages or ${LIST_TIME_BUDGET_MS / 1000}s; judging the union read so far`,
       );
     }
     const liveByName = new Map(liveTools.map((tool) => [tool.name, tool]));
