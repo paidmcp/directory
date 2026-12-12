@@ -28,6 +28,9 @@ function parseArgs(argv) {
   const args = { ids: [], changed: null, report: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    // pnpm 10 passes the `--` from `pnpm run check:endpoints -- --id x`
+    // through to the script; older pnpm and npm drop it.
+    if (arg === "--") continue;
     if (arg === "--id") args.ids.push(argv[(i += 1)]);
     else if (arg === "--changed") args.changed = argv[(i += 1)];
     else if (arg === "--report") args.report = argv[(i += 1)];
