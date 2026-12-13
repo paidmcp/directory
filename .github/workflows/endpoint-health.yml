@@ -1,8 +1,9 @@
 name: Endpoint health
 
 # Daily check that every listed endpoint still answers MCP and still asks for
-# x402 payment. Keeps one open issue (label "endpoint-health") up to date while
-# anything fails and closes it once everything passes again.
+# x402 payment, to the listed payTo wallet when the listing gives one. Keeps
+# one open issue (label "endpoint-health") up to date while anything fails and
+# closes it once everything passes again.
 
 on:
   schedule:
@@ -60,6 +61,10 @@ jobs:
             echo
             cat "$RUNNER_TEMP/report.md"
             echo
+            if grep -q "differs from listed payTo" "$RUNNER_TEMP/report.md"; then
+              echo "A \"live wallet ... differs from listed payTo\" note means the server now asks to be paid to a wallet other than the one in its listing. Confirm the change with the listing's maintainer before updating \`payTo\`."
+              echo
+            fi
             echo "Last run: $RUN_URL"
             echo
             echo "Reach out to the maintainers of failing listings, and remove listings that stay down."

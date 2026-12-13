@@ -7,6 +7,12 @@
 //   4. the server reads payments: a payment with an invalid (all-zero)
 //      signature, sent the way the server asked for it, gets a different
 //      answer than no payment at all. Such a payment can never settle.
+//   5. when the listing gives a `payTo`, the wallets the payment request asks
+//      to be paid to match it on every listed chain. Without one, the live
+//      wallets are printed so they can be added.
+//
+// Wallets that more than one checked listing is paid to are printed at the
+// end, for information only.
 //
 // Usage:
 //   node scripts/check-endpoints.mjs                 # every listing
@@ -16,10 +22,20 @@
 //   --report report.md   also write a Markdown report to this file
 //
 // Exits with code 1 when any checked listing fails.
+//
+// scripts/backfill-payto.mjs imports checkListing from here; the checks only
+// run when this file is the script being run.
 
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import {
+  CHAIN_BY_NETWORK,
+  livePayTo,
+  payeeCheck,
+  sharedWallets,
+} from "../lib/payee.mjs";
 
 const TIMEOUT_MS = 20_000;
 const PROTOCOL_VERSION = "2025-06-18";
@@ -269,18 +285,6 @@ function paymentRequest(response) {
   return null;
 }
 
-// CAIP-2 networks of the mainnets in chains.json. Testnets are left out:
-// a server in test mode offers them, and they are not listing chains.
-const CHAIN_BY_NETWORK = {
-  "eip155:8453": "base",
-  "eip155:9745": "plasma",
-  "eip155:137": "polygon",
-  "eip155:42161": "arbitrum",
-  "eip155:10": "optimism",
-  "eip155:43114": "avalanche",
-  "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": "solana",
-};
-
 /**
  * Compares the chains a server offers in its payment request with the ones
  * its listing claims. Informational: it never fails a listing.
@@ -510,10 +514,21 @@ async function sendInvalidPayment(session, toolCall, unpaid, request) {
   };
 }
 
-async function checkListing(mcp) {
+/**
+ * Runs every check on one listing. `livePayTo` is the wallets its payment
+ * request asks to be paid to, by chain id (see lib/payee.mjs), once the
+ * checker got that far.
+ */
+export async function checkListing(mcp) {
   const base = mcp.endpoint.replace(/\/$/, "");
   const session = new McpSession(`${base}/mcp`);
-  const result = { id: mcp.id, endpoint: `${base}/mcp`, ok: false, notes: [] };
+  const result = {
+    id: mcp.id,
+    endpoint: `${base}/mcp`,
+    ok: false,
+    notes: [],
+    livePayTo: null,
+  };
 
   try {
     const init = await session.request("initialize", {
@@ -593,21 +608,26 @@ async function checkListing(mcp) {
       return result;
     }
 
+    result.livePayTo = livePayTo(request.challenge);
+    const payee = payeeCheck(mcp, result.livePayTo);
+
     const acceptance = await probePaymentAcceptance(
       session,
       toolCall,
       call,
       request,
     );
-    result.ok = acceptance.ok && missing.length === 0;
+    result.ok = acceptance.ok && missing.length === 0 && payee.ok;
     if (acceptance.ok) {
       result.notes.push(
         `${liveByName.size} live tools; "${probe.name}" requires payment (${request.style}) and ${acceptance.note}`,
         ...chainNotes(mcp, request.challenge),
+        ...payee.notes,
       );
     } else {
       result.notes.push(
         `"${probe.name}" requires payment but ${acceptance.note}`,
+        ...payee.notes,
       );
     }
   } catch (error) {
@@ -619,48 +639,89 @@ async function checkListing(mcp) {
   return result;
 }
 
-function toMarkdown(results) {
+/** One line per wallet that more than one checked listing is paid to. */
+function sharedWalletLines(listings, results) {
+  const live = new Map(results.map((r) => [r.id, r.livePayTo ?? {}]));
+  return sharedWallets(
+    listings.map((mcp) => ({
+      id: mcp.id,
+      payTo: mcp.payTo,
+      live: live.get(mcp.id),
+    })),
+  ).map(
+    (entry) =>
+      `${entry.wallet} (${entry.chains.join(", ")}) is the payee of ${entry.ids.length} listings: ${entry.ids.join(", ")}`,
+  );
+}
+
+function toMarkdown(results, shared) {
   const rows = results.map(
     (r) =>
       `| ${r.ok ? "✅" : "❌"} | \`${r.id}\` | ${r.endpoint} | ${r.notes.join("; ").replace(/\|/g, "\\|")} |`,
   );
-  return [
+  const table = [
     "| | Listing | MCP endpoint | Result |",
     "|---|---|---|---|",
     ...rows,
   ].join("\n");
+  if (shared.length === 0) return table;
+  return [
+    table,
+    "**Shared seller wallets** (information only; one operator may run several listings):",
+    shared.map((line) => `- ${line}`).join("\n"),
+  ].join("\n\n");
 }
 
-let args;
-let listings;
-try {
-  args = parseArgs(process.argv.slice(2));
-  listings = selectListings(args);
-} catch (error) {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exit(2);
-}
+async function main() {
+  let args;
+  let listings;
+  try {
+    args = parseArgs(process.argv.slice(2));
+    listings = selectListings(args);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(2);
+  }
 
-if (listings.length === 0) {
-  console.log("No listings to check.");
-  if (args.report) fs.writeFileSync(args.report, "No listings to check.\n");
-  process.exit(0);
-}
+  if (listings.length === 0) {
+    console.log("No listings to check.");
+    if (args.report) fs.writeFileSync(args.report, "No listings to check.\n");
+    process.exit(0);
+  }
 
-const results = await Promise.all(listings.map(checkListing));
-for (const r of results) {
-  console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.id}  ${r.notes.join("; ")}`);
-}
+  const results = await Promise.all(listings.map(checkListing));
+  for (const r of results) {
+    console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.id}  ${r.notes.join("; ")}`);
+  }
 
-const markdown = toMarkdown(results);
-if (args.report) fs.writeFileSync(args.report, `${markdown}\n`);
-if (process.env.GITHUB_STEP_SUMMARY) {
-  fs.appendFileSync(
-    process.env.GITHUB_STEP_SUMMARY,
-    `## Endpoint check\n\n${markdown}\n`,
+  const shared = sharedWalletLines(listings, results);
+  if (shared.length > 0) {
+    console.log(
+      "\nShared seller wallets (information only; one operator may run several listings):",
+    );
+    for (const line of shared) console.log(`  ${line}`);
+  }
+
+  const markdown = toMarkdown(results, shared);
+  if (args.report) fs.writeFileSync(args.report, `${markdown}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      `## Endpoint check\n\n${markdown}\n`,
+    );
+  }
+
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(
+    `\n${results.length - failed}/${results.length} listings passed.`,
   );
+  process.exit(failed > 0 ? 1 : 0);
 }
 
-const failed = results.filter((r) => !r.ok).length;
-console.log(`\n${results.length - failed}/${results.length} listings passed.`);
-process.exit(failed > 0 ? 1 : 0);
+// Run the checks only when this file is the script, not when it is imported.
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+  await main();
+}
