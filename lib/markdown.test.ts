@@ -89,6 +89,17 @@ describe("Markdown pages", () => {
     }
   });
 
+  it("give a listing's seller wallets when it has a payTo", () => {
+    const withPayTo = mcps.find((mcp) => mcp.payTo);
+    expect(withPayTo).toBeDefined();
+    const page = markdownFor(["mcp", withPayTo!.id]) ?? "";
+    for (const address of Object.values(withPayTo!.payTo!)) {
+      expect(page).toContain(`\`${address}\``);
+    }
+    const without = mcps.find((mcp) => !mcp.payTo);
+    expect(markdownFor(["mcp", without!.id])).not.toContain("Seller wallet");
+  });
+
   it("list every tool with its price on a listing page", () => {
     const mcp = mcps[0];
     const page = markdownFor(["mcp", mcp.id]) ?? "";

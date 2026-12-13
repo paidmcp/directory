@@ -1,6 +1,6 @@
 import "server-only";
 import { CAP_SETTINGS, capOutcome, capsSentence, capsSummary } from "./caps";
-import { clientTestnets, paymentOptions } from "./chains";
+import { clientTestnets, paymentOptions, sellerWallets } from "./chains";
 import {
   chainCollections,
   cheapestTools,
@@ -171,6 +171,7 @@ function listingMarkdown(mcp: Mcp): string {
       `| \`${tool.name}\` | ${money(tool.priceUsdt)} | ${capOutcomeText[capOutcome(tool.priceUsdt)].label} | ${tool.description.replace(/\|/g, "\\|")} |`,
   );
   const listedIn = collectionsFor(mcp);
+  const wallets = sellerWallets(mcp);
 
   return page(
     mcp.name,
@@ -181,6 +182,11 @@ function listingMarkdown(mcp: Mcp): string {
       `Endpoint: ${mcp.endpoint} (MCP at ${mcp.endpoint}/mcp)`,
       `Listing: ${mcp.listingType}${mcp.trialSupported ? ", free testnet trial" : ""}`,
       `Pay with: ${paymentOptions(mcp.chains)}`,
+      ...(wallets.length > 0
+        ? [
+            `Seller wallet (payTo): ${wallets.map((w) => `${w.chain.label} \`${w.address}\``).join(", ")}`,
+          ]
+        : []),
       `Author: ${mcp.author}`,
       `Source: ${mcp.github}`,
       `Tags: ${mcp.tags.join(", ")}`,

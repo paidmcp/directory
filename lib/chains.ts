@@ -1,4 +1,5 @@
 import chainConfig from "../chains.json";
+import type { Mcp } from "./format";
 
 export type Chain = {
   id: string;
@@ -63,4 +64,18 @@ export function clientTestnets(): string {
     clientChains.flatMap((chain) => (chain.testnet ? [chain.testnet] : [])),
     "and",
   );
+}
+
+/**
+ * The wallets a listing says it is paid to (its `payTo`), in the order of its
+ * chains. Empty when the listing gives none.
+ */
+export function sellerWallets(
+  mcp: Pick<Mcp, "chains" | "payTo">,
+): { chain: Chain; address: string }[] {
+  return mcp.chains.flatMap((id) => {
+    const chain = chains.find((c) => c.id === id);
+    const address = mcp.payTo?.[id];
+    return chain && address ? [{ chain, address }] : [];
+  });
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BadgePicker } from "@/components/BadgePicker";
 import { CollectionLinks } from "@/components/CollectionLinks";
 import { ConnectCard } from "@/components/ConnectCard";
+import { CopyButton } from "@/components/CopyButton";
 import { JsonLd } from "@/components/JsonLd";
 import {
   SampleCall,
@@ -15,7 +16,7 @@ import { CheckList } from "@/components/ui/CheckList";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { capsSummary } from "@/lib/caps";
-import { clientChains, paymentOptions } from "@/lib/chains";
+import { clientChains, paymentOptions, sellerWallets } from "@/lib/chains";
 import { collectionsFor, getCollection } from "@/lib/collections";
 import { collectionCopy } from "@/lib/content/collections";
 import { endpointChecks, endpointChecksNote } from "@/lib/content/home";
@@ -72,6 +73,7 @@ export default async function McpDetailPage({ params }: PageProps) {
     payable.length === 1 && payable[0] === "solana"
       ? "/client/solana"
       : "/client/chains";
+  const wallets = sellerWallets(mcp);
   const facts = [
     { label: "Pay with", value: pay },
     { label: "Price per call", value: priceRange(mcp.tools) },
@@ -134,6 +136,33 @@ export default async function McpDetailPage({ params }: PageProps) {
             </div>
           ))}
         </dl>
+        {wallets.length > 0 ? (
+          <div className="flex max-w-[760px] flex-col gap-3 rounded-xl border border-line bg-surface px-4.5 py-3.5">
+            <dl className="flex flex-col gap-3 text-sm">
+              {wallets.map(({ chain, address }) => (
+                <div key={chain.id} className="flex flex-col gap-1">
+                  <dt className="pm-eyebrow text-faint">
+                    Seller wallet on {chain.label}
+                  </dt>
+                  <dd className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    <span className="min-w-0 break-all font-mono text-13">
+                      {address}
+                    </span>
+                    <CopyButton
+                      text={address}
+                      label={`Copy ${chain.label} wallet`}
+                    />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-13 leading-normal text-muted">
+              The wallet this server is paid to, from its listing. The daily
+              check fails the listing if the server asks to be paid to a
+              different wallet.
+            </p>
+          </div>
+        ) : null}
         <p className="text-sm text-muted">
           {payable.length > 0 ? (
             <>
