@@ -1536,6 +1536,34 @@
         "mcp"
       ],
       "addedAt": "2026-12-11"
+    },
+    {
+      "id": "eu-cra-precheck",
+      "name": "EU Cyber Resilience Act (CRA) Pre-Check",
+      "tagline": "Is a product in scope of the EU Cyber Resilience Act, and which class? Rule-based, with article references.",
+      "description": "Takes eight answers about a product with digital elements and returns whether it falls under the EU Cyber Resilience Act (Regulation (EU) 2024/2847) and its class: default, important class I, important class II or critical. Each step carries the article it rests on (German notation). Fixed rules, no AI model: the same answers always give the same result. Incomplete or invalid answers are rejected before payment and never charged. A pre-check, not legal advice and not a conformity assessment.",
+      "author": "la-maschinerie",
+      "github": "https://github.com/la-maschinerie/katalog/tree/main/offers/eu-cra-precheck",
+      "endpoint": "https://eu-check.la-maschinerie.de",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "cra_precheck",
+          "description": "CRA scope and product class (default, important I/II, critical) from 8 answers, with the article behind each step. Deterministic, not legal advice. Invalid input is never charged.",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": [
+        "compliance",
+        "cyber-resilience-act",
+        "eu-regulation",
+        "cybersecurity",
+        "iot",
+        "x402"
+      ],
+      "addedAt": "2026-12-13"
     }
   ]
 }
