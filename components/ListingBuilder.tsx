@@ -15,7 +15,7 @@ import {
 } from "@/lib/listing";
 import { GITHUB } from "@/lib/site";
 
-type TextField = Exclude<keyof ListingForm, "chains">;
+type TextField = Exclude<keyof ListingForm, "chains" | "payTo">;
 
 const noSubscription = () => () => {};
 const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -84,6 +84,11 @@ export function ListingBuilder({
     onChange: (value: string) =>
       setForm((current) => ({ ...current, [key]: value })),
   });
+  const setPayTo = (chain: string, address: string) =>
+    setForm((current) => ({
+      ...current,
+      payTo: { ...current.payTo, [chain]: address },
+    }));
   const toggleChain = (id: string) =>
     setForm((current) => ({
       ...current,
@@ -158,6 +163,25 @@ export function ListingBuilder({
             ))}
           </div>
         </fieldset>
+        {form.chains.length > 0 ? (
+          <fieldset className="flex flex-col gap-4">
+            <legend className="mb-2 text-13 font-medium text-muted">
+              Seller wallet per chain (payTo), optional and recommended
+            </legend>
+            {chains
+              .filter((chain) => form.chains.includes(chain.id))
+              .map((chain) => (
+                <Field
+                  key={chain.id}
+                  id={`listing-payto-${chain.id}`}
+                  label={`${chain.label} wallet that receives payments`}
+                  mono
+                  value={form.payTo[chain.id] ?? ""}
+                  onChange={(value) => setPayTo(chain.id, value)}
+                />
+              ))}
+          </fieldset>
+        ) : null}
       </form>
 
       <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-5">

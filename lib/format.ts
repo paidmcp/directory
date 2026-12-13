@@ -16,6 +16,11 @@ export type Mcp = {
   listingType: "live" | "example";
   trialSupported?: boolean;
   chains: string[];
+  /**
+   * The wallet the server is paid to on each chain, keyed by chain id. Only
+   * chains in `chains`. EVM addresses are EIP-55 checksummed.
+   */
+  payTo?: Record<string, string>;
   tools: Tool[];
   tags: string[];
   addedAt: string;

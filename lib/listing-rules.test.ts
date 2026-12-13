@@ -48,6 +48,47 @@ describe("validateListing", () => {
     ).toHaveLength(1);
   });
 
+  it("accepts an optional payTo for the listing's chains", () => {
+    expect(
+      problems({
+        chains: ["base", "solana"],
+        payTo: {
+          base: "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+          solana: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        },
+      }),
+    ).toEqual([]);
+    expect(
+      problems({
+        chains: ["base", "solana"],
+        payTo: { solana: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" },
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects a payTo that does not fit the rules", () => {
+    const evm = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
+    const payTo = (value: unknown, chains = ["base"]) =>
+      problems({ chains, payTo: value });
+    expect(payTo({ base: evm.toLowerCase() })).toEqual([
+      `x.payTo.base must be EIP-55 checksummed: use "${evm}"`,
+    ]);
+    expect(payTo({ base: "0x1234" })[0]).toContain("must be an EVM address");
+    expect(
+      payTo({ base: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" })[0],
+    ).toContain("must be an EVM address");
+    expect(payTo({ solana: evm }, ["solana"])[0]).toContain(
+      "must be a Solana address",
+    );
+    expect(payTo({ polygon: evm })[0]).toContain("not in chains");
+    expect(payTo({ ethereum: evm })[0]).toContain(
+      'unsupported chain "ethereum"',
+    );
+    expect(payTo({})[0]).toContain("at least one chain");
+    expect(payTo([evm])[0]).toContain("must be an object");
+    expect(payTo(evm)[0]).toContain("must be an object");
+  });
+
   it("reports every problem, not only the first", () => {
     expect(problems({ id: "Bad_Id", endpoint: "nope" }).length).toBe(2);
   });
@@ -56,6 +97,24 @@ describe("validateListing", () => {
 describe("the listing builder", () => {
   it("starts from an entry that passes the rules", () => {
     const draft = draftListing(exampleForm, today);
+    expect(draftProblems(draft, chainIds, today)).toEqual([]);
+  });
+
+  it("adds payTo only for chosen chains with a wallet filled in", () => {
+    const evm = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
+    expect(draftListing(exampleForm, today)).not.toHaveProperty("payTo");
+    const draft = draftListing(
+      {
+        ...exampleForm,
+        chains: ["base", "solana"],
+        payTo: { base: ` ${evm} `, solana: "", polygon: evm },
+      },
+      today,
+    );
+    expect(draft.payTo).toEqual({ base: evm });
+    expect(Object.keys(draft).indexOf("payTo")).toBe(
+      Object.keys(draft).indexOf("chains") + 1,
+    );
     expect(draftProblems(draft, chainIds, today)).toEqual([]);
   });
 

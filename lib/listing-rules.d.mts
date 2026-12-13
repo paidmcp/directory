@@ -18,6 +18,8 @@ export declare function isSlug(value: unknown): boolean;
 
 export declare function slugify(value: string): string;
 
+export declare function isSolanaChain(chainId: string): boolean;
+
 export declare function endpointKey(endpoint: string): string;
 
 export declare function validateListing(

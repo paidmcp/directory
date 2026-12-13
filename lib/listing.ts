@@ -12,6 +12,8 @@ export type ListingForm = {
   price: string;
   tags: string;
   chains: string[];
+  /** Optional seller wallet per chain id; blank ones are left out. */
+  payTo: Record<string, string>;
 };
 
 export const exampleForm: ListingForm = {
@@ -24,6 +26,7 @@ export const exampleForm: ListingForm = {
   price: "0.01",
   tags: "your-tag",
   chains: ["base"],
+  payTo: {},
 };
 
 const FALLBACK_ID = "your-mcp-id";
@@ -31,6 +34,12 @@ const FALLBACK_ID = "your-mcp-id";
 /** The directory.json entry for a filled-in form. `addedAt` is YYYY-MM-DD. */
 export function draftListing(form: ListingForm, addedAt: string): Mcp {
   const price = Number(form.price);
+  const payTo = Object.fromEntries(
+    form.chains.flatMap((chain) => {
+      const address = form.payTo[chain]?.trim();
+      return address ? [[chain, address]] : [];
+    }),
+  );
   return {
     id: slugify(form.name) || FALLBACK_ID,
     name: form.name,
@@ -42,6 +51,7 @@ export function draftListing(form: ListingForm, addedAt: string): Mcp {
     listingType: "live",
     trialSupported: false,
     chains: form.chains,
+    ...(Object.keys(payTo).length > 0 ? { payTo } : {}),
     tools: [
       {
         name: form.tool,
