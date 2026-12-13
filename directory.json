@@ -109,6 +109,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x963d450CA601d52B5D92a8540Aea8D4272223ae1" },
       "tools": [
         {
           "name": "deliverability_audit",
@@ -185,6 +186,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3D98800c64C345950E1eAaa076D88C12d1BF5F37" },
       "tools": [
         {
           "name": "repair_json",
@@ -246,6 +248,11 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base", "polygon", "solana"],
+      "payTo": {
+        "base": "0x7f4ce6C23F851F13b386EFdb22fE0d09821B9d53",
+        "polygon": "0x7f4ce6C23F851F13b386EFdb22fE0d09821B9d53",
+        "solana": "8iZbjedTiMYVYGE9PZBHPm7k2KeXRqWAuCpSAxHm7j68"
+      },
       "tools": [
         {
           "name": "health",
@@ -322,6 +329,7 @@
       "endpoint": "https://raen-mcp-gateway.fly.dev",
       "listingType": "live",
       "chains": ["base"],
+      "payTo": { "base": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f" },
       "tools": [
         {
           "name": "raen_law_lookup",
@@ -371,6 +379,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0xAa9BC6380C65fe6d99D0805837AE460D73A91CB2" },
       "tools": [
         {
           "name": "package_advisories",
@@ -405,6 +414,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0xfEbDbB880C7f323c145d61683874a45540208a68" },
       "tools": [
         {
           "name": "validate_multichain_address",
@@ -485,6 +495,7 @@
       "endpoint": "https://x402atlas.xyz",
       "listingType": "live",
       "chains": ["base"],
+      "payTo": { "base": "0x299cb831e8580f559e58064d4F145389dB418eCE" },
       "tools": [
         {
           "name": "scan_prompt_injection",
@@ -534,6 +545,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x445F7447532d3e9300194E289C7C023A5f3CFc9E" },
       "tools": [
         {
           "name": "solidity_triage",
@@ -565,6 +577,10 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0xB40d2B1B0717dA534e4A98463546cA3E58206cA0",
+        "solana": "CWJdBXpfaARqqWA6XrDXsVGVcZMM8rMcQbSfLqFwNeqc"
+      },
       "tools": [
         {
           "name": "contract_risk_verdict",
@@ -609,6 +625,7 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base"],
+      "payTo": { "base": "0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf" },
       "tools": [
         {
           "name": "x402-format-bytes",
@@ -784,6 +801,10 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0x882913dc8d1ee542Ad2Be19993Cb91867427196c",
+        "solana": "AdpD5RnFkBhm69mVfMCTN2oL3jt6Z5RaZuMp57jSRnJ2"
+      },
       "tools": [
         {
           "name": "painpoint_deep_dossier",
@@ -805,6 +826,10 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0x882913dc8d1ee542Ad2Be19993Cb91867427196c",
+        "solana": "AdpD5RnFkBhm69mVfMCTN2oL3jt6Z5RaZuMp57jSRnJ2"
+      },
       "tools": [
         {
           "name": "doc_clean_structure",
@@ -831,6 +856,7 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base"],
+      "payTo": { "base": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b" },
       "tools": [
         {
           "name": "kyb_check",
@@ -917,6 +943,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "bazaar_seo_serp_waterfall_pro",
@@ -938,6 +965,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "sovereign_live_domain_compliance_dossier",
@@ -967,6 +995,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "veritas_polytope_oracle_arb_shield_pro",
@@ -988,6 +1017,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "cash_mouth_myerson_menu_escrow",
@@ -1009,6 +1039,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "cash_mouth_pain_poach_converter",
@@ -1030,6 +1061,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "iron_router_live_proxy_actuator_v2",
@@ -1051,6 +1083,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
@@ -1072,6 +1105,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "us_zero_ram_web_markdown_fetch_live",
@@ -1093,6 +1127,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "veritas_sec_gaap_smt_falsifier_pro",
@@ -1121,6 +1156,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc" },
       "tools": [
         {
           "name": "solana_rug_check",
@@ -1186,6 +1222,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "multi_tsa_rfc3161_failover_molecule",
@@ -1215,6 +1252,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "us_tls_dnssec_dmarc_witness_live",
@@ -1236,6 +1274,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "evm_patch_drift_oracle_live",
@@ -1265,6 +1304,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "notary_codex_merkle_verifier_live",
@@ -1294,6 +1334,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "veritas_zk_formal_audit",
@@ -1328,6 +1369,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "z3_hts_tariff_drawback_inverter_live",
@@ -1358,6 +1400,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "crossborder_rfi_taa_arbitrage_fleet_live",
@@ -1388,6 +1431,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
       "tools": [
         {
           "name": "epistemic_grim_grimmer_audit",
@@ -1427,6 +1471,10 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0xFa0283A1c3416a0633D33798D7c949305e3E2Ae2",
+        "solana": "3B9w9iQrCn4LrmdmPqCttjms6DB1psZRPmA1aJre8SZS"
+      },
       "tools": [
         {
           "name": "x402_preflight",
@@ -1454,6 +1502,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x16e18eec24013645dDc0975074f9827BEb3Ea8BB" },
       "tools": [
         {
           "name": "buy_sploitly-cve-lookup",
@@ -1548,6 +1597,7 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
+      "payTo": { "base": "0x5dd572F80031243e83956251B36E1952Bab7f8AF" },
       "tools": [
         {
           "name": "cra_precheck",
