@@ -74,6 +74,7 @@ Listings are stored in `directory.json` and updated via pull requests.
 4. Check your endpoint: `pnpm run check:endpoints -- --id <your-id>`.
 5. Open a PR. The PR template asks for your endpoint, maintainer contact, and the check output.
 6. Optionally set `trialSupported: true` if your MCP supports free testnet onboarding.
+7. Optionally (recommended) add `payTo`, the wallet you are paid to per chain. The endpoint check prints it.
 
 ### Listing rules
 
@@ -81,6 +82,7 @@ Listings are stored in `directory.json` and updated via pull requests.
 
 - `endpoint` is the HTTPS base URL. Clients connect to `<endpoint>/mcp`, so don't include `/mcp`.
 - `chains` must come from `chains.json` and list only chains your endpoint accepts payment on (max 4). To request a new chain, open a PR that adds it to `chains.json` along with a live listing that uses it. In `chains.json`, `client` says whether paidmcp-client pays on the chain (set it to `false` for a new one until the client supports it), and `testnet` names the testnet the client uses in test mode. The daily endpoint check reports chains a server offers that its listing leaves out.
+- `payTo` is optional now and recommended: the wallet your endpoint is paid to on each chain, as `"payTo": { "base": "0x…", "solana": "…" }`, right after `chains`. Keys are chain ids from your listing's `chains`. EVM addresses must be EIP-55 checksummed and Solana addresses base58 (a 32-byte public key). `check:endpoints` prints the wallets your live payment request names so you can copy them, and fails the listing when the live wallet on a listed chain differs from `payTo`. Moving to a new wallet means updating `payTo` in a PR.
 - `tools` lists paid tools only, max 30, with names matching your live `tools/list`. `priceUsdt` is the price per call in US dollars; the token users pay with depends on the chain (see `token` in `chains.json`, e.g. USDC on Base, USDT0 on Plasma).
 - Up to 8 lowercase `tags`. `id` is a lowercase slug.
 - Only the documented fields are accepted. Put maintainer contact in the PR body and your project README.
@@ -120,11 +122,14 @@ Every PR runs:
 
     An HTTP 5xx, a dropped connection, a generic tool error, or the same answer as no payment all fail.
 
+  - **The payee must match `payTo`**, when the listing gives one: on every chain in `payTo`, each payment option in the live payment request must name that wallet (EVM addresses compared without regard to letter case). Without `payTo`, the check prints the live wallets as information.
   - The probe calls the first listed tool with placeholder arguments. It uses `const`, `default` or `examples` from the tool's input schema when they are given, so add `examples` if your tool would reject a placeholder like `"test"` before checking payment.
 
 - A production build.
 
-A daily workflow runs `check:endpoints` on every listing and keeps one open issue (label `endpoint-health`) listing anything that fails.
+A daily workflow runs `check:endpoints` on every listing and keeps one open issue (label `endpoint-health`) listing anything that fails, including a server that now asks to be paid to a different wallet than its `payTo`. The check also lists wallets that several listings are paid to, for information only: one operator may run several listings.
+
+`node scripts/backfill-payto.mjs` adds `payTo` to live listings that have none, from their live payment requests (`--dry-run` to preview, `--id` for one listing). It skips listings that fail the endpoint check and chains whose wallet it cannot read.
 
 ## License
 

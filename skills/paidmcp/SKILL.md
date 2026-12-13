@@ -37,7 +37,8 @@ https://paidmcp.dev/directory.json
 Each entry in `mcps` has `id`, `name`, `tagline`, `description`, `endpoint`,
 `chains`, `tags`, `listingType` (`live` or `example`), `trialSupported`, and
 `tools` (`name`, `description`, `priceUsdt`, the price per call in US
-dollars). The top-level `chains` array maps each chain id to the token paid on
+dollars). Many entries also have `payTo`, the wallet the server is paid to on
+each chain, keyed by chain id. The top-level `chains` array maps each chain id to the token paid on
 it (for example `base` to USDC).
 
 Match the user's task against tool names, descriptions and tags. Prefer

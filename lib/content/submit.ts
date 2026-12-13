@@ -44,6 +44,7 @@ export const submitSteps: Step[] = [
 export const listingRules = [
   "endpoint is the HTTPS base URL. Clients connect to <endpoint>/mcp, so do not include /mcp.",
   `chains lists only chains your endpoint accepts payment on, at most ${LIMITS.maxChains}, from chains.json.`,
+  'payTo is optional and recommended: the wallet your server is paid to on each chain, like { "base": "0x..." }, right after chains and only for chains in chains. EVM addresses are EIP-55 checksummed, Solana addresses base58. The endpoint check prints your live wallets to copy, and fails the listing if the server asks to be paid to a different one.',
   `tools lists paid tools only, at most ${LIMITS.maxTools}, with names matching your live tools/list. priceUsdt is the price per call in US dollars, at most $${LIMITS.maxPriceUsdt}.`,
   `Up to ${LIMITS.maxTags} tags, each a lowercase slug like developer-tools. id is a lowercase slug too.`,
   "Only the documented fields are accepted. Put maintainer contact in the PR and your project README.",
@@ -65,7 +66,7 @@ export const ciChecks = [
   },
   {
     name: "check:endpoints",
-    body: "Connects to your server, matches every listed tool and confirms it really reads payments.",
+    body: "Connects to your server, matches every listed tool, confirms it really reads payments and, with a payTo, that it asks to be paid to that wallet.",
   },
   {
     name: "format:check and build",
