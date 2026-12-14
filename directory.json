@@ -1614,6 +1614,32 @@
         "x402"
       ],
       "addedAt": "2026-12-13"
+    },
+    {
+      "id": "spendpreflight",
+      "name": "SpendPreflight",
+      "tagline": "Check a payee or review a store purchase before you pay.",
+      "description": "Screen a payee for possible sanctions matches or review a store and a quoted price against your rules. Each paid check costs 0.01 USDC on Base. Store Check defaults to free basic mode. Choose deep for outside evidence and a signed result. Results can be inconclusive.",
+      "author": "SpendPreflight",
+      "github": "https://github.com/spendpreflight/spendpreflight-js",
+      "endpoint": "https://api.spendpreflight.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "check_merchant",
+          "description": "Store Check in deep mode only. Review a proposed purchase and get a signed decision. Basic mode is free.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "check_payee",
+          "description": "Payee Check screens a name or address against the US sanctions list and checks domain details when supplied. Shared free trial first.",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": ["payments", "fraud", "retail", "sanctions"],
+      "addedAt": "2026-12-14"
     }
   ]
 }
