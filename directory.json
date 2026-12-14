@@ -1628,6 +1628,11 @@
       "chains": ["base"],
       "tools": [
         {
+          "name": "check_payee_input",
+          "description": "Screen one name, public domain or wallet address. Supply the required input string for a paid quote without a trial.",
+          "priceUsdt": 0.01
+        },
+        {
           "name": "check_merchant",
           "description": "Store Check in deep mode only. Review a proposed purchase and get a signed decision. Basic mode is free.",
           "priceUsdt": 0.01
