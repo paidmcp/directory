@@ -1796,7 +1796,7 @@
         },
         {
           "name": "agent-jobs-intel",
-          "description": "196 work-routes catalog (26 families) + live agent-job-board snapshots (bounty-feed, frantic, bountyhub): platforms, payout-rails, user-reqs, speed-tiers. Autopilot-refreshed intel for autonomous agents deciding where to work.",
+          "description": "196 work-routes catalog (26 families) + live agent-job-board snapshots: platforms, payout-rails, user-reqs, speed-tiers. Autopilot-refreshed intel for agents deciding where to work.",
           "priceUsdt": 0.25
         }
       ],
