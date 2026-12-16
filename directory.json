@@ -109,7 +109,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x963d450CA601d52B5D92a8540Aea8D4272223ae1" },
+      "payTo": {
+        "base": "0x963d450CA601d52B5D92a8540Aea8D4272223ae1"
+      },
       "tools": [
         {
           "name": "deliverability_audit",
@@ -186,7 +188,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3D98800c64C345950E1eAaa076D88C12d1BF5F37" },
+      "payTo": {
+        "base": "0x3D98800c64C345950E1eAaa076D88C12d1BF5F37"
+      },
       "tools": [
         {
           "name": "repair_json",
@@ -329,7 +333,9 @@
       "endpoint": "https://raen-mcp-gateway.fly.dev",
       "listingType": "live",
       "chains": ["base"],
-      "payTo": { "base": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f" },
+      "payTo": {
+        "base": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f"
+      },
       "tools": [
         {
           "name": "raen_law_lookup",
@@ -379,7 +385,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0xAa9BC6380C65fe6d99D0805837AE460D73A91CB2" },
+      "payTo": {
+        "base": "0xAa9BC6380C65fe6d99D0805837AE460D73A91CB2"
+      },
       "tools": [
         {
           "name": "package_advisories",
@@ -414,7 +422,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0xfEbDbB880C7f323c145d61683874a45540208a68" },
+      "payTo": {
+        "base": "0xfEbDbB880C7f323c145d61683874a45540208a68"
+      },
       "tools": [
         {
           "name": "validate_multichain_address",
@@ -495,7 +505,9 @@
       "endpoint": "https://x402atlas.xyz",
       "listingType": "live",
       "chains": ["base"],
-      "payTo": { "base": "0x299cb831e8580f559e58064d4F145389dB418eCE" },
+      "payTo": {
+        "base": "0x299cb831e8580f559e58064d4F145389dB418eCE"
+      },
       "tools": [
         {
           "name": "scan_prompt_injection",
@@ -545,7 +557,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x445F7447532d3e9300194E289C7C023A5f3CFc9E" },
+      "payTo": {
+        "base": "0x445F7447532d3e9300194E289C7C023A5f3CFc9E"
+      },
       "tools": [
         {
           "name": "solidity_triage",
@@ -617,7 +631,7 @@
     {
       "id": "minia2a",
       "name": "minia2a agent API marketplace",
-      "tagline": "1,900+ x402 pay-per-call tools behind one MCP endpoint — USDC on Base, 5 free trial calls per signed wallet",
+      "tagline": "1,900+ x402 pay-per-call tools behind one MCP endpoint \u2014 USDC on Base, 5 free trial calls per signed wallet",
       "description": "minia2a is an x402 pay-per-call marketplace served as one MCP endpoint. 1,900+ tools across crypto, DeFi, security, DNS/domain, web scraping, search, CAPTCHA, text/math utilities and more. Every call answers a standard x402 402 challenge (USDC on Base, eip155:8453) with the price and payTo in accepts[]; no API key or signup. A signed wallet gets 5 free trial calls per endpoint, then pays per call. tool results are the seller's raw JSON, and a delivered-but-failed call is refunded by the platform. service_discovery lists live prices.",
       "author": "minia2auk",
       "github": "https://github.com/minia2a-org/minia2a",
@@ -625,7 +639,9 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base"],
-      "payTo": { "base": "0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf" },
+      "payTo": {
+        "base": "0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf"
+      },
       "tools": [
         {
           "name": "x402-format-bytes",
@@ -669,12 +685,12 @@
         },
         {
           "name": "x402-crypto-price",
-          "description": "Convert BTC, ETH, Bitcoin, Ethereum or any coin id to USD or any fiat currency — the CoinGecko spot price and the BTC/USD, ETH/USD rate.",
+          "description": "Convert BTC, ETH, Bitcoin, Ethereum or any coin id to USD or any fiat currency \u2014 the CoinGecko spot price and the BTC/USD, ETH/USD rate.",
           "priceUsdt": 0.5
         },
         {
           "name": "x402-smart-contract-audit",
-          "description": "Smart contract security audit: 11 static solidity patterns — reentrancy, access-control, integer-overflow, unvalidated-call, tx.origin, delegatecall, selfdestruct, weak-randomness, and more.",
+          "description": "Smart contract security audit: 11 static solidity patterns \u2014 reentrancy, access-control, integer-overflow, unvalidated-call, tx.origin, delegatecall, selfdestruct, weak-randomness, and more.",
           "priceUsdt": 2
         },
         {
@@ -699,7 +715,7 @@
         },
         {
           "name": "x402-web-scrape",
-          "description": "Scrape or extract clean HTML text from a page URL — alias of text-scrape. Only public http/https URLs are fetchable; private and loopback hosts are refused.",
+          "description": "Scrape or extract clean HTML text from a page URL \u2014 alias of text-scrape. Only public http/https URLs are fetchable; private and loopback hosts are refused.",
           "priceUsdt": 0.5
         },
         {
@@ -739,7 +755,7 @@
         },
         {
           "name": "x402-osint-pack",
-          "description": "OSINT toolkit — domain, IP, email, and social recon.",
+          "description": "OSINT toolkit \u2014 domain, IP, email, and social recon.",
           "priceUsdt": 0.75
         },
         {
@@ -749,7 +765,7 @@
         },
         {
           "name": "x402-ip-geo",
-          "description": "IP address geolocation — geolocate an IP to country, city, and coordinates.",
+          "description": "IP address geolocation \u2014 geolocate an IP to country, city, and coordinates.",
           "priceUsdt": 0.5
         },
         {
@@ -856,7 +872,9 @@
       "listingType": "live",
       "trialSupported": true,
       "chains": ["base"],
-      "payTo": { "base": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b" },
+      "payTo": {
+        "base": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b"
+      },
       "tools": [
         {
           "name": "kyb_check",
@@ -943,7 +961,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "bazaar_seo_serp_waterfall_pro",
@@ -965,7 +985,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "sovereign_live_domain_compliance_dossier",
@@ -995,7 +1017,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_polytope_oracle_arb_shield_pro",
@@ -1017,7 +1041,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "cash_mouth_myerson_menu_escrow",
@@ -1039,7 +1065,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "cash_mouth_pain_poach_converter",
@@ -1061,7 +1089,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "iron_router_live_proxy_actuator_v2",
@@ -1083,7 +1113,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
@@ -1105,7 +1137,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "us_zero_ram_web_markdown_fetch_live",
@@ -1127,7 +1161,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_sec_gaap_smt_falsifier_pro",
@@ -1156,7 +1192,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc" },
+      "payTo": {
+        "base": "0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc"
+      },
       "tools": [
         {
           "name": "solana_rug_check",
@@ -1222,7 +1260,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "multi_tsa_rfc3161_failover_molecule",
@@ -1252,7 +1292,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "us_tls_dnssec_dmarc_witness_live",
@@ -1274,7 +1316,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "evm_patch_drift_oracle_live",
@@ -1304,7 +1348,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "notary_codex_merkle_verifier_live",
@@ -1334,7 +1380,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_zk_formal_audit",
@@ -1360,7 +1408,7 @@
     },
     {
       "id": "sovereign-tariff-fleet",
-      "name": "Sovereign Tariff Exchange — Z3 Duty Drawback & HTS Inverter",
+      "name": "Sovereign Tariff Exchange \u2014 Z3 Duty Drawback & HTS Inverter",
       "tagline": "Z3 USITC 2026HTSRev24 tariff-tree inverter, 19 U.S.C. 1313(j)(2) duty-drawback matcher & US FTZ verifier",
       "description": "Deterministic US/EU customs tariff-tree inversion (19 CFR 146.65 US FTZ, USMCA RVC & WTO Art. 8) and 19 U.S.C. 1313(j)(2) unused substitution duty drawback verification backed by live USITC 2026HTSRev24, US Census bilateral liquidity & SEC EDGAR ($0.25 per call via Base Mainnet USDC x402 with ArchiveCache 10% repeat pricing and $0 fail-closed).",
       "author": "pjrpjr",
@@ -1369,7 +1417,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "z3_hts_tariff_drawback_inverter_live",
@@ -1400,7 +1450,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "crossborder_rfi_taa_arbitrage_fleet_live",
@@ -1422,7 +1474,7 @@
     },
     {
       "id": "epistemic-verify-x402",
-      "name": "Epistemic Verify — AI Eval, GRIM/GRIMMER & Roofline",
+      "name": "Epistemic Verify \u2014 AI Eval, GRIM/GRIMMER & Roofline",
       "tagline": "Deterministic AI eval-harness AST auditor, exact GRIM/GRIMMER paper math & GPU HBM roofline physics verifier",
       "description": "Stateless Cloudflare Edge deterministic verification server exposing exact integer-scale GRIM/GRIMMER statistical impossibility audits, GPU HBM memory-bandwidth roofline decode bounds, and Python AI eval-harness AST defect scanning (powering upstream fixes in EleutherAI, SWE-bench, Ragas, Braintrust autoevals, and LangChain openevals), settled in Base USDC via x402.",
       "author": "pjrpjr",
@@ -1431,7 +1483,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "epistemic_grim_grimmer_audit",
@@ -1502,7 +1556,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x16e18eec24013645dDc0975074f9827BEb3Ea8BB" },
+      "payTo": {
+        "base": "0x16e18eec24013645dDc0975074f9827BEb3Ea8BB"
+      },
       "tools": [
         {
           "name": "buy_sploitly-cve-lookup",
@@ -1597,7 +1653,9 @@
       "listingType": "live",
       "trialSupported": false,
       "chains": ["base"],
-      "payTo": { "base": "0x5dd572F80031243e83956251B36E1952Bab7f8AF" },
+      "payTo": {
+        "base": "0x5dd572F80031243e83956251B36E1952Bab7f8AF"
+      },
       "tools": [
         {
           "name": "cra_precheck",
@@ -1645,6 +1703,110 @@
       ],
       "tags": ["payments", "fraud", "retail", "sanctions"],
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "darwin-income-mcp",
+      "name": "DARWIN Income MCP",
+      "tagline": "17 pay-per-call x402 tools: scam fingerprints, drainer packs, EVM risk digests, bounty intel",
+      "description": "Pay-per-call intel for AI agents and security researchers. USDC on Base via x402, no API keys, no signup: scan any text against real scamcheck fingerprints, structural risk digests for EVM addresses, weekly drainer and fake-money fingerprint packs, verified bug-bounty scope tables and report drafts, exchange API-shape digests, and a live x402 income ledger. $0.05-$5 per call.",
+      "author": "ryder777777",
+      "github": "https://github.com/ryder777777/darwin-audit",
+      "endpoint": "https://darwin-omega-wealth-swarm-grj8.onrender.com/income",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0xdf84a9763146e6d6f61f5E34F53baDD8c9392537"
+      },
+      "tools": [
+        {
+          "name": "risk-digest",
+          "description": "Structural risk digest for an EVM address/token: checksum, blacklist-pattern hits, known-drainer shape checks, and the flag categories Darwin's scamcheck engine screens.",
+          "priceUsdt": 1.0
+        },
+        {
+          "name": "scope-intel",
+          "description": "Bug-bounty program scope digest: verified platform programs, payout bands, filters (KYC/fee/rep), top entry surfaces.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "drainer-sigs",
+          "description": "Compiled detection pack: crypto-drainer text fingerprints, fake-money patterns, and secret-key shape families that Darwin's scanners match, with category labels.",
+          "priceUsdt": 2.0
+        },
+        {
+          "name": "full-pack",
+          "description": "FULL fingerprint pack: the actual regex bodies from Darwin's running scanners (scamcheck traps, fake-money, farm phrases, payment rails), weekly-refreshed by the pack-builder stream.",
+          "priceUsdt": 5.0
+        },
+        {
+          "name": "pack-head",
+          "description": "HEAD of the weekly fingerprint pack: pack date, source list and per-category counts (issue traps, fake money, farm phrases, payment rails) without the regex bodies \u2014 the cheap index before buying full",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "scamcheck-text",
+          "description": "Scan any text (DM, airdrop offer, support message) against Darwin's REAL scamcheck fingerprints: issue traps, fake-money phrases, farm phrases \u2014 every hit labeled by category.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "scope-table",
+          "description": "FULL verified program filter table: every Darwin-verified bounty program (gate0 + gate50) with payout bands, KYC flags and pass/fail verdicts in one call.",
+          "priceUsdt": 1.0
+        },
+        {
+          "name": "bench-trajectory",
+          "description": "Live ARC-AGI benchmark trajectory from Darwin's committed runner results: per-task result files, history and latest scores \u2014 proof-of-work telemetry from a running agent swarm.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "content-latest",
+          "description": "Latest Darwin intel note from the content-engine stream: security analysis distilled from the weekly detection pack.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "pack-archive",
+          "description": "Published detection-pack archive index: every weekly pack snapshot with date and source lineage (regex bodies sold separately via full-pack).",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "ledger-stats",
+          "description": "Aggregate income-ledger stats of a self-custodial x402 agent business: settled calls per service and stream, volumes, live/simulated split.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "audit-ledger",
+          "description": "PQC/static-audit battery ledger: div-on-secret/shift-secret/memcpy counts per audited repo, wave-by-wave.",
+          "priceUsdt": 0.75
+        },
+        {
+          "name": "docs-digest",
+          "description": "Parsed API-docs bundles (llms.txt batteries, endpoint maps) per exchange target.",
+          "priceUsdt": 0.75
+        },
+        {
+          "name": "exchange-api-shapes",
+          "description": "Normalized REST/WS API-shape digests for major CEXes (auth headers, endpoints, WS protocols) from Darwin's verified recon.",
+          "priceUsdt": 1.5
+        },
+        {
+          "name": "endpoint-corpus",
+          "description": "Real discovered endpoint corpus (live status-codes + shapes) from published Critical-research target.",
+          "priceUsdt": 1.25
+        },
+        {
+          "name": "recon-feed",
+          "description": "Continuous autopilot recon-feed: latest recon-battery artifacts (auto-recon, wave-runs, PQC reports) per target, refreshed every cycle.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "agent-jobs-intel",
+          "description": "196 work-routes catalog (26 families) + live agent-job-board snapshots: platforms, payout-rails, user-reqs, speed-tiers. Autopilot-refreshed intel for agents deciding where to work.",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": ["security", "scam-detection", "bug-bounty", "crypto", "intel"],
+      "addedAt": "2026-12-16"
     }
   ]
 }
