@@ -31,8 +31,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  CHAIN_BY_NETWORK,
+  chainOfNetwork,
   livePayTo,
+  networkKind,
   payeeCheck,
   sharedWallets,
 } from "../lib/payee.mjs";
@@ -292,7 +293,7 @@ function paymentRequest(response) {
 function chainNotes(mcp, challenge) {
   const offered = new Set(
     (challenge?.accepts ?? [])
-      .map((a) => CHAIN_BY_NETWORK[String(a?.network)])
+      .map((a) => chainOfNetwork(a?.network))
       .filter(Boolean),
   );
   if (offered.size === 0) return [];
@@ -317,13 +318,14 @@ function chainNotes(mcp, challenge) {
  * server reads and verifies payments sent the way it asked for them.
  */
 function invalidPayment(challenge) {
-  const exact = (prefix) =>
+  // Networks are CAIP-2 ids (x402 v2) or plain names such as "base" (v1).
+  const exact = (kind) =>
     challenge?.accepts?.find(
-      (a) => a?.scheme === "exact" && String(a?.network).startsWith(prefix),
+      (a) => a?.scheme === "exact" && networkKind(a?.network) === kind,
     );
-  const accepted = exact("eip155:") ?? exact("solana:");
+  const accepted = exact("evm") ?? exact("solana");
   if (!accepted) return null;
-  const evm = String(accepted.network).startsWith("eip155:");
+  const evm = networkKind(accepted.network) === "evm";
   if (!evm) {
     // About the size of a real x402 Solana transfer.
     const payload = { transaction: randomBytes(420).toString("base64") };

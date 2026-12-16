@@ -4,6 +4,7 @@ import {
   CHAIN_BY_NETWORK,
   chainOfNetwork,
   livePayTo,
+  networkKind,
   payeeCheck,
   sharedWallets,
 } from "./payee.mjs";
@@ -15,6 +16,24 @@ const sol = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const challenge = (...accepts: Record<string, unknown>[]) => ({
   x402Version: 2,
   accepts,
+});
+
+describe("networkKind", () => {
+  it("tells EVM and Solana networks apart in CAIP-2 and x402 v1 form", () => {
+    expect(networkKind("eip155:8453")).toBe("evm");
+    expect(networkKind("eip155:84532")).toBe("evm");
+    expect(networkKind("base")).toBe("evm");
+    expect(networkKind("polygon")).toBe("evm");
+    expect(networkKind("solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp")).toBe(
+      "solana",
+    );
+    expect(networkKind("solana")).toBe("solana");
+  });
+
+  it("returns null for networks it can't sign for", () => {
+    expect(networkKind("bitcoin")).toBeNull();
+    expect(networkKind(undefined)).toBeNull();
+  });
 });
 
 describe("chainOfNetwork", () => {

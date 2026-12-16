@@ -2,6 +2,8 @@ export declare const CHAIN_BY_NETWORK: Record<string, string>;
 
 export declare function chainOfNetwork(network: unknown): string | null;
 
+export declare function networkKind(network: unknown): "evm" | "solana" | null;
+
 export declare function sameWallet(
   chain: string,
   a: string,
