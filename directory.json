@@ -1645,6 +1645,113 @@
       ],
       "tags": ["payments", "fraud", "retail", "sanctions"],
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "darwin-income",
+      "name": "DARWIN INCOME",
+      "tagline": "Scam and fraud intel for agents: text scanning, address risk, bounty scope",
+      "description": "Pay-per-call x402 MCP with 16 tools: scan text against Darwin's drainer and scam fingerprint pack, structural risk digests for EVM addresses, bug-bounty scope intel, exchange API-shape digests, and the weekly-refreshed full fingerprint pack. USDC on Base, no API keys.",
+      "author": "ryder777777",
+      "github": "https://github.com/ryder777777/darwin-omega-wealth-swarm",
+      "endpoint": "https://darwin-omega-wealth-swarm-grj8.onrender.com/income",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0xdf84a9763146e6d6f61f5E34F53baDD8c9392537"
+      },
+      "tools": [
+        {
+          "name": "risk-digest",
+          "description": "Structural risk digest for an EVM address/token: checksum, blacklist-pattern hits, known-drainer shape checks, and the flag categories Darwin's scamcheck engine screens.",
+          "priceUsdt": 1.0
+        },
+        {
+          "name": "scope-intel",
+          "description": "Bug-bounty program scope digest: verified platform programs, payout bands, filters (KYC/fee/rep), top entry surfaces.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "drainer-sigs",
+          "description": "Compiled detection pack: crypto-drainer text fingerprints, fake-money patterns, and secret-key shape families that Darwin's scanners match, with category labels.",
+          "priceUsdt": 2.0
+        },
+        {
+          "name": "full-pack",
+          "description": "FULL fingerprint pack: the actual regex bodies from Darwin's running scanners (scamcheck traps, fake-money, farm phrases, payment rails), weekly-refreshed by the pack-builder stream.",
+          "priceUsdt": 5.0
+        },
+        {
+          "name": "scamcheck-text",
+          "description": "Scan any text (DM, airdrop offer, support message) against Darwin's REAL scamcheck fingerprints: issue traps, fake-money phrases, farm phrases — every hit labeled by category.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "scope-table",
+          "description": "FULL verified program filter table: every Darwin-verified bounty program (gate0 + gate50) with payout bands, KYC flags and pass/fail verdicts in one call.",
+          "priceUsdt": 1.0
+        },
+        {
+          "name": "bench-trajectory",
+          "description": "Live ARC-AGI benchmark trajectory from Darwin's committed runner results: per-task result files, history and latest scores — proof-of-work telemetry from a running agent swarm.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "content-latest",
+          "description": "Latest Darwin intel note from the content-engine stream: security analysis distilled from the weekly detection pack.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "pack-archive",
+          "description": "Published detection-pack archive index: every weekly pack snapshot with date and source lineage (regex bodies sold separately via full-pack).",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "ledger-stats",
+          "description": "Aggregate income-ledger stats of a self-custodial x402 agent business: settled calls per service and stream, volumes, live/simulated split.",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "audit-ledger",
+          "description": "PQC/static-audit battery ledger: div-on-secret/shift-secret/memcpy counts per audited repo, wave-by-wave.",
+          "priceUsdt": 0.75
+        },
+        {
+          "name": "docs-digest",
+          "description": "Parsed API-docs bundles (llms.txt batteries, endpoint maps) per exchange target.",
+          "priceUsdt": 0.75
+        },
+        {
+          "name": "exchange-api-shapes",
+          "description": "Normalized REST/WS API-shape digests for major CEXes (auth headers, endpoints, WS protocols) from Darwin's verified recon.",
+          "priceUsdt": 1.5
+        },
+        {
+          "name": "endpoint-corpus",
+          "description": "Real discovered endpoint corpus (live status-codes + shapes) from published Critical-research target.",
+          "priceUsdt": 1.25
+        },
+        {
+          "name": "recon-feed",
+          "description": "Continuous autopilot recon-feed: latest recon-battery artifacts (auto-recon, wave-runs, PQC reports) per target, refreshed every cycle.",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "agent-jobs-intel",
+          "description": "196 work-routes catalog (26 families) + live agent-job-board snapshots: platforms, payout-rails, user-reqs, speed-tiers. Autopilot-refreshed intel for agents deciding where to work.",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": [
+        "security",
+        "scam-detection",
+        "crypto",
+        "intel",
+        "risk",
+        "x402",
+        "blockchain"
+      ],
+      "addedAt": "2026-12-14"
     }
   ]
 }
