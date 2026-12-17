@@ -1752,6 +1752,65 @@
         "blockchain"
       ],
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "radar-cripto-omega",
+      "name": "Radar Cripto Omega",
+      "tagline": "Crypto security scans, code audits, scraping and OCR on Base",
+      "description": "8 pay-per-call x402 v2 crypto security and M2M tools on Base USDC (anti-rug token scan, phishing domain audit, wallet risk, code audit, Chromium scraping, Whisper audio transcription, PDF/image OCR).",
+      "author": "Omega Scripts VIP",
+      "github": "https://github.com/ommega666-lgtm/omega-x402-suite",
+      "endpoint": "https://x402.omegascriptsvip.com",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x1f4EE77D40AF1bb7b2B88AEBB34dE41048623E59"
+      },
+      "tools": [
+        {
+          "name": "scan",
+          "description": "Multi-chain EVM/Solana anti-rug & honeypot security JSON report ($0.10 USDC on Base via x402).",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "domain",
+          "description": "SSL, RDAP domain age, and crypto phishing risk audit ($0.02 USDC on Base via x402).",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "wallet",
+          "description": "Base wallet ETH/USDC balances, tx count, and contract check ($0.03 USDC on Base via x402).",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "audit_code",
+          "description": "Static security audit for Solidity, Python, and JavaScript ($0.08 USDC on Base via x402).",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "scrape",
+          "description": "Headless Chromium clean URL-to-Markdown extractor ($0.04 USDC on Base via x402).",
+          "priceUsdt": 0.04
+        },
+        {
+          "name": "card",
+          "description": "High-resolution PNG anti-rug visual summary card ($0.25 USDC on Base via x402).",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "transcribe",
+          "description": "GPU-accelerated Whisper audio transcription with timestamps ($0.10 USDC on Base via x402).",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "ocr",
+          "description": "PDF and image OCR to structured Markdown/JSON ($0.08 USDC on Base via x402).",
+          "priceUsdt": 0.08
+        }
+      ],
+      "tags": ["x402", "base", "usdc", "crypto-security", "mcp"],
+      "addedAt": "2026-12-17"
     }
   ]
 }
