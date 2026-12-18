@@ -1879,6 +1879,50 @@
         "security"
       ],
       "addedAt": "2026-12-18"
+    },
+    {
+      "id": "midas-agent-tool-store",
+      "name": "Midas Agent Tool Store",
+      "tagline": "4 paid agent tools: web page to Markdown, documents to Markdown, JSON repair, table cleaning",
+      "description": "Pay-per-call tools for AI agents over x402 (USDC on Base), no signup or API key. Charged only when a valid result is delivered; inputs that cannot be processed are refused before payment. web.read turns a public page into clean Markdown, document.markdown converts PDF/DOCX/PPTX, json.repair fixes broken or LLM-generated JSON, table.clean cleans CSV/JSON tables without inventing values.",
+      "author": "arivers81z",
+      "github": "https://github.com/arivers81z/midas-agent-tool-store",
+      "endpoint": "https://7b84c6vybk.execute-api.us-east-1.amazonaws.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "tools": [
+        {
+          "name": "web.read",
+          "description": "Any public web page as clean Markdown (main text, title, final URL, SHA-256)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "document.markdown",
+          "description": "PDF, DOCX or PPTX document to Markdown with page references",
+          "priceUsdt": 0.0024
+        },
+        {
+          "name": "json.repair",
+          "description": "Repair broken or LLM-generated JSON into strict valid JSON, optional JSON Schema check",
+          "priceUsdt": 0.0015
+        },
+        {
+          "name": "table.clean",
+          "description": "Clean CSV/JSON tables: trim, type columns, remove blank and duplicate rows",
+          "priceUsdt": 0.002
+        }
+      ],
+      "tags": [
+        "x402",
+        "web-to-markdown",
+        "pdf",
+        "json",
+        "csv",
+        "data-cleaning",
+        "agents"
+      ],
+      "addedAt": "2026-12-18"
     }
   ]
 }
