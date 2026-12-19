@@ -1149,7 +1149,7 @@
       "id": "scavenger-security-labs",
       "name": "Scavenger Security Labs",
       "tagline": "8-tool Web3, wallet, URL, npm/PyPI, MCP & domain/DNS security audits via x402 (Base USDC)",
-      "description": "Pay-per-call x402 v2 security MCP on Base USDC (v1.7.0, 8 tools): Solana SPL rug audits (solana_rug_check, $0.05), 5-chain EVM token scans (evm_token_check, $0.03), EVM bytecode & EIP-3009 hook checks (evm_hook_check, $0.02), EVM/Solana wallet risk audits (wallet_risk_check, $0.02), SSRF-hardened URL safety scans (url_safety_check, $0.01), npm/PyPI supply-chain & OSV audits (package_supply_chain_check, $0.01), MCP server tool-poisoning & discovery audits (mcp_server_check, $0.01), and domain takeover, DoH DNS, RDAP expiry & TLS checks (domain_dns_check, $0.01).",
+      "description": "Pay-per-call x402 v2 security MCP on Base USDC (v1.7.0, 8 tools): Solana SPL rug audits (solana_rug_check, $0.02), 5-chain EVM token scans (evm_token_check, $0.03), EVM bytecode & EIP-3009 hook checks (evm_hook_check, $0.02), EVM/Solana wallet risk audits (wallet_risk_check, $0.02), SSRF-hardened URL safety scans (url_safety_check, $0.01), npm/PyPI supply-chain & OSV audits (package_supply_chain_check, $0.01), MCP server tool-poisoning & discovery audits (mcp_server_check, $0.01), and domain takeover, DoH DNS, RDAP expiry & TLS checks (domain_dns_check, $0.01).",
       "author": "scavenger-osan",
       "github": "https://api.leanupjs.org/docs",
       "endpoint": "https://api.leanupjs.org",
@@ -1160,8 +1160,8 @@
       "tools": [
         {
           "name": "solana_rug_check",
-          "description": "Live Solana SPL token authority, top-10 holder concentration, DEX liquidity, and 0-100 risk score ($0.05)",
-          "priceUsdt": 0.05
+          "description": "Live Solana SPL token authority, top-10 holder concentration, DEX liquidity, and 0-100 risk score ($0.02)",
+          "priceUsdt": 0.02
         },
         {
           "name": "evm_token_check",
