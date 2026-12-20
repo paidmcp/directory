@@ -1879,6 +1879,94 @@
         "security"
       ],
       "addedAt": "2026-12-18"
+    },
+    {
+      "id": "quantedge-alpha",
+      "name": "QuantEdge Institutional Alpha & Security",
+      "tagline": "Live CME/Deribit/Polymarket quant arbitrage, SEC insider radar, EVM security & compliance tools",
+      "description": "Production x402 v2 MCP suite offering real-time CME FedWatch & Deribit options vs Polymarket arbitrage, 122-member METAR weather ensemble alpha, multi-chain EVM bytecode security auditing, SEC Form 4 insider buying radar, US federal grants, FDA recalls, and live web/lead intelligence on Base USDC.",
+      "author": "Tomsabay",
+      "github": "https://github.com/Tomsabay/polymarket-quant-x402",
+      "endpoint": "https://stylefuse.top/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xD1fdE5fd57d90087b384Cc79102a8D99b622056a"
+      },
+      "tools": [
+        {
+          "name": "cme_fedwatch_polymarket_arb",
+          "description": "Live CME 30-Day Fed Funds (ZQ) vs Polymarket FOMC arbitrage ($0.02 Base USDC via x402).",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "deribit_options_polymarket_arb",
+          "description": "Live Deribit BTC/ETH options risk-neutral implied probability vs Polymarket ($0.01 Base USDC via x402).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "weather_metar_ensemble_alpha",
+          "description": "122-member METAR-calibrated weather ensemble vs Polymarket temperature markets ($0.015 Base USDC via x402).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "evm_contract_security_audit",
+          "description": "Multi-chain EVM bytecode, proxy (EIP-1967/ZeppelinOS/EIP-1167) & admin-power scanner across 5 chains ($0.015 Base USDC via x402).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "startup_launch_founder_leads",
+          "description": "Fresh Product Hunt & Show HN launches enriched with MX-verified founder emails ($0.015 Base USDC via x402).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "sec_form4_insider_buys",
+          "description": "Real-time US stock market SEC EDGAR Form 4 open-market insider buying & C-suite cluster radar ($0.015 Base USDC via x402).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "smb_website_defect_audit",
+          "description": "Live SMB website SSL/mobile/PHP-error/MX-email redesign urgency auditor ($0.01 Base USDC via x402).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "us_federal_grants_radar",
+          "description": "Live US Federal Grants opportunity radar via official Grants.gov API ($0.01 Base USDC via x402).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "fda_recall_compliance_radar",
+          "description": "Real-time US FDA food, drug & medical device recall compliance monitor via official openFDA API ($0.01 Base USDC via x402).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "clean_web_extract_and_seo",
+          "description": "Clean LLM-ready web content extractor, SEO metadata parser, outbound link list & x402 header probe ($0.005 Base USDC via x402).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "global_public_holidays_bizdays",
+          "description": "Official public & bank holidays for 100+ countries + exact business-day calculator ($0.005 Base USDC via x402).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "crypto_derivatives_oi_funding",
+          "description": "Live Hyperliquid (235+ perps) & Deribit perpetual funding APR, open interest USD & basis scanner ($0.01 Base USDC via x402).",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": [
+        "finance",
+        "polymarket",
+        "crypto",
+        "security",
+        "data",
+        "sec"
+      ],
+      "addedAt": "2026-12-20"
     }
   ]
 }
