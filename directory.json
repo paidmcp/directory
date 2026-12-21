@@ -1931,7 +1931,15 @@
           "priceUsdt": 0.1
         }
       ],
-      "tags": ["seo", "web-scraping", "dns", "security", "enrichment", "weather", "data"],
+      "tags": [
+        "seo",
+        "web-scraping",
+        "dns",
+        "security",
+        "enrichment",
+        "weather",
+        "data"
+      ],
       "addedAt": "2026-12-21"
     }
   ]
