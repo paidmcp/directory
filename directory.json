@@ -1984,6 +1984,77 @@
       ],
       "tags": ["backtest", "trading", "crypto", "quant", "education"],
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "caliper-hub",
+      "name": "Caliper Hub",
+      "tagline": "35 pay-per-call DNS, web, verification, finance, crypto, and security tools via x402 on Base",
+      "description": "Caliper Hub exposes 35 deterministic x402 v2 tools over HTTP and Streamable HTTP MCP (/mcp) settled in USDC on Base mainnet ($0.001-$0.05/call, no API keys, failed lookups not settled). Includes RDAP/DNS/email-auth audits, web-to-Markdown, HTML table extraction, SEO/sitemap checks, IBAN/LEI/EU VAT verification, ECB FX rates, SEC EDGAR filings and 5-year XBRL facts, DeFiLlama TVL/yields/token prices, EVM gas/ABI/receipt checks, x402 preflight validation, OSV package CVE audits, arXiv, Hacker News, FDA recalls, and weather.",
+      "author": "Caliper",
+      "github": "https://github.com/caliper-io",
+      "endpoint": "https://caliper-hub.caliper-io.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "solana", "arbitrum", "polygon"],
+      "payTo": {
+        "base": "0xFCA38fBeA44E3724457de7C6CdfD9C2314bd9d55",
+        "solana": "EJDkSTiJK87R5LvSEx1BvqJAtt2poAJwNCvexhaKMDoA",
+        "arbitrum": "0xFCA38fBeA44E3724457de7C6CdfD9C2314bd9d55",
+        "polygon": "0xFCA38fBeA44E3724457de7C6CdfD9C2314bd9d55"
+      },
+      "tools": [
+        {
+          "name": "dnsRdap",
+          "description": "RDAP domain registration, registrar, expiry, nameservers, and DNSSEC status.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "webMarkdown",
+          "description": "Convert any public web page to clean Markdown with metadata and word count.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "verifyEuVat",
+          "description": "Official European Commission VIES EU VAT number verification.",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "secCompany",
+          "description": "SEC EDGAR public company profile and recent 10-K, 10-Q, 8-K, and Form 4 filings.",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "securityPkg",
+          "description": "Open-source package CVE (OSV), license, deprecation, and risk score for npm, PyPI, and crates.io.",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "evmGas",
+          "description": "Block-cited EIP-1559 base fee and 10th/50th/90th/99th priority-fee percentiles.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "x402Preflight",
+          "description": "Passive x402 pre-payment safety preflight validator inspecting 402 headers, accepts, and payTo.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "agentSiteAudit",
+          "description": "Combined website security headers, SEO, tech stack, SPF/DMARC email auth, and crawler audit.",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": [
+        "x402",
+        "base",
+        "usdc",
+        "dns",
+        "sec-edgar",
+        "security",
+        "defi",
+        "mcp"
+      ],
+      "addedAt": "2026-12-19"
     }
   ]
 }
