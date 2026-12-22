@@ -1962,6 +1962,28 @@
         "data"
       ],
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "honest-polygon",
+      "name": "Honest Polygon",
+      "tagline": "Honest backtests of crypto trading ideas, pay per check",
+      "description": "One honest backtest of a trading idea on crypto price history (1h, 4h or 1D candles). Returns the verdict against buy-and-hold, the t-statistic and the significance bar, which rises with every test to guard against overfitting. Educational, no trading advice. Pay per call in USDC on Base via x402, no signup; $3 for coins outside the 30 main ones; volume discounts per wallet. The free catalog tool lists idea keys and parameters.",
+      "author": "dminovikof-png",
+      "github": "https://github.com/dminovikof-png/polygon-showcase",
+      "endpoint": "https://mcp.consigliere.biz/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": { "base": "0x01Bd288FEA942ACA9ce0B18C0e682e07a4773bB5" },
+      "tools": [
+        {
+          "name": "test",
+          "description": "One honest backtest: verdict, t-statistic, significance bar",
+          "priceUsdt": 1
+        }
+      ],
+      "tags": ["backtest", "trading", "crypto", "quant", "education"],
+      "addedAt": "2026-12-20"
     }
   ]
 }
