@@ -1883,8 +1883,8 @@
     {
       "id": "x402-web-intel",
       "name": "x402 Web Intel & SEO",
-      "tagline": "SEO, AI-search, DNS security, enrichment, scraping, and weather tools on Base USDC",
-      "description": "Pay-per-call Streamable HTTP MCP server on Base Mainnet USDC via x402 v2. Exposes 7 read-only web intelligence tools: weather and AQI forecast, clean URL-to-Markdown scraping with SSRF protection, DNS/SPF/DMARC and HTTP header security audit, 10-point SEO and /llms.txt AI-search scorecard, company domain enrichment, e-commerce ND117 break-even pricing ladder, and full 5-file SEO fix pack.",
+      "tagline": "Crypto prices, scraping, DNS, SEO, AI-search & fix-pack agent from $0.002 USDC",
+      "description": "Pay-per-call Streamable HTTP MCP server on Base Mainnet USDC via x402 v2 (settle-after-success). Exposes 11 read-only web intelligence tools starting at $0.002: real-time crypto token prices, fast URL-to-Markdown scraping, DNS/SPF/DMARC security, weather and AQI, 10-point SEO and /llms.txt audits, company enrichment, whole-job SEO+security fix-pack agent, and e-commerce break-even ladders.",
       "author": "thanvantuan",
       "github": "https://github.com/thanvantuan/x402-web-intel-mcp",
       "endpoint": "https://radar-day-gia.radardaygia.workers.dev/paid",
@@ -1896,13 +1896,28 @@
       },
       "tools": [
         {
+          "name": "crypto_token_intel",
+          "description": "Real-time crypto token prices, 24h % change, and confidence via DeFiLlama",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "scrape_fast",
+          "description": "Fast URL-to-Markdown extractor with OpenGraph and JSON-LD (up to 12k chars)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "dns_fast",
+          "description": "Fast DNS lookup, SPF/DMARC email posture, and HSTS/CSP header check",
+          "priceUsdt": 0.002
+        },
+        {
           "name": "weather_forecast",
           "description": "Live weather, 7-day forecast, and air quality index via Open-Meteo",
           "priceUsdt": 0.01
         },
         {
           "name": "web_scrape_markdown",
-          "description": "Clean web page to Markdown extractor with OpenGraph and JSON-LD",
+          "description": "Full web page to Markdown extractor with OpenGraph and JSON-LD",
           "priceUsdt": 0.01
         },
         {
@@ -1921,6 +1936,11 @@
           "priceUsdt": 0.02
         },
         {
+          "name": "website_fix_pack_agent",
+          "description": "Whole-job SEO, /llms.txt, DNS/SPF/DMARC audit plus 5-file fix pack",
+          "priceUsdt": 0.03
+        },
+        {
           "name": "ecommerce_break_even",
           "description": "Marketplace fee, 1.5% ND117 tax, and 0-25% margin pricing ladder JSON",
           "priceUsdt": 0.05
@@ -1932,6 +1952,7 @@
         }
       ],
       "tags": [
+        "crypto",
         "seo",
         "web-scraping",
         "dns",
