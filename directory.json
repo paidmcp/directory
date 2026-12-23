@@ -2307,6 +2307,31 @@
         "mcp"
       ],
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "master-ai-labs-store",
+      "name": "Master AI Labs Store",
+      "tagline": "32 pay-per-call checks and lookups for agents, from 1 cent",
+      "description": "Web page reader, website, domain, DNS, email and security checks, token, transaction, contract, ENS and wallet lookups, exchange rates, company and SEC reports, package safety, weather and VIN. Pay USDC per call on Base or Solana, no account. A call that cannot answer is not charged.",
+      "author": "Master AI Labs",
+      "github": "https://github.com/masterailabs/agentic-store",
+      "endpoint": "https://masterailabs.com/api",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0x389e5B14F288b4947bD4247Af944F1994611720d",
+        "solana": "61fEHQUP2HNGNRznkgToWz81SU3GGJKXL2pbFSRF7LNS"
+      },
+      "tools": [
+        {
+          "name": "run_paid_tool",
+          "description": "Runs any of the 32 tools by name; list_paid_tools (free) shows each price and its arguments (from $0.01)",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": ["web", "domain", "security", "onchain", "data"],
+      "addedAt": "2026-12-22"
     }
   ]
 }
