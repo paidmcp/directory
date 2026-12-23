@@ -2128,6 +2128,185 @@
         "data"
       ],
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "apikami-mcp",
+      "name": "APIKami 30-Tool Intelligence MCP",
+      "tagline": "30 official-source B2B, SEC, CVE, GovCon, FDA, DeFi & AI MCP tools with SHA-256 hashes and zero PII.",
+      "description": "Cloudflare Worker Streamable HTTP MCP server exposing our top 30 deterministic, PII-redacted public intelligence tools across B2B/SEC/FX, CVE/DevSecOps, GovCon/FDA, and AI/Research. Accepts x402 USDC micropayments on Base and Solana via PayAI.",
+      "author": "XYZyrAI",
+      "github": "https://github.com/XYZyrAI/apikami-mcp-n8n-workflows",
+      "endpoint": "https://api.apikami.com/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "solana"],
+      "payTo": {
+        "base": "0x4dCE9175274e1188b762aEE16b3206Db8aF59e68",
+        "solana": "86eGFadh1MvmiGLSnGCHarEE7MxANL3ezcEHJgGPE5HW"
+      },
+      "tools": [
+        {
+          "name": "multi-ats-hiring-signals",
+          "description": "Queries Greenhouse, Lever, and Ashby public APIs for hiring velocity, department breakdowns, tech-stack tags, salary medians, and job postings.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "public-tenders-grants-radar",
+          "description": "Unifies EU TED v3 tenders and US Grants.gov opportunities with normalized deadlines, urgency bands, budgets, relevance scores, and SHA-256 hashes.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "sec-form-d-funding-radar",
+          "description": "Queries SEC EDGAR EFTS Form D / D/A filings with optional primary_doc.xml enrichment. Strips executive names, addresses, phones, and signatures.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "ai-pricing-changelog-extractor",
+          "description": "Lightweight zero-DOM extractor for SaaS pricing mentions, JSON-LD offers, RSS/Atom or HTML changelogs, headings, and /llms.txt indexes.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "wp-plugin-intel-signals",
+          "description": "Queries the official WordPress.org Plugin Info API v1.2 for install bases, ratings, support resolution, staleness signals, and changelogs.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "sec-8k-material-events-radar",
+          "description": "Tracks SEC EDGAR Form 8-K and 8-K/A material events (M&A, Item 1.05 cyber incidents, earnings, exec changes) via EFTS with PII scrubbing.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "usaspending-federal-awards-radar",
+          "description": "Queries USAspending.gov v2 for federal contracts, grants, IDVs, and loans with agency, recipient, amount, NAICS/PSC codes, and SHA-256 hashes.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "oss-supply-chain-cve-radar",
+          "description": "Audits npm, PyPI, Go, Maven, Cargo, Packagist, and OSS packages via OSV.dev batch API with CVSS v3 scoring and fixed versions.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "mcp-registry-directory-intel",
+          "description": "Indexes servers, packages, transports, and environment metadata from the official Model Context Protocol Registry API.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "cisa-kev-threat-intel-radar",
+          "description": "Queries the official CISA Known Exploited Vulnerabilities (KEV) JSON catalog with keyword, vendor, ransomware-use, and recency filters.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "clinical-trials-sponsor-radar",
+          "description": "Queries ClinicalTrials.gov v2 for studies, phases, enrollments, site/country counts, and sponsor rollups with PII strictly stripped.",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "crtsh-ssl-subdomain-radar",
+          "description": "Discovers TLS certificates and DNS SAN subdomains from CT logs using CertSpotter as primary source with automatic crt.sh fallback.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "github-releases-changelog-radar",
+          "description": "Extracts structured releases, sanitized Markdown changelogs, pre-release flags, and asset downloads from the GitHub REST Releases API.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "fda-recalls-enforcement-radar",
+          "description": "Queries openFDA Enforcement API for Drug, Device, and Food recalls with Class I/II/III, status, firm, state, and date filters (zero PII).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "huggingface-models-datasets-radar",
+          "description": "Tracks trending, most-downloaded, and recently updated open models and datasets from the official Hugging Face Hub API.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "pypi-package-health-intel",
+          "description": "Fetches Python package version, release cadence, license, Python compat, yanked status, and downloads from PyPI and pypistats.org.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "open-vsx-extension-intel",
+          "description": "Queries the Eclipse Open VSX Registry API for VS Code-compatible extension downloads, ratings, verification status, and licensing.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "rdap-domain-whois-intel",
+          "description": "Queries IANA/rdap.org RDAP JSON for registrar, dates, nameservers, EPP statuses, and DNSSEC signing with all registrant PII stripped.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "crates-io-rust-ecosystem-intel",
+          "description": "Searches or inspects Rust crates via the crates.io REST API with download totals, recent downloads, latest versions, and repo links.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "nvd-cve-vulnerability-feed",
+          "description": "Queries the official NIST NVD REST API v2.0 for CVEs, CVSS v4/v3/v2 scores, CWEs, and safe reference URLs.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "federal-register-policy-radar",
+          "description": "Queries the US Federal Register v1 API for rules, notices, and presidential docs with agencies, CFR citations, dockets, and deadlines.",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "gleif-lei-entity-radar",
+          "description": "Searches verified corporate LEIs, jurisdiction, entity status, BIC codes, and renewal dates via GLEIF v1 without street addresses.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "hackernews-startup-intent-radar",
+          "description": "Monitors Show HN, Ask HN, Launch HN, and startup stories via the official HN Algolia Search API with PII scrubbing.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "npm-package-health-intel",
+          "description": "Analyzes npm packages for latest version, staleness, deprecation, TypeScript types, maintainer count (zero PII), and monthly downloads.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "ecb-fx-rates-volatility-api",
+          "description": "Fetches daily ECB reference FX rates via Frankfurter v1 and computes min, max, avg, % change, and annualized log-return volatility.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "cloud-status-outage-radar",
+          "description": "Checks live status, degraded components, and incidents across Cloudflare, GitHub, Datadog, Vercel, Atlassian, or custom Statuspage hosts.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "defillama-protocol-tvl-radar",
+          "description": "Tracks DeFi protocol and blockchain TVL, 1d/7d momentum, and mcap/TVL ratios from the official DeFiLlama public REST API.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "remote-tech-jobs-radar",
+          "description": "Aggregates remote engineering and tech roles from Remotive and Arbeitnow public JSON APIs with HTML stripping and PII redaction.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "arxiv-ai-research-radar",
+          "description": "Streams recent preprints from the official arXiv Atom API with lightweight XML parsing, PDF/abs links, authors, and categories.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "pubmed-biomed-literature-radar",
+          "description": "Queries NCBI E-utilities esearch + esummary JSON endpoints for peer-reviewed biomedical articles, PMIDs, DOIs, and journals.",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": [
+        "data",
+        "b2b",
+        "security",
+        "sec-edgar",
+        "govcon",
+        "research",
+        "defi",
+        "mcp"
+      ],
+      "addedAt": "2026-12-22"
     }
   ]
 }
