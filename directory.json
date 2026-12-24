@@ -10,7 +10,10 @@
       "endpoint": "https://crypto-prices.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "get_price",
@@ -28,7 +31,11 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["crypto", "data", "prices"],
+      "tags": [
+        "crypto",
+        "data",
+        "prices"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -41,7 +48,10 @@
       "endpoint": "https://persian-translation.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "translate_to_persian",
@@ -59,7 +69,11 @@
           "priceUsdt": 0.005
         }
       ],
-      "tags": ["translation", "persian", "llm"],
+      "tags": [
+        "translation",
+        "persian",
+        "llm"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -72,7 +86,10 @@
       "endpoint": "https://spanish-bureaucracy.paidmcp.dev",
       "listingType": "example",
       "trialSupported": true,
-      "chains": ["base", "plasma"],
+      "chains": [
+        "base",
+        "plasma"
+      ],
       "tools": [
         {
           "name": "interpret_aeat_letter",
@@ -95,7 +112,12 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["spain", "tax", "bureaucracy", "llm"],
+      "tags": [
+        "spain",
+        "tax",
+        "bureaucracy",
+        "llm"
+      ],
       "addedAt": "2026-06-01"
     },
     {
@@ -108,8 +130,12 @@
       "endpoint": "https://sigtap-mcp.sigtap.workers.dev",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x963d450CA601d52B5D92a8540Aea8D4272223ae1" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x963d450CA601d52B5D92a8540Aea8D4272223ae1"
+      },
       "tools": [
         {
           "name": "deliverability_audit",
@@ -172,7 +198,13 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["email", "domain", "developer-tools", "crypto", "x402"],
+      "tags": [
+        "email",
+        "domain",
+        "developer-tools",
+        "crypto",
+        "x402"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -185,8 +217,12 @@
       "endpoint": "https://penniless-json-repair.sjaman.workers.dev",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3D98800c64C345950E1eAaa076D88C12d1BF5F37" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3D98800c64C345950E1eAaa076D88C12d1BF5F37"
+      },
       "tools": [
         {
           "name": "repair_json",
@@ -234,7 +270,12 @@
           "priceUsdt": 0.001
         }
       ],
-      "tags": ["data", "utilities", "developer-tools", "x402"],
+      "tags": [
+        "data",
+        "utilities",
+        "developer-tools",
+        "x402"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -247,7 +288,11 @@
       "endpoint": "https://47620.xyz",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "polygon", "solana"],
+      "chains": [
+        "base",
+        "polygon",
+        "solana"
+      ],
       "payTo": {
         "base": "0x7f4ce6C23F851F13b386EFdb22fE0d09821B9d53",
         "polygon": "0x7f4ce6C23F851F13b386EFdb22fE0d09821B9d53",
@@ -295,7 +340,14 @@
           "priceUsdt": 0.002
         }
       ],
-      "tags": ["crypto", "blockchain", "data", "solana", "polygon", "security"],
+      "tags": [
+        "crypto",
+        "blockchain",
+        "data",
+        "solana",
+        "polygon",
+        "security"
+      ],
       "addedAt": "2026-11-15"
     },
     {
@@ -308,7 +360,9 @@
       "endpoint": "https://x402.tokenizen.nl",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "scan_contract",
@@ -316,7 +370,13 @@
           "priceUsdt": 5
         }
       ],
-      "tags": ["security", "solidity", "smart-contract", "audit", "defi"],
+      "tags": [
+        "security",
+        "solidity",
+        "smart-contract",
+        "audit",
+        "defi"
+      ],
       "addedAt": "2026-11-16"
     },
     {
@@ -328,8 +388,12 @@
       "github": "https://github.com/bshelby88/raen-mcp",
       "endpoint": "https://raen-mcp-gateway.fly.dev",
       "listingType": "live",
-      "chains": ["base"],
-      "payTo": { "base": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f"
+      },
       "tools": [
         {
           "name": "raen_law_lookup",
@@ -378,8 +442,12 @@
       "endpoint": "https://mvqz0m8d6g.execute-api.ap-northeast-1.amazonaws.com/paid",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0xAa9BC6380C65fe6d99D0805837AE460D73A91CB2" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xAa9BC6380C65fe6d99D0805837AE460D73A91CB2"
+      },
       "tools": [
         {
           "name": "package_advisories",
@@ -413,8 +481,12 @@
       "endpoint": "https://x402-web3-fin-gateway.vercel.app",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0xfEbDbB880C7f323c145d61683874a45540208a68" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xfEbDbB880C7f323c145d61683874a45540208a68"
+      },
       "tools": [
         {
           "name": "validate_multichain_address",
@@ -482,7 +554,14 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["security", "crypto", "defi", "finance", "audit", "x402"],
+      "tags": [
+        "security",
+        "crypto",
+        "defi",
+        "finance",
+        "audit",
+        "x402"
+      ],
       "addedAt": "2026-11-24"
     },
     {
@@ -494,8 +573,12 @@
       "github": "https://github.com/idev9101-max/atlasdata",
       "endpoint": "https://x402atlas.xyz",
       "listingType": "live",
-      "chains": ["base"],
-      "payTo": { "base": "0x299cb831e8580f559e58064d4F145389dB418eCE" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x299cb831e8580f559e58064d4F145389dB418eCE"
+      },
       "tools": [
         {
           "name": "scan_prompt_injection",
@@ -544,8 +627,12 @@
       "endpoint": "https://novacraft-x402-api-981337528602.us-central1.run.app",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x445F7447532d3e9300194E289C7C023A5f3CFc9E" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x445F7447532d3e9300194E289C7C023A5f3CFc9E"
+      },
       "tools": [
         {
           "name": "solidity_triage",
@@ -563,7 +650,15 @@
           "priceUsdt": 0.03
         }
       ],
-      "tags": ["security", "solidity", "web3", "defi", "video", "ai", "base"],
+      "tags": [
+        "security",
+        "solidity",
+        "web3",
+        "defi",
+        "video",
+        "ai",
+        "base"
+      ],
       "addedAt": "2026-11-27"
     },
     {
@@ -576,7 +671,10 @@
       "endpoint": "https://kestrova-api.onrender.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0xB40d2B1B0717dA534e4A98463546cA3E58206cA0",
         "solana": "CWJdBXpfaARqqWA6XrDXsVGVcZMM8rMcQbSfLqFwNeqc"
@@ -624,8 +722,12 @@
       "endpoint": "https://minia2a.uk",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base"],
-      "payTo": { "base": "0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf"
+      },
       "tools": [
         {
           "name": "x402-format-bytes",
@@ -800,7 +902,10 @@
       "endpoint": "https://painpoint.sicbot.cn",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0x882913dc8d1ee542Ad2Be19993Cb91867427196c",
         "solana": "AdpD5RnFkBhm69mVfMCTN2oL3jt6Z5RaZuMp57jSRnJ2"
@@ -812,7 +917,12 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["research", "developer-tools", "competitor-intel", "saas"],
+      "tags": [
+        "research",
+        "developer-tools",
+        "competitor-intel",
+        "saas"
+      ],
       "addedAt": "2026-12-04"
     },
     {
@@ -825,7 +935,10 @@
       "endpoint": "https://x402.sicbot.cn",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0x882913dc8d1ee542Ad2Be19993Cb91867427196c",
         "solana": "AdpD5RnFkBhm69mVfMCTN2oL3jt6Z5RaZuMp57jSRnJ2"
@@ -842,7 +955,13 @@
           "priceUsdt": 0.03
         }
       ],
-      "tags": ["rag", "web3", "security", "data-cleaning", "utilities"],
+      "tags": [
+        "rag",
+        "web3",
+        "security",
+        "data-cleaning",
+        "utilities"
+      ],
       "addedAt": "2026-12-04"
     },
     {
@@ -855,8 +974,12 @@
       "endpoint": "https://x402.baseguard402.xyz",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base"],
-      "payTo": { "base": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x811B8434b8365b48373a4620C1b9C8436Ea9833b"
+      },
       "tools": [
         {
           "name": "kyb_check",
@@ -929,7 +1052,16 @@
           "priceUsdt": 0.02
         }
       ],
-      "tags": ["base", "x402", "security", "defi", "nft", "kyb", "pdf", "ai"],
+      "tags": [
+        "base",
+        "x402",
+        "security",
+        "defi",
+        "nft",
+        "kyb",
+        "pdf",
+        "ai"
+      ],
       "addedAt": "2026-11-28"
     },
     {
@@ -942,8 +1074,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/bazaar_seo_serp_waterfall_pro",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "bazaar_seo_serp_waterfall_pro",
@@ -951,7 +1087,14 @@
           "priceUsdt": 0.015
         }
       ],
-      "tags": ["seo", "serp", "geo", "ai-visibility", "x402", "base"],
+      "tags": [
+        "seo",
+        "serp",
+        "geo",
+        "ai-visibility",
+        "x402",
+        "base"
+      ],
       "addedAt": "2026-12-07"
     },
     {
@@ -964,8 +1107,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/sovereign_live_domain_compliance_dossier",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "sovereign_live_domain_compliance_dossier",
@@ -994,8 +1141,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/veritas_polytope_oracle_arb_shield_pro",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_polytope_oracle_arb_shield_pro",
@@ -1003,7 +1154,14 @@
           "priceUsdt": 0.25
         }
       ],
-      "tags": ["base", "x402", "arbitrage", "defi", "zk", "prediction-markets"],
+      "tags": [
+        "base",
+        "x402",
+        "arbitrage",
+        "defi",
+        "zk",
+        "prediction-markets"
+      ],
       "addedAt": "2026-12-07"
     },
     {
@@ -1016,8 +1174,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_myerson_menu_escrow",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "cash_mouth_myerson_menu_escrow",
@@ -1025,7 +1187,15 @@
           "priceUsdt": 0.025
         }
       ],
-      "tags": ["base", "x402", "escrow", "pricing", "fintech", "mcp", "ai"],
+      "tags": [
+        "base",
+        "x402",
+        "escrow",
+        "pricing",
+        "fintech",
+        "mcp",
+        "ai"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1038,8 +1208,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "cash_mouth_pain_poach_converter",
@@ -1047,7 +1221,14 @@
           "priceUsdt": 0.05
         }
       ],
-      "tags": ["base", "x402", "sales", "pricing", "intelligence", "mcp"],
+      "tags": [
+        "base",
+        "x402",
+        "sales",
+        "pricing",
+        "intelligence",
+        "mcp"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1060,8 +1241,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/iron_router_live_proxy_actuator_v2",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "iron_router_live_proxy_actuator_v2",
@@ -1069,7 +1254,14 @@
           "priceUsdt": 0.1
         }
       ],
-      "tags": ["base", "x402", "llm", "proxy", "finops", "ai"],
+      "tags": [
+        "base",
+        "x402",
+        "llm",
+        "proxy",
+        "finops",
+        "ai"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1082,8 +1274,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "auth_email_deliverability_mx_spf_dmarc_disposable_verifier",
@@ -1091,7 +1287,14 @@
           "priceUsdt": 0.01
         }
       ],
-      "tags": ["base", "x402", "email", "dns", "security", "verification"],
+      "tags": [
+        "base",
+        "x402",
+        "email",
+        "dns",
+        "security",
+        "verification"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1104,8 +1307,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/us_zero_ram_web_markdown_fetch_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "us_zero_ram_web_markdown_fetch_live",
@@ -1113,7 +1320,14 @@
           "priceUsdt": 0.02
         }
       ],
-      "tags": ["base", "x402", "scraping", "markdown", "web", "security"],
+      "tags": [
+        "base",
+        "x402",
+        "scraping",
+        "markdown",
+        "web",
+        "security"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1126,8 +1340,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/veritas_sec_gaap_smt_falsifier_pro",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_sec_gaap_smt_falsifier_pro",
@@ -1155,8 +1373,12 @@
       "endpoint": "https://api.leanupjs.org",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xeBa13671A2f1993Ee26a4E286Db6e491FA5c99Bc"
+      },
       "tools": [
         {
           "name": "solana_rug_check",
@@ -1221,8 +1443,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/multi_tsa_rfc3161_failover_molecule",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "multi_tsa_rfc3161_failover_molecule",
@@ -1251,8 +1477,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/us_tls_dnssec_dmarc_witness_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "us_tls_dnssec_dmarc_witness_live",
@@ -1260,7 +1490,15 @@
           "priceUsdt": 0.02
         }
       ],
-      "tags": ["base", "x402", "tls", "dnssec", "dmarc", "domain", "security"],
+      "tags": [
+        "base",
+        "x402",
+        "tls",
+        "dnssec",
+        "dmarc",
+        "domain",
+        "security"
+      ],
       "addedAt": "2026-12-08"
     },
     {
@@ -1273,8 +1511,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/evm_patch_drift_oracle_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "evm_patch_drift_oracle_live",
@@ -1303,8 +1545,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/notary_codex_merkle_verifier_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "notary_codex_merkle_verifier_live",
@@ -1333,8 +1579,12 @@
       "endpoint": "https://veritas.fastmesh.dev/x402",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "veritas_zk_formal_audit",
@@ -1368,8 +1618,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/z3_hts_tariff_drawback_inverter_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "z3_hts_tariff_drawback_inverter_live",
@@ -1399,8 +1653,12 @@
       "endpoint": "https://bazaar.fastmesh.dev/x402/cards/crossborder_rfi_taa_arbitrage_fleet_live",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "crossborder_rfi_taa_arbitrage_fleet_live",
@@ -1430,8 +1688,12 @@
       "endpoint": "https://epistemic.fastmesh.dev/x402",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x3A12566500467fa34987BB54791E450680Aa4d7B"
+      },
       "tools": [
         {
           "name": "epistemic_grim_grimmer_audit",
@@ -1470,7 +1732,10 @@
       "endpoint": "https://stunlist.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0xFa0283A1c3416a0633D33798D7c949305e3E2Ae2",
         "solana": "3B9w9iQrCn4LrmdmPqCttjms6DB1psZRPmA1aJre8SZS"
@@ -1501,8 +1766,12 @@
       "endpoint": "https://redwoodagentsupply.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x16e18eec24013645dDc0975074f9827BEb3Ea8BB" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x16e18eec24013645dDc0975074f9827BEb3Ea8BB"
+      },
       "tools": [
         {
           "name": "buy_sploitly-cve-lookup",
@@ -1596,8 +1865,12 @@
       "endpoint": "https://eu-check.la-maschinerie.de",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x5dd572F80031243e83956251B36E1952Bab7f8AF" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x5dd572F80031243e83956251B36E1952Bab7f8AF"
+      },
       "tools": [
         {
           "name": "cra_precheck",
@@ -1625,7 +1898,9 @@
       "endpoint": "https://api.spendpreflight.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "tools": [
         {
           "name": "check_payee_input",
@@ -1643,7 +1918,12 @@
           "priceUsdt": 0.01
         }
       ],
-      "tags": ["payments", "fraud", "retail", "sanctions"],
+      "tags": [
+        "payments",
+        "fraud",
+        "retail",
+        "sanctions"
+      ],
       "addedAt": "2026-12-14"
     },
     {
@@ -1656,7 +1936,9 @@
       "endpoint": "https://darwin-omega-wealth-swarm-grj8.onrender.com/income",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0xdf84a9763146e6d6f61f5E34F53baDD8c9392537"
       },
@@ -1763,7 +2045,9 @@
       "endpoint": "https://x402.omegascriptsvip.com",
       "listingType": "live",
       "trialSupported": true,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0x1f4EE77D40AF1bb7b2B88AEBB34dE41048623E59"
       },
@@ -1809,7 +2093,13 @@
           "priceUsdt": 0.08
         }
       ],
-      "tags": ["x402", "base", "usdc", "crypto-security", "mcp"],
+      "tags": [
+        "x402",
+        "base",
+        "usdc",
+        "crypto-security",
+        "mcp"
+      ],
       "addedAt": "2026-12-17"
     },
     {
@@ -1822,7 +2112,9 @@
       "endpoint": "https://x402.synthexforge.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0x0c121d7857eaa264A3E7D883D1496658f6E74647"
       },
@@ -1890,7 +2182,9 @@
       "endpoint": "https://radar-day-gia.radardaygia.workers.dev/paid",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0x884b73DF4797C1D4D738b1eAeca17a26157aA32D"
       },
@@ -1973,8 +2267,12 @@
       "endpoint": "https://mcp.consigliere.biz/x402",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0x01Bd288FEA942ACA9ce0B18C0e682e07a4773bB5" },
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0x01Bd288FEA942ACA9ce0B18C0e682e07a4773bB5"
+      },
       "tools": [
         {
           "name": "test",
@@ -1982,7 +2280,13 @@
           "priceUsdt": 1
         }
       ],
-      "tags": ["backtest", "trading", "crypto", "quant", "education"],
+      "tags": [
+        "backtest",
+        "trading",
+        "crypto",
+        "quant",
+        "education"
+      ],
       "addedAt": "2026-12-20"
     },
     {
@@ -1995,7 +2299,12 @@
       "endpoint": "https://caliper-hub.caliper-io.workers.dev",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana", "arbitrum", "polygon"],
+      "chains": [
+        "base",
+        "solana",
+        "arbitrum",
+        "polygon"
+      ],
       "payTo": {
         "base": "0xFCA38fBeA44E3724457de7C6CdfD9C2314bd9d55",
         "solana": "EJDkSTiJK87R5LvSEx1BvqJAtt2poAJwNCvexhaKMDoA",
@@ -2066,7 +2375,9 @@
       "endpoint": "https://fetchdelta.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0x788aa4A08da3025c5b5a68BE80752CA244E73158"
       },
@@ -2139,7 +2450,10 @@
       "endpoint": "https://api.apikami.com/x402",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0x4dCE9175274e1188b762aEE16b3206Db8aF59e68",
         "solana": "86eGFadh1MvmiGLSnGCHarEE7MxANL3ezcEHJgGPE5HW"
@@ -2318,7 +2632,10 @@
       "endpoint": "https://masterailabs.com/api",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base", "solana"],
+      "chains": [
+        "base",
+        "solana"
+      ],
       "payTo": {
         "base": "0x389e5B14F288b4947bD4247Af944F1994611720d",
         "solana": "61fEHQUP2HNGNRznkgToWz81SU3GGJKXL2pbFSRF7LNS"
@@ -2330,7 +2647,13 @@
           "priceUsdt": 0.01
         }
       ],
-      "tags": ["web", "domain", "security", "onchain", "data"],
+      "tags": [
+        "web",
+        "domain",
+        "security",
+        "onchain",
+        "data"
+      ],
       "addedAt": "2026-12-22"
     },
     {
@@ -2343,7 +2666,9 @@
       "endpoint": "https://api.windleaf.eu.cc",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0xa6BC9805C9D6Cec7C08554eDD479c4AB2Ad9bFF3"
       },
@@ -2377,11 +2702,13 @@
       "tagline": "Cited clinical calculators and medical code lookup (ICD-10-CM, RxNorm, LOINC), paid per call via x402 on Base",
       "description": "Streamable HTTP MCP server for AI agents with 844 tools: 842 cited clinical calculators using deterministic published-formula arithmetic, plus code-search and code-lookup for ICD-10-CM, RxNorm, and LOINC. Each result returns the published source citation. $0.005 per tool call in USDC on Base via x402; initialize and tools/list are free. Not a medical device. The 30 main tools are listed here; tools/list returns the full catalog.",
       "author": "Magent",
-      "github": "https://magentlab.com/docs/mcp",
+      "github": "https://github.com/Marciola/magent-mcp",
       "endpoint": "https://magentlab.com",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
+      "chains": [
+        "base"
+      ],
       "payTo": {
         "base": "0x836Be278f1739fB4308091cD1852F7971Bc19Ee2"
       },
