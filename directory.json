@@ -2370,6 +2370,184 @@
         "mcp"
       ],
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "magent",
+      "name": "Magent",
+      "tagline": "Cited clinical calculators and medical code lookup (ICD-10-CM, RxNorm, LOINC), paid per call via x402 on Base",
+      "description": "Streamable HTTP MCP server for AI agents with 844 tools: 842 cited clinical calculators using deterministic published-formula arithmetic, plus code-search and code-lookup for ICD-10-CM, RxNorm, and LOINC. Each result returns the published source citation. $0.005 per tool call in USDC on Base via x402; initialize and tools/list are free. Not a medical device. The 30 main tools are listed here; tools/list returns the full catalog.",
+      "author": "Magent",
+      "github": "https://github.com/Marciola/magent-mcp",
+      "endpoint": "https://magentlab.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x836Be278f1739fB4308091cD1852F7971Bc19Ee2"
+      },
+      "tools": [
+        {
+          "name": "egfr",
+          "description": "Returns CKD-EPI 2021 race-free creatinine eGFR in mL/min/1.73 m² (Inker 2021).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "crcl",
+          "description": "Returns Cockcroft–Gault creatinine clearance in mL/min from total body weight.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "mdrd",
+          "description": "IDMS 4-variable MDRD eGFR (Levey 2006) from standardized creatinine, adult age, sex, and caller-assigned Black.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "bmi",
+          "description": "Body-mass index from height and weight (Keys/Quetelet). Use for GLP-1 and bariatric prior-auth arithmetic. Deterministic published index with citation; not a diagnosis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "bsa",
+          "description": "Returns body surface area (m²) from height and weight (Mosteller).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "cha2ds2-vasc",
+          "description": "Returns Lip 2010 CHA2DS2-VASc from discrete clinical flags.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "has-bled",
+          "description": "HAS-BLED score from discrete clinical flags. Use for bleeding-risk arithmetic in atrial fibrillation. Deterministic published score with citation.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "meld",
+          "description": "Kamath 2001 model for end-stage liver disease (MELD) from creatinine, bilirubin, INR, and etiology. meld = round(3.8*ln(bilirubin_mg_dL) + 11.2*ln(INR) + 9.6*ln(creatinine_mg_dL) + 6.4*etiology).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "meld-na",
+          "description": "Returns the OPTN/UNOS 2016 MELD-Na score from labs, sodium, and dialysis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "child-pugh",
+          "description": "Child-Pugh cirrhosis severity from bilirubin, albumin, INR, caller-assigned encephalopathy, and ascites.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "curb65",
+          "description": "CURB-65 pneumonia severity from age and discrete clinical flags. Deterministic published score with citation; not a treatment recommendation.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "wells-pe",
+          "description": "Wells pulmonary-embolism probability from discrete clinical flags. Returns three-tier and two-tier bands. Deterministic published score with citation; not a diagnosis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "wells-dvt",
+          "description": "Wells deep-vein thrombosis probability from discrete clinical flags. Returns three-tier and two-tier bands. Deterministic published score with citation; not a diagnosis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "perc",
+          "description": "Eight-factor pulmonary embolism rule-out criteria (Kline 2004).",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "heart",
+          "description": "HEART score for emergency chest pain from age and caller-assigned history, ECG, risk factors, and troponin (each 0-2, max 10). Bands 0-3, 4-6, and 7-10 from Six 2008.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "qsofa",
+          "description": "qSOFA (Seymour 2016): respiratory rate >=22, caller-assigned altered mentation, and systolic BP <=100 mm Hg; max 3.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "sofa",
+          "description": "SOFA score (Vincent 1996) across six organ systems, max 24.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "gcs",
+          "description": "Glasgow Coma Scale from eye, verbal, and motor integers. edition=1974 (motor 1-5, max 14) or edition=1976 (motor 1-6, max 15) is required; magent does not pick one.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "nihss",
+          "description": "Brott 1989 NIH stroke scale: 15 caller-assigned exam integers including pupillary response (0-2) and plantar reflex (0-3), with weaker-limb motor arm (0-4) and motor leg (0-3). Sum 0-37.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "apgar",
+          "description": "Apgar score from five 0-2 newborn signs (appearance, pulse, grimace, activity, respiration). Deterministic published score with citation; not a diagnosis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "news2",
+          "description": "NEWS2 early warning score (RCP 2017) from respiratory rate, SpO2, oxygen, temperature, systolic BP, heart rate, and consciousness.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "qtc",
+          "description": "Heart-rate-corrected QT (Bazett or Fridericia). formula is required; magent does not pick one silently. Deterministic published correction with citation.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "anion-gap",
+          "description": "Serum anion gap from sodium, chloride, and bicarbonate, with or without potassium. formula=without_k or formula=with_k is required; magent does not pick one.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "corrected-calcium",
+          "description": "Albumin-corrected calcium using the simplified Payne form.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "fena",
+          "description": "Fractional excretion of sodium (FENa) from plasma and urine sodium and creatinine. Espinel 1976 oliguric ARF strata. Deterministic published formula with citation; not a diagnosis.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "ascvd-pce",
+          "description": "Goff 2013 ACC/AHA pooled-cohort 10-year hard ASCVD risk percent for age 40-79.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "fib4",
+          "description": "Returns the Sterling 2006 FIB-4 index from age, AST, ALT, and platelets.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "grace",
+          "description": "In-hospital GRACE 1.0 score (Granger 2003) from age, vitals, creatinine, Killip class, and ECG findings.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "code-search",
+          "description": "Maps a natural-language phrase to a current RxNorm, ICD-10-CM, or LOINC code.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "code-lookup",
+          "description": "Looks up a current RxNorm, ICD-10-CM, or LOINC preferred term by exact code.",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": [
+        "mcp",
+        "x402",
+        "base",
+        "usdc",
+        "pay-per-call",
+        "research",
+        "data",
+        "search"
+      ],
+      "addedAt": "2026-12-24"
     }
   ]
 }
