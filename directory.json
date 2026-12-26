@@ -413,8 +413,13 @@
       "endpoint": "https://x402-web3-fin-gateway.vercel.app",
       "listingType": "live",
       "trialSupported": false,
-      "chains": ["base"],
-      "payTo": { "base": "0xfEbDbB880C7f323c145d61683874a45540208a68" },
+      "chains": ["base", "solana", "polygon", "arbitrum"],
+      "payTo": {
+        "base": "0xfEbDbB880C7f323c145d61683874a45540208a68",
+        "solana": "2h68rTXHZW65UWnM1uXnE5ABD4Tj62qN14vFZvVaX3bC",
+        "polygon": "0xfEbDbB880C7f323c145d61683874a45540208a68",
+        "arbitrum": "0xfEbDbB880C7f323c145d61683874a45540208a68"
+      },
       "tools": [
         {
           "name": "validate_multichain_address",
