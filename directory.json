@@ -1816,7 +1816,7 @@
       "id": "synthex-forge-paid-agent-services",
       "name": "Synthex Forge — paid agent services",
       "tagline": "8 paid agent tools on one MCP endpoint: read a page, verify an email, score a token, test a claim",
-      "description": "Synthex Forge sells per-call agent primitives in USDC on Base via x402 — no account or key. Each tool answers HTTP 402 with the exact price and settles on-chain. web_read: public page to clean markdown, $0.002. verify_email: deliverability by syntax, MX and disposable-domain rules, $0.002. base_token_safety: Base token risk score, $0.01. evaluate_statistical_significance: sign-flip permutation test, $0.05. scan_prompt_injection: $0.50. get_budget_preflight: $0.25. verify_mcp_uptime: $0.25. evaluate_mcp_tool_definition: $0.15. Full catalogue: 191 paid routes, 223 MCP tools at /mcp/all.",
+      "description": "Synthex Forge sells per-call agent primitives in USDC on Base via x402 — no account or key. Each tool answers HTTP 402 with the exact price and settles on-chain. web_read: public page to clean markdown, $0.002. verify_email: deliverability by syntax, MX and disposable-domain rules, $0.002. base_token_safety: Base token risk score, $0.01. evaluate_statistical_significance: sign-flip permutation test, $0.05. scan_prompt_injection: $0.50. get_budget_preflight: $0.25. verify_mcp_uptime: $0.25. evaluate_mcp_tool_definition: $0.15. Full catalogue: 226 paid routes, 260 MCP tools at /mcp/all.",
       "author": "Synthex Forge",
       "github": "https://github.com/hermeschoosenone-debug/synthex-mcp-server",
       "endpoint": "https://x402.synthexforge.com",
