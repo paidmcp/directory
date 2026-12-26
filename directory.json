@@ -2548,6 +2548,81 @@
         "search"
       ],
       "addedAt": "2026-12-24"
+    },
+    {
+      "id": "korea-legal-records",
+      "name": "Korea Legal Records",
+      "tagline": "Official Korean court precedents, Constitutional Court decisions and citation checks, per call.",
+      "description": "Official Korean case law from the National Law Information Center (law.go.kr): search and full text of court precedents (판례), Constitutional Court decisions (헌재결정례) and Ministry of Government Legislation interpretations (법령해석례), current statute articles in Korean, official English statute translations, and verification of Korean legal citations (case numbers and statute articles) to catch hallucinated references. Pay per call with USDC on Base via x402. Failed lookups are not charged.",
+      "author": "Autolinkfa",
+      "github": "https://korea-legal-records.sbae36175.workers.dev",
+      "endpoint": "https://korea-legal-records.sbae36175.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x74B257116FaA06d216FFF2d7F2884Ea9087C666D"
+      },
+      "tools": [
+        {
+          "name": "verify_citations",
+          "description": "Check Korean case numbers, Constitutional Court cases and statute articles exist; returns official text",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "search_precedents",
+          "description": "Search Korean court precedents by keyword or case number",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_precedent",
+          "description": "Full text of one Korean court precedent",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "search_constitutional_decisions",
+          "description": "Search Constitutional Court of Korea decisions",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_constitutional_decision",
+          "description": "Full text of one Constitutional Court decision",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "search_interpretations",
+          "description": "Search official statutory interpretations (법령해석례)",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_interpretation",
+          "description": "One official statutory interpretation: question, answer, reasoning",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_english_statute",
+          "description": "Official English translation of a Korean statute or article",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "search_statutes",
+          "description": "Search current Korean statutes by name",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "get_statute_article",
+          "description": "Current Korean text of one statute article",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": [
+        "korea",
+        "legal",
+        "case-law",
+        "precedent",
+        "citation-verification"
+      ],
+      "addedAt": "2026-12-26"
     }
   ]
 }
