@@ -2674,6 +2674,52 @@
         "korea"
       ],
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "token-intel-x402",
+      "name": "Token Intel x402",
+      "tagline": "Multi-chain token rug-check, honeypot and DEX liquidity scanner for trading agents, per call.",
+      "description": "Token security and DEX liquidity data across Solana, Base, Ethereum and BSC: honeypot simulation, buy/sell tax, mint/freeze authority, permanent delegate, hidden owner and blacklist flags, RugCheck risks, LP lock, top-holder concentration, pool liquidity, 5m/1h/24h volume, buy/sell ratio and price impact, a 0-100 risk score, per-pool risk breakdown and a trending-safe scanner. Live from DexScreener, GoPlus, RugCheck, honeypot.is and GeckoTerminal; pay per call with USDC on Base via x402. Bad input and upstream failures are not charged.",
+      "author": "Autolinkfa",
+      "github": "https://token-intel-x402.sbae36175.workers.dev",
+      "endpoint": "https://token-intel-x402.sbae36175.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x74B257116FaA06d216FFF2d7F2884Ea9087C666D"
+      },
+      "tools": [
+        {
+          "name": "scan_trending_safe_tokens",
+          "description": "Trending tokens on Solana, Base, Ethereum, BSC filtered for real liquidity and screened for honeypots and risky authorities",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "audit_token",
+          "description": "Rug-check and honeypot audit: taxes, mint/freeze authority, holder concentration, LP lock, pool health, 0-100 risk score",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_pool_risk",
+          "description": "Risk breakdown for one DEX pool: depth, price impact, order flow, age, LP lock, token contract",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_token_pairs",
+          "description": "All DEX pools for a token: liquidity, 5m/1h/24h volume, buy/sell ratio, FDV, price impact",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": [
+        "crypto",
+        "token-security",
+        "rug-check",
+        "honeypot",
+        "dex",
+        "solana"
+      ],
+      "addedAt": "2026-12-26"
     }
   ]
 }
