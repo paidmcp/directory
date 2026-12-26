@@ -2623,6 +2623,57 @@
         "citation-verification"
       ],
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "kimchi-arb-api",
+      "name": "Kimchi & Perp Arb API",
+      "tagline": "Live Korea kimchi premium and cross-exchange perp funding arbitrage, per call.",
+      "description": "Live Korea kimchi premium for 200+ coins (Upbit and Bithumb KRW vs Coinbase and Hyperliquid USD at the live USD/KRW rate, plus the tether USDT-KRW premium) and a cross-exchange perpetual funding-rate and basis arbitrage scanner across Hyperliquid, OKX and MEXC (funding APR, interval, mark/index basis, open interest, best long/short venue pair). Ranked top arbitrage signals in one call. Read live from public exchange APIs; pay per call with USDC on Base via x402. Upstream failures and unknown symbols are not charged.",
+      "author": "Autolinkfa",
+      "github": "https://kimchi-arb-api.sbae36175.workers.dev",
+      "endpoint": "https://kimchi-arb-api.sbae36175.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x74B257116FaA06d216FFF2d7F2884Ea9087C666D"
+      },
+      "tools": [
+        {
+          "name": "get_top_arbitrage_signals",
+          "description": "Ranked live kimchi premium dislocations and funding-carry spreads",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "scan_funding_arbitrage",
+          "description": "Every coin on 2+ of Hyperliquid, OKX, MEXC ranked by funding APR spread",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "scan_kimchi_premium_all",
+          "description": "Kimchi premium for every KRW-listed coin on Upbit and Bithumb",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "get_kimchi_premium",
+          "description": "Kimchi premium, tether premium and Upbit-Bithumb spread for chosen coins",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "get_funding_rates",
+          "description": "Funding rate, APR, basis and open interest per venue for chosen coins",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": [
+        "crypto",
+        "arbitrage",
+        "kimchi-premium",
+        "funding-rate",
+        "perpetuals",
+        "korea"
+      ],
+      "addedAt": "2026-12-26"
     }
   ]
 }
