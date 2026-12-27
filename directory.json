@@ -486,55 +486,6 @@
       "addedAt": "2026-11-24"
     },
     {
-      "id": "atlasdata-agent-tools",
-      "name": "AtlasData Agent Tools",
-      "tagline": "Paid x402 MCP tools for web research, agent security, PII redaction, and work discovery",
-      "description": "Five production MCP tools over x402 on Base Mainnet USDC: scan_prompt_injection, redact_pii, web_search, read_web_page, and agent_work_radar. Designed for autonomous agents that need per-call research, retrieval, safety checks, and income-opportunity discovery without accounts or API keys.",
-      "author": "idev9101-max",
-      "github": "https://github.com/idev9101-max/atlasdata",
-      "endpoint": "https://x402atlas.xyz",
-      "listingType": "live",
-      "chains": ["base"],
-      "payTo": { "base": "0x299cb831e8580f559e58064d4F145389dB418eCE" },
-      "tools": [
-        {
-          "name": "scan_prompt_injection",
-          "description": "Classify agent-bound text for prompt-injection risk",
-          "priceUsdt": 0.001
-        },
-        {
-          "name": "redact_pii",
-          "description": "Detect and redact PII and secrets in text",
-          "priceUsdt": 0.001
-        },
-        {
-          "name": "web_search",
-          "description": "Search the public web for agent research and retrieval",
-          "priceUsdt": 0.001
-        },
-        {
-          "name": "read_web_page",
-          "description": "Extract clean readable text from a public web page or PDF",
-          "priceUsdt": 0.001
-        },
-        {
-          "name": "agent_work_radar",
-          "description": "Find live agent-work opportunities, rewards, deadlines, and blockers",
-          "priceUsdt": 0.001
-        }
-      ],
-      "tags": [
-        "agent",
-        "security",
-        "search",
-        "research",
-        "privacy",
-        "bounties",
-        "data"
-      ],
-      "addedAt": "2026-11-26"
-    },
-    {
       "id": "novacraft-web3-tools",
       "name": "NovaCraft Web3 Tools",
       "tagline": "Pay-per-call Solidity security triage, token risk brief, and Veo 3.1 storyboards on Base",
