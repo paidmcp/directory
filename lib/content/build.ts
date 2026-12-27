@@ -5,9 +5,9 @@ export const buildGuide: GuideMeta & { lead: string; requires: string } = {
   metaTitle: "Build a paid MCP server: charge per call with x402",
   title: "Build a paid MCP server",
   summary:
-    "Fork the open PaidMCP template, price each MCP tool in one line and get paid per call in USDC on Base or USDT0 on Plasma. Free on testnet.",
+    "Create a server from the open PaidMCP template in one command, price each tool in one line and get paid per call in USDC on Base or USDT0 on Plasma. Free on testnet.",
   covers: "the open template, priced tools, deploy",
-  lead: "Fork the open template, give each tool a price in one line, and deploy a native MCP endpoint that settles in USDC on Base or USDT0 on Plasma. Free on testnet until you go live.",
+  lead: "Create a server from the open template with one command, give each tool a price in one line, and deploy a native MCP endpoint that settles in USDC on Base or USDT0 on Plasma. Free on testnet until you go live.",
   requires:
     "Needs Node.js 22 or newer. Everything below runs on testnet first.",
 };
@@ -40,9 +40,9 @@ export function toolSample(priceUsdt: number): {
 
 export const buildSteps: Step[] = [
   {
-    title: "Fork and run",
-    body: "Setup creates .env and a receiver wallet. Test mode uses Base Sepolia, so nothing costs real money.",
-    code: "npm install\nnpm run setup\nnpm run dev",
+    title: "Create and run",
+    body: "It asks for a name, chains, your first tool and its price, then creates .env and a receiver wallet. It starts in test mode, so nothing costs real money.",
+    code: "npm create paidmcp@latest\ncd <your project>\nnpm run dev",
     lang: "bash",
   },
   {

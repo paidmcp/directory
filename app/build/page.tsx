@@ -50,7 +50,7 @@ export default function BuildPage() {
               href={GITHUB.template}
               className="pm-btn pm-btn-primary"
             >
-              Fork the template
+              View the template
             </ExternalLink>
             <ExternalLink href={GITHUB.examples} className="pm-btn">
               See example servers
@@ -61,7 +61,7 @@ export default function BuildPage() {
         <section className="pm-section">
           <div className="pm-wrap flex flex-col gap-7">
             <div className="flex flex-col gap-2">
-              <h2 className="pm-h2">From fork to first paid call</h2>
+              <h2 className="pm-h2">From one command to first paid call</h2>
               <p className="max-w-[60ch] text-15 text-muted">
                 {buildGuide.requires}
               </p>
