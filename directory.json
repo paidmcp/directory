@@ -2671,6 +2671,55 @@
         "solana"
       ],
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "prosperoai",
+      "name": "ProsperoAI",
+      "tagline": "Prospero B2B & E-Commerce Intelligence MCP",
+      "description": "Pay-per-call x402 v2 MCP server on Base Mainnet serving open-license B2B company dossiers (tech stack, buying triggers, hiring, MX provider, AI provenance), timestamped buying signals, 42k+ tracked e-commerce SKUs, and 19-day price & stock history shards directly from Cloudflare D1 and R2. Zero charge on 404 or validation errors.",
+      "author": "Prosp",
+      "github": "https://github.com/Prospero1",
+      "endpoint": "https://b2b-x402-worker.prosperoai.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x3DEA365352A7f745a945Da4519083562b8aAB050"
+      },
+      "tools": [
+        {
+          "name": "lookup_company",
+          "description": "Compact B2B company dossier by domain root (tech stack, buying triggers, hiring count, domain MX provider, AI provenance, license). Zero charge on 404.",
+          "priceUsdt": 0.012
+        },
+        {
+          "name": "get_ecommerce_store",
+          "description": "E-commerce storefront analytics and 19-day price dynamics (SKU count, in-stock ratio, discounts, volatility, stockouts).",
+          "priceUsdt": 0.012
+        },
+        {
+          "name": "list_buying_signals",
+          "description": "Query up to 25 timestamped B2B buying and change signals (launches, tech adoptions, hiring, price drops, stock changes).",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "get_product_price_history",
+          "description": "Multi-week historical price and stock time-series across 195 tracked e-commerce stores from Cloudflare R2 shards.",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "search_ecommerce_products",
+          "description": "Search up to 25 tracked e-commerce SKUs by store, country, category, stock status, min_discount, or keyword.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "search_companies",
+          "description": "Filter up to 25 open-license B2B companies by country, sector, category, business_model, tech stack, has_email, or min_intent.",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["data", "b2b", "ecommerce", "web"],
+      "addedAt": "2026-12-26"
     }
   ]
 }
