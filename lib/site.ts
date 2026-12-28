@@ -8,7 +8,6 @@ export const GITHUB = {
   directory: "https://github.com/paidmcp/directory",
   template: "https://github.com/paidmcp/template",
   client: "https://github.com/paidmcp/client",
-  examples: "https://github.com/paidmcp/examples",
 };
 
 /**
