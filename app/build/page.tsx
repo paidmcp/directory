@@ -52,9 +52,6 @@ export default function BuildPage() {
             >
               View the template
             </ExternalLink>
-            <ExternalLink href={GITHUB.examples} className="pm-btn">
-              See example servers
-            </ExternalLink>
           </div>
         </PageHero>
 
