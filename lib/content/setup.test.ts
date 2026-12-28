@@ -54,7 +54,7 @@ describe("setup pages", () => {
       JSON.parse(section("claude-desktop", "Add one paid server") ?? ""),
     ).toEqual({
       mcpServers: {
-        "weather": {
+        weather: {
           command: "npx",
           args: ["paidmcp-client", "run", "https://weather.example.com"],
         },
