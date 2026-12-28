@@ -44,7 +44,7 @@ describe("setup pages", () => {
       const code = app.sections.map((section) => section.code ?? "").join("\n");
       expect(code, app.slug).toContain("npx paidmcp-client init");
       expect(code, app.slug).toMatch(
-        /paidmcp-client"?,?\s+"?run"?,?\s+"?https:\/\/crypto-prices\.paidmcp\.dev/,
+        /paidmcp-client"?,?\s+"?run"?,?\s+"?https:\/\/weather\.example\.com/,
       );
       expect(code, app.slug).toMatch(/paidmcp-client"?,?\s+"?directory/);
     }
@@ -54,17 +54,17 @@ describe("setup pages", () => {
       JSON.parse(section("claude-desktop", "Add one paid server") ?? ""),
     ).toEqual({
       mcpServers: {
-        "crypto-prices": {
+        weather: {
           command: "npx",
-          args: ["paidmcp-client", "run", "https://crypto-prices.paidmcp.dev"],
+          args: ["paidmcp-client", "run", "https://weather.example.com"],
         },
       },
     });
     expect(section("claude-code", "Add one paid server")).toBe(
-      "claude mcp add crypto-prices -- npx -y paidmcp-client run https://crypto-prices.paidmcp.dev",
+      "claude mcp add weather -- npx -y paidmcp-client run https://weather.example.com",
     );
     expect(section("codex", "Add one paid server")).toBe(
-      '[mcp_servers.crypto-prices]\ncommand = "npx"\nargs = ["paidmcp-client", "run", "https://crypto-prices.paidmcp.dev"]',
+      '[mcp_servers.weather]\ncommand = "npx"\nargs = ["paidmcp-client", "run", "https://weather.example.com"]',
     );
   });
 

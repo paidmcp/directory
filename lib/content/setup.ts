@@ -1,6 +1,7 @@
 import { CAPS } from "../caps";
 import { clientTestnets } from "../chains";
 import { usd } from "../format";
+import { EXAMPLE_SERVER } from "../site";
 import type { FeatureSection } from "./client";
 import type { FaqItem, GuideMeta } from "./types";
 
@@ -13,12 +14,7 @@ import type { FaqItem, GuideMeta } from "./types";
  * link). Check them there when an app changes how it stores MCP servers.
  */
 
-const example = {
-  key: "crypto-prices",
-  endpoint: "https://crypto-prices.paidmcp.dev",
-};
-
-const RUN = ["paidmcp-client", "run", example.endpoint];
+const RUN = ["paidmcp-client", "run", EXAMPLE_SERVER.endpoint];
 const DIRECTORY = ["paidmcp-client", "directory"];
 
 /** How an app writes down a local MCP server. */
@@ -90,7 +86,7 @@ function build(app: AppFacts): SetupApp {
     paragraphs: [
       `${app.fileNote ?? `This entry connects ${app.name} to one server through paidmcp-client.`} Swap the endpoint for any listing's endpoint. ${app.reload}`.trim(),
     ],
-    code: app.format.entry(example.key, RUN),
+    code: app.format.entry(EXAMPLE_SERVER.id, RUN),
     lang: app.format.lang,
     link: { label: "Browse the directory", href: "/#directory" },
   };
@@ -99,7 +95,7 @@ function build(app: AppFacts): SetupApp {
       ? "Add one paid server"
       : "Or add it from the terminal",
     paragraphs: app.cliNote ? [app.cliNote] : [],
-    code: cli(example.key, RUN),
+    code: cli(EXAMPLE_SERVER.id, RUN),
     lang: "bash",
   };
   const addSections = [
@@ -162,7 +158,7 @@ function build(app: AppFacts): SetupApp {
         paragraphs: [
           "doctor checks the wallet, the server and its prices against your caps. It calls no tool and pays nothing.",
         ],
-        code: `npx paidmcp-client doctor ${example.endpoint}`,
+        code: `npx paidmcp-client doctor ${EXAMPLE_SERVER.endpoint}`,
         lang: "bash",
       },
     ],

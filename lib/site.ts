@@ -17,8 +17,14 @@ export const GITHUB = {
  */
 export const GUIDE_SLUGS: string[] = guides;
 
-/** The listing used as the worked example in the guides. */
-export const EXAMPLE_LISTING_ID = "crypto-prices";
+/**
+ * The server in the guides' sample commands and configs. It is a placeholder on
+ * a reserved domain, so the guides never point at a listing that went away.
+ */
+export const EXAMPLE_SERVER = {
+  id: "weather",
+  endpoint: "https://weather.example.com",
+};
 
 /**
  * The command that installs the PaidMCP agent skill (skills/paidmcp/SKILL.md),

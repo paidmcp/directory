@@ -13,9 +13,9 @@ import {
   submitGuide,
   submitSteps,
 } from "@/lib/content/submit";
+import { mcps } from "@/lib/directory";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
-import { EXAMPLE_LISTING_ID } from "@/lib/site";
 
 export const metadata = pageMetadata({
   path: "/submit",
@@ -87,7 +87,7 @@ export default function SubmitPage() {
                 {listingBadgeCopy.body}
               </p>
             </div>
-            <BadgePicker id={EXAMPLE_LISTING_ID} snippetId="<your-id>" />
+            <BadgePicker id={mcps[0].id} snippetId="<your-id>" />
           </div>
         </div>
       </section>

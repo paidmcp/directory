@@ -12,11 +12,10 @@ import {
   connectGuide,
   manualSteps,
 } from "@/lib/content/connect";
-import { getMcp, mcps } from "@/lib/directory";
 import { usd } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema } from "@/lib/schema";
-import { EXAMPLE_LISTING_ID, SKILL_COMMAND } from "@/lib/site";
+import { EXAMPLE_SERVER, SKILL_COMMAND } from "@/lib/site";
 
 export const metadata = pageMetadata({
   path: "/connect",
@@ -40,9 +39,7 @@ const agentFiles = [
 ];
 
 export default function ConnectPage() {
-  const manual = (
-    <StepList steps={manualSteps(getMcp(EXAMPLE_LISTING_ID) ?? mcps[0])} />
-  );
+  const manual = <StepList steps={manualSteps(EXAMPLE_SERVER)} />;
 
   return (
     <main>
