@@ -2895,6 +2895,147 @@
         "payments"
       ],
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "declouder",
+      "name": "DeClouder",
+      "tagline": "23 pay-per-call AI and document tools: image, PDF, speech, text, QR. Pay only on success.",
+      "description": "Pay-per-call operations for agents, no account or API key: image upscale, background removal, convert and moderation; document to Markdown; PDF merge, split, extract, rotate, compress; speech to text and text to speech; embeddings, rerank, structured extraction, prompt-injection screening; QR generate and decode. x402 USDC on Base, charged only after a successful result, with a signed receipt. Four tools are outcome-priced: no charge when the outcome is unmet. Free tools list prices and quote. Prices shown are the lowest tier.",
+      "author": "DeClouder Solutions, Inc.",
+      "github": "https://github.com/DeClouderAI",
+      "endpoint": "https://api.declouder.ai",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": { "base": "0x4382d5E152ae9B6Abb6CBBC779a3F13576a24744" },
+      "tools": [
+        {
+          "name": "image_upscale_v1",
+          "description": "Image upscale 2x (GPU bicubic interpolation; deprecated, use image.upscale.v2)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "image_convert_v1",
+          "description": "Image format conversion / optimisation (CPU)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "document_markdown_v1",
+          "description": "Document to Markdown + structured JSON (GPU, AI layout and table models)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "audio_transcribe_v1",
+          "description": "Speech to text with timestamps (GPU, Whisper large-v3-turbo)",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "audio_speech_v1",
+          "description": "Text to speech (CPU, Kokoro-82M, built-in voices)",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "image_upscale_v2",
+          "description": "AI image upscale 2x / 4x (Real-ESRGAN super-resolution, GPU)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "image_remove_background_v1",
+          "description": "Background removal (BiRefNet segmentation, GPU)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "text_embed_v1",
+          "description": "Text embeddings (Qwen3-Embedding-0.6B, GPU)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "text_rerank_v1",
+          "description": "Text rerank (Qwen3-Reranker-0.6B, GPU)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "text_structured_v1",
+          "description": "Structured extraction to your JSON schema (Qwen3.5, GPU)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "image_describe_v1",
+          "description": "Image description: caption, tags, visible text, objects (Qwen3.5 vision, GPU)",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "text_moderate_v1",
+          "description": "Text moderation (Qwen3Guard-Gen-0.6B, GPU)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "image_moderate_v1",
+          "description": "Image NSFW check (ViT classifier, GPU)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "text_guard_v1",
+          "description": "Prompt-injection check and PII redaction (CPU)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "package_advisories_v1",
+          "description": "Package advisories (known vulnerabilities for npm, PyPI, crates.io, Go and Maven versions)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "pdf_merge_v1",
+          "description": "PDF merge (CPU, always on)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "pdf_split_v1",
+          "description": "PDF split into parts (CPU, always on)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "pdf_extract_pages_v1",
+          "description": "PDF extract pages (CPU, always on)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "pdf_rotate_v1",
+          "description": "PDF rotate pages (CPU, always on)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "pdf_compress_v1",
+          "description": "PDF lossless compress (CPU, always on)",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "qr_generate_v1",
+          "description": "QR code generator, PNG or SVG (CPU, always on)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "qr_decode_v1",
+          "description": "QR code reader from an image (CPU, always on)",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "render_pdf_v1",
+          "description": "HTML or Markdown to PDF (CPU, always on, no network)",
+          "priceUsdt": 0.003
+        }
+      ],
+      "tags": [
+        "x402",
+        "usdc",
+        "pdf",
+        "image",
+        "speech",
+        "embeddings",
+        "qr-code",
+        "agents"
+      ],
+      "addedAt": "2026-12-27"
     }
   ]
 }
