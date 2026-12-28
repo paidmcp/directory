@@ -2720,6 +2720,181 @@
       ],
       "tags": ["data", "b2b", "ecommerce", "web"],
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "radarbg-agent-tools",
+      "name": "RadarBG Agent Tools",
+      "tagline": "1,100+ pay-per-call x402 APIs and hosted remote MCP for EU compliance, invoices, docs and data",
+      "description": "Umbrella MCP endpoint exposing 1,100+ deterministic tools on Base/Arbitrum/Polygon/Solana via x402 USDC, charged only on results with no signup or API key: business/KYB and sanctions screening (VIES, GLEIF, OFAC/EU), EU e-invoices (EN 16931, XRechnung, ZUGFeRD, Peppol, KSeF, ISDOC), bank statement CAMT.053/MT940 to DATEV, OCR and PDF parsing, URL-to-Markdown, IBAN/SEPA validation, plus public data (Federal Register, ClinicalTrials, OSV, DNS, airports).",
+      "author": "RadarBG",
+      "github": "https://github.com/MartinPetrov10291/radar-mcp-server",
+      "endpoint": "https://radarbg.com/mcp/x402",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base", "arbitrum", "polygon", "avalanche"],
+      "tools": [
+        {
+          "name": "web_read",
+          "description": "Fetch any public web page and return its main content as clean Markdown (or plain text) with title, author, date and language. Boilerplate (menus, cookie banners, footers) removed. Respects...",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "domain_intel",
+          "description": "One call for a domain: RDAP registration (registrar, created, expires, status, nameservers, DNSSEC) from the official IANA RDAP servers, live DNS (A, AAAA, MX, NS, TXT, CAA, SPF, DMARC) and the...",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "business_check",
+          "description": "One-call KYB check of a company: EU VAT number validated in the official VIES register (company name and registered address), that name screened on the OFAC, EU and UK sanctions lists, the address...",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "email_auth",
+          "description": "Email deliverability and spoofing check for a domain in one call: MX + mail provider, SPF (all qualifier, DNS lookup count vs the limit of 10), DMARC policy/pct/reporting, DKIM keys on 20+ common...",
+          "priceUsdt": 0.0015
+        },
+        {
+          "name": "domain_security_report",
+          "description": "One call, one domain, every check: DMARC/SPF/DKIM/MX score with the exact DNS records to fix, security headers grade and SSL certificate days left, WHOIS/RDAP age, expiry and registrar, plus a...",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "osv_vulns",
+          "description": "Known vulnerabilities for an open-source package version from OSV.dev (GitHub advisories, PyPI, npm, Go, Maven, crates.io...): id, CVE aliases, summary, severity, fixed versions, references. Plus...",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "clinical_trials",
+          "description": "Search ClinicalTrials.gov (official v2 API) by exact NCT ID, keyword, condition, intervention, sponsor, phase, studyType, sponsorClass or location. Returns NCT id, official title, status, phases,...",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "literature_search",
+          "description": "Search 250M+ scholarly works (journals, preprints, conferences, books) from OpenAlex, with Crossref fallback: title, authors, year, venue, DOI, citation count, open-access PDF link and abstract....",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "federal_register",
+          "description": "Search the official US Federal Register: final rules, proposed rules, notices and presidential documents with abstract, agencies, publication date and links. Filter by keyword, type, agency and...",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "airport_report",
+          "description": "One call for one airport: airport record (IATA/ICAO, location, time zone), planes arriving and departing right now with airline and route, FAA delays and delay risk for US airports, METAR/TAF...",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "website_report",
+          "description": "One call for one website: technologies (CMS, frameworks, analytics, hosting) with versions, title/description/Open Graph image, security headers + SSL grade, and domain age from RDAP. ~2-5 s....",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "iban_validator",
+          "description": "Validate up to 100 IBANs per call across all 89 official SWIFT IBAN Registry countries (length, per-country BBAN character pattern, check digits 02-98, mod-97 checksum), returning structured...",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "sepa_xml",
+          "description": "Turn a payment list (JSON rows or CSV) into a bank-ready SEPA XML file: credit transfer pain.001 or direct debit pain.008 (versions 2009 to 2019), validated against the official XSD, IBAN and...",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "e_invoice_reader",
+          "description": "Read an EU e-invoice (XRechnung UBL or CII, ZUGFeRD / Factur-X PDF with embedded XML, Peppol UBL; UTF-8 or UTF-16, up to 1,000 line items per invoice) and get clean JSON: seller, buyer, VAT IDs,...",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "invoice_generator",
+          "description": "Send seller, buyer and line items as JSON, get a clean A4 PDF invoice (base64): number, dates, quantities, prices, VAT %, subtotal/VAT/total, bank details and, for EUR + IBAN, a SEPA QR code that...",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "pdf_ocr",
+          "description": "Add an invisible text layer to a scanned PDF so it can be searched and copied (Tesseract, English, German, Bulgarian). Limits: up to 10 files per call, first 5 scanned pages per file, 20 MB total...",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "eu_vat_calculator",
+          "description": "Calculate net, VAT and gross for 30 European countries (EU27 + UK, CH, NO) with 2026 standard & reduced rates, intra-EU B2B reverse charge (Art. 196), batch invoice lines (up to 100 items), and...",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "xrechnung_validator",
+          "description": "Validate German XRechnung 3.0 and ZUGFeRD / Factur-X EN 16931 XML e-invoices (UBL 2.1 and UN/CEFACT CII). Checks mandatory BT fields, Leitweg-ID buyer reference, seller VAT/tax ID, IBAN, currency,...",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "bank_statement_to_datev",
+          "description": "Convert ISO 20022 CAMT.053 XML, SWIFT MT940, or bank CSV statements into German DATEV EXTF v700 Buchungsstapel files (returned as exact-encoding extfBase64 plus extfCsv, automatically split by...",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "bank_statement_pdf_to_json",
+          "description": "Extract structured transactions (date, description, debit, credit, running balance) from digital or scanned PDF bank statements into normalized JSON and CSV with automated running-balance...",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "ubl_peppol_invoice_generator",
+          "description": "Generate EN 16931 and Peppol BIS Billing 3.0 compliant UBL 2.1 XML electronic invoices from JSON with automated line-item arithmetic, multi-rate VAT breakdown, and SEPA payment means. Built for EU...",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "bulk_url_markdown_extract",
+          "description": "Parallel batch web-to-Markdown extractor for up to 10 public URLs in 1 call: returns clean Markdown, page title, word count, and estimated LLM token count for agent RAG pipelines. Free: 5...",
+          "priceUsdt": 0.04
+        },
+        {
+          "name": "bulk_company_kyb_enrichment",
+          "description": "4-source bulk KYB verification for up to 20 companies or domains per call: official GLEIF LEI legal entity status & jurisdiction, OFAC/EU/UK sanctions screening, RDAP domain age, DNS SPF/DMARC,...",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "ofac_eu_sanctions_watchlist_screen",
+          "description": "Sub-50ms exact and fuzzy screening against consolidated OFAC, EU, and UK sanctions watchlists with match score and CLEAR/POTENTIAL_MATCH_REVIEW/MATCH_BLOCK verdict. Free: 5 calls/day per IP. Paid:...",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "gleif_lei_entity_kyb_verifier",
+          "description": "Live GLEIF Global LEI Index verification by company name or 20-char LEI code. Returns legal status, registration validity, jurisdiction, headquarters, and VERIFIED_ACTIVE/LAPSED verdict. Free: 5...",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "bulk_iban_validator",
+          "description": "Parallel batch validation of up to 25 international IBANs with checksum, country, BBAN, and bank metadata in one call. Free: 5 calls/day per IP. Paid: $5 no-subscription Prepaid Pass (Card/USDC,...",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "receipt_invoice_structured_parser",
+          "description": "Sub-10ms deterministic parser turning raw OCR or email receipt/invoice text into structured JSON: vendor, invoice number, dates, currency, tax, total, VAT IDs, IBANs, and line items. Free: 5...",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "swift_bic_iban_sepa_payment_rail_audit",
+          "description": "Sub-10ms deterministic payout validation verifying IBAN mod-97 checksum & country length, BIC/SWIFT syntax, IBAN/BIC country match, and SEPA Instant eligibility. Free: 5 calls/day per IP. Paid: $5...",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "bulk_e_invoice_reader_json",
+          "description": "Parallel parsing and normalization of up to 15 EU e-invoice XML files (XRechnung 3.0, ZUGFeRD, Peppol UBL, CII) into structured JSON for ERP/DATEV import. Free: 5 calls/day per IP. Paid: $5...",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "bulk_lead_kyb_verify",
+          "description": "Parallel 1-call B2B lead trust verification for up to 15 emails or domains: disposable email detection, MX/SPF/DMARC email auth, TLS certificate, and ASN/hosting risk with fleet verification rate....",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": [
+        "x402",
+        "mcp",
+        "compliance",
+        "kyb",
+        "e-invoice",
+        "documents",
+        "data",
+        "payments"
+      ],
+      "addedAt": "2026-12-22"
     }
   ]
 }
