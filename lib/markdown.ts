@@ -645,7 +645,6 @@ export function llmsTxt(): string {
     bullets([
       `[paidmcp-client](${GITHUB.client}): source of the managed-wallet MCP proxy`,
       `[Server template](${GITHUB.template}): source of the native MCP server that charges per call`,
-      `[Example servers](${GITHUB.examples}): source of the PaidMCP reference servers`,
       `[Directory](${GITHUB.directory}): source of this site and directory.json`,
     ]),
   );

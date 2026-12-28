@@ -44,7 +44,6 @@ const groups = [
     external: [
       { href: GITHUB.template, label: "Server template" },
       { href: GITHUB.client, label: "paidmcp-client" },
-      { href: GITHUB.examples, label: "Examples" },
     ],
   },
 ];
