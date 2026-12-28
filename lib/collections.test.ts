@@ -146,8 +146,8 @@ describe("the listing badge", () => {
   });
 
   it("links the badge to the listing page", () => {
-    expect(badgeMarkdown("crypto-prices")).toBe(
-      "[![Listed on PaidMCP](https://paidmcp.dev/badge/crypto-prices.svg)](https://paidmcp.dev/mcp/crypto-prices)",
+    expect(badgeMarkdown("example-server")).toBe(
+      "[![Listed on PaidMCP](https://paidmcp.dev/badge/example-server.svg)](https://paidmcp.dev/mcp/example-server)",
     );
   });
 });

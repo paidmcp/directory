@@ -1,7 +1,7 @@
 import { CAPS, CAP_SETTINGS } from "../caps";
 import { clientChains, clientPaysWith, clientTestnets } from "../chains";
 import { directoryConfig, managedConfig, usd } from "../format";
-import { GITHUB } from "../site";
+import { EXAMPLE_SERVER, GITHUB } from "../site";
 import type { FaqItem, GuideMeta, Step } from "./types";
 
 /**
@@ -51,10 +51,7 @@ export const featureGroups: { id: FeatureGroup; label: string }[] = [
 
 const paysWith = clientPaysWith();
 const testnets = clientTestnets();
-const example = {
-  id: "crypto-prices",
-  endpoint: "https://crypto-prices.paidmcp.dev",
-};
+const example = EXAMPLE_SERVER;
 
 // ---------- the overview page, /client ----------
 
@@ -89,7 +86,7 @@ export const clientHub: GuideMeta & {
     },
     {
       title: "Add a server to your MCP client",
-      body: "Paste this into Claude Desktop or Cursor and restart it. Every listing in the directory shows the same snippet with its own endpoint.",
+      body: "Paste this into Claude Desktop or Cursor with the endpoint of the server you want, and restart it. Every listing in the directory shows the same snippet with its own endpoint.",
       code: managedConfig(example),
       lang: "json",
       copy: true,
@@ -260,7 +257,7 @@ export const clientFeatures: ClientFeature[] = [
         paragraphs: [
           "The prompt uses MCP elicitation, the standard way an MCP server asks the user a question through the client. It names the amount, the token and chain, and the server that is paid:",
         ],
-        code: "Pay $0.10 in USDC on Base to crypto-prices.paidmcp.dev?\n[ ] Approve this payment",
+        code: "Pay $0.10 in USDC on Base to weather.example.com?\n[ ] Approve this payment",
         lang: "text",
       },
       {

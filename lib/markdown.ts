@@ -93,7 +93,7 @@ import {
 import { compareFaq, compareGuide, compareSections } from "./content/compare";
 import { survey, topicPrices } from "./pricing";
 import {
-  EXAMPLE_LISTING_ID,
+  EXAMPLE_SERVER,
   GITHUB,
   GUIDE_SLUGS,
   SITE_NAME,
@@ -160,8 +160,9 @@ const listingLists = () =>
   [
     "## Live servers",
     liveMcps.map(listingLine).join("\n"),
-    "## Example servers",
-    exampleMcps.map(listingLine).join("\n"),
+    ...(exampleMcps.length > 0
+      ? ["## Example servers", exampleMcps.map(listingLine).join("\n")]
+      : []),
   ].join("\n\n");
 
 function listingMarkdown(mcp: Mcp): string {
@@ -319,7 +320,7 @@ const guides: Record<string, () => string> = {
       connectGuide.title,
       connectGuide.summary,
       connectGuide.lead,
-      stepsMarkdown(manualSteps(getMcp(EXAMPLE_LISTING_ID) ?? mcps[0])),
+      stepsMarkdown(manualSteps(EXAMPLE_SERVER)),
       "## Spend guardrails",
       "Defaults in `~/.paidmcp/config.json`, in US dollars:",
       capsTable,

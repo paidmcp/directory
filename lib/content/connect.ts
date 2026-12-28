@@ -24,7 +24,7 @@ export function manualSteps(example: Pick<Mcp, "id" | "endpoint">): Step[] {
     },
     {
       title: "Pick a server and connect",
-      body: "Copy any endpoint from the directory. Listings marked free trial give you free calls on testnet, so this one costs nothing.",
+      body: "Copy any endpoint from the directory and use it in place of the example one. Listings marked free trial give you free calls on testnet.",
       code: connectCommand(example),
       lang: "bash",
       copy: true,
