@@ -336,7 +336,7 @@ const guides: Record<string, () => string> = {
       buildGuide.title,
       buildGuide.summary,
       `${buildGuide.lead} ${buildGuide.requires}`,
-      `Template: ${GITHUB.template} (MIT). Examples: ${GITHUB.examples}.`,
+      `Template: ${GITHUB.template} (MIT).`,
       stepsMarkdown(buildSteps),
       "## A paid tool",
       "Each tool in `src/tools.ts` has a name, a description, a price per call in US dollars, a schema and a handler:",
