@@ -2895,6 +2895,89 @@
         "payments"
       ],
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "txguard",
+      "name": "TxGuard",
+      "tagline": "Pre-sign firewall for AI agent wallets: simulate the exact transaction before signing",
+      "description": "TxGuard simulates the exact unsigned EVM (12 chains) or Solana transaction, EIP-712 signature or x402 payment authorization on live chain state before an agent signs it, and returns ALLOW / WARN / BLOCK. Paid forensic reports add asset changes, approvals, sell-back honeypot tests, USD at risk, remediation calldata and an EIP-191 signed receipt. Free signed verdicts are available through the free tools. Charged only after the report is produced. Remote MCP over streamable HTTP, also HTTP x402 and A2A.",
+      "author": "idioma",
+      "github": "https://github.com/idioma/txguard",
+      "endpoint": "https://txguard.aiutino-sfida.workers.dev",
+      "listingType": "live",
+      "chains": ["base"],
+      "payTo": {
+        "base": "0xf6C8EdA067CAd4784F1DfB0bf17498795D6C3D60"
+      },
+      "tools": [
+        {
+          "name": "tx_preflight",
+          "description": "Full pre-sign report for an unsigned EVM/Solana transaction: simulated asset changes, approvals, USD at risk, sell-back test, EIP-191 receipt.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "token_verdict",
+          "description": "Full signed token report: buy/sell simulation, losses vs quote, GoPlus contract audit, EIP-191 receipt.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "batch_token_verdict",
+          "description": "Batch check of 1-5 EVM/Solana tokens.",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "address_report",
+          "description": "Full forensic EVM or Solana address and contract report.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "typed_data_report",
+          "description": "Full EIP-712 forensic signature report (Permit, Permit2, Seaport).",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "guard_report",
+          "description": "Full signed Agent Wallet Policy Guard forensic report.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "batch_guard_report",
+          "description": "Full signed Transaction Bundle Policy Guard forensic report.",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "x402_report",
+          "description": "Paid x402 merchant forensic report: audits a merchant payment request before signing.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "pump_check",
+          "description": "Fast memecoin honeypot, buy/sell tax, DEX liquidity and rug-pull screen.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "address_screen",
+          "description": "Fast-path address screen for phishing, drainer and mixer risk signals.",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "safe_swap",
+          "description": "Swap quote with TxGuard pre-sign safety check of the unsigned swap transaction.",
+          "priceUsdt": 0.015
+        },
+        {
+          "name": "wallet_audit",
+          "description": "EVM wallet hygiene and exposure audit: EIP-7702 delegation, approvals, revoke calldata.",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "credit_pass",
+          "description": "Prepaid TxGuard Credit Pass API key: 150 credits.",
+          "priceUsdt": 1.0
+        }
+      ],
+      "tags": ["security", "x402", "mcp", "web3", "simulation", "wallet"],
+      "addedAt": "2026-12-28"
     }
   ]
 }
