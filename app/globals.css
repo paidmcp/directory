@@ -783,6 +783,7 @@ html {
   .pm-marquee {
     display: flex;
     width: max-content;
+    /* The page sets the duration from the number of tools. */
     animation: pm-marquee 60s linear infinite;
   }
 
