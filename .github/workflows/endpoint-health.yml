@@ -4,6 +4,11 @@ name: Endpoint health
 # x402 payment, to the listed payTo wallet when the listing gives one. Keeps
 # one open issue (label "endpoint-health") up to date while anything fails and
 # closes it once everything passes again.
+#
+# The results also go to health.json on the "health-data" branch, which holds
+# nothing else. The site reads it from there to hide listings that are down and
+# to show /status, so no result needs a pull request or a deploy. Listings that
+# stay down get an issue that mentions their author (label "listing-down").
 
 on:
   schedule:
@@ -11,7 +16,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # To push health.json to the health-data branch.
+  contents: write
   issues: write
 
 concurrency:
@@ -36,7 +42,7 @@ jobs:
       - name: Check all listings
         id: check
         continue-on-error: true
-        run: node scripts/check-endpoints.mjs --report "$RUNNER_TEMP/report.md"
+        run: node scripts/check-endpoints.mjs --retry 30 --report "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/results.json"
 
       - name: Update health issue
         env:
@@ -77,3 +83,39 @@ jobs:
               --description "Listed endpoint failing the daily health check" --force
             gh issue create --title "$title" --label endpoint-health --body-file "$RUNNER_TEMP/body.md"
           fi
+
+      # Fails, and saves nothing, when so many listings look down at once that
+      # the check itself must be at fault.
+      - name: Save the results for the site
+        env:
+          BRANCH: health-data
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/health-data"
+          status=0
+          git ls-remote --exit-code origin "refs/heads/$BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then
+            git fetch --depth=1 origin "refs/heads/$BRANCH"
+            git worktree add --detach "$data" FETCH_HEAD
+          elif [ "$status" = 2 ]; then
+            # The first run: start the branch, with no files and no history.
+            git worktree add --detach "$data"
+            git -C "$data" checkout --orphan "$BRANCH"
+            git -C "$data" rm -rfq .
+          else
+            exit "$status"
+          fi
+
+          node scripts/update-health.mjs "$RUNNER_TEMP/results.json" "$data/health.json"
+
+          git -C "$data" add health.json
+          git -C "$data" \
+            -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "chore(directory): record the daily check"
+          git push origin "$(git -C "$data" rev-parse HEAD):refs/heads/$BRANCH"
+
+      - name: Ask authors about listings that stay down
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/removal-issues.mjs "$RUNNER_TEMP/health-data/health.json"
