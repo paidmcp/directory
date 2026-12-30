@@ -20,6 +20,10 @@
 //   node scripts/check-endpoints.mjs --changed base.json
 //       # only listings that are new or changed compared to base.json
 //   --report report.md   also write a Markdown report to this file
+//   --json results.json  also write each listing's result to this file, for
+//                        scripts/update-health.mjs
+//   --retry 30           check failed listings once more after 30 seconds, so
+//                        a restart or a dropped connection is not a failure
 //
 // Exits with code 1 when any checked listing fails.
 //
@@ -29,7 +33,9 @@
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
+import { resultForStatus } from "../lib/health.mjs";
 import {
   chainOfNetwork,
   livePayTo,
@@ -51,7 +57,13 @@ const MAX_TOOL_PAGES = 200;
 const LIST_TIME_BUDGET_MS = 120_000;
 
 function parseArgs(argv) {
-  const args = { ids: [], changed: null, report: null };
+  const args = {
+    ids: [],
+    changed: null,
+    report: null,
+    json: null,
+    retry: null,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     // pnpm 10 passes the `--` from `pnpm run check:endpoints -- --id x`
@@ -60,6 +72,8 @@ function parseArgs(argv) {
     if (arg === "--id") args.ids.push(argv[(i += 1)]);
     else if (arg === "--changed") args.changed = argv[(i += 1)];
     else if (arg === "--report") args.report = argv[(i += 1)];
+    else if (arg === "--json") args.json = argv[(i += 1)];
+    else if (arg === "--retry") args.retry = Number(argv[(i += 1)]);
     else throw new Error(`Unknown argument: ${arg}`);
   }
   return args;
@@ -519,7 +533,9 @@ async function sendInvalidPayment(session, toolCall, unpaid, request) {
 /**
  * Runs every check on one listing. `livePayTo` is the wallets its payment
  * request asks to be paid to, by chain id (see lib/payee.mjs), once the
- * checker got that far.
+ * checker got that far. `result` and `reason` are the outcome for the public
+ * status page (see lib/health.mjs): `reason` finishes the sentence "This
+ * server ..." and never repeats anything the server sent.
  */
 export async function checkListing(mcp) {
   const base = mcp.endpoint.replace(/\/$/, "");
@@ -528,8 +544,16 @@ export async function checkListing(mcp) {
     id: mcp.id,
     endpoint: `${base}/mcp`,
     ok: false,
+    result: "down",
+    reason: null,
     notes: [],
     livePayTo: null,
+  };
+  const fail = (outcome, reason, ...notes) => {
+    result.result = outcome;
+    result.reason = reason;
+    result.notes.push(...notes);
+    return result;
   };
 
   try {
@@ -539,8 +563,11 @@ export async function checkListing(mcp) {
       clientInfo: { name: "paidmcp-directory-checker", version: "1.0.0" },
     });
     if (init.status >= 400 || !init.message?.result) {
-      result.notes.push(`initialize failed (HTTP ${init.status})`);
-      return result;
+      return fail(
+        init.status === 429 ? "problem" : "down",
+        `does not answer MCP requests (HTTP ${init.status})`,
+        `initialize failed (HTTP ${init.status})`,
+      );
     }
     await session.notify("notifications/initialized");
 
@@ -561,8 +588,11 @@ export async function checkListing(mcp) {
       );
       const tools = list.message?.result?.tools;
       if (!Array.isArray(tools)) {
-        result.notes.push(`tools/list failed (HTTP ${list.status})`);
-        return result;
+        return fail(
+          list.status === 429 ? "problem" : "down",
+          `does not list its tools (HTTP ${list.status})`,
+          `tools/list failed (HTTP ${list.status})`,
+        );
       }
       liveTools.push(...tools);
       if (allWantedFound()) {
@@ -590,8 +620,11 @@ export async function checkListing(mcp) {
 
     const probe = mcp.tools.find((tool) => liveByName.has(tool.name));
     if (!probe) {
-      result.notes.push("no listed tool to probe for payment");
-      return result;
+      return fail(
+        "problem",
+        "has none of its listed tools",
+        "no listed tool to probe for payment",
+      );
     }
     const toolCall = {
       name: probe.name,
@@ -600,14 +633,18 @@ export async function checkListing(mcp) {
     const call = await session.request("tools/call", toolCall);
     const request = paymentRequest(call);
     if (!request) {
-      result.notes.push(
+      return fail(
+        resultForStatus(call.status),
+        `does not ask for payment (HTTP ${call.status})`,
         `unpaid tools/call "${probe.name}" did not return an x402 payment requirement in a standard format (HTTP ${call.status})`,
       );
-      return result;
     }
     if (request.style === "nonstandard") {
-      result.notes.push(`unpaid tools/call "${probe.name}" ${request.reason}`);
-      return result;
+      return fail(
+        "problem",
+        "asks for payment in a non-standard format",
+        `unpaid tools/call "${probe.name}" ${request.reason}`,
+      );
     }
 
     result.livePayTo = livePayTo(request.challenge);
@@ -620,6 +657,15 @@ export async function checkListing(mcp) {
       request,
     );
     result.ok = acceptance.ok && missing.length === 0 && payee.ok;
+    if (result.ok) {
+      result.result = "pass";
+    } else if (!payee.ok) {
+      fail("problem", "asks to be paid to a different wallet than listed");
+    } else if (missing.length > 0) {
+      fail("problem", "no longer has all of its listed tools");
+    } else {
+      fail("problem", "does not clearly reject an invalid payment");
+    }
     if (acceptance.ok) {
       result.notes.push(
         `${liveByName.size} live tools; "${probe.name}" requires payment (${request.style}) and ${acceptance.note}`,
@@ -634,8 +680,13 @@ export async function checkListing(mcp) {
     }
   } catch (error) {
     const cause = error?.cause?.code ?? error?.cause?.message;
-    result.notes.push(
-      `request failed: ${error?.name === "TimeoutError" ? `timed out after ${TIMEOUT_MS / 1000}s` : (cause ?? error?.message ?? String(error))}`,
+    const timedOut = error?.name === "TimeoutError";
+    fail(
+      "down",
+      timedOut
+        ? `did not answer within ${TIMEOUT_MS / 1000} seconds`
+        : "could not be reached",
+      `request failed: ${timedOut ? `timed out after ${TIMEOUT_MS / 1000}s` : (cause ?? error?.message ?? String(error))}`,
     );
   }
   return result;
@@ -692,6 +743,14 @@ async function main() {
   }
 
   const results = await Promise.all(listings.map(checkListing));
+  if (args.retry !== null && results.some((r) => !r.ok)) {
+    await sleep(args.retry * 1000);
+    await Promise.all(
+      results.map(async (r, index) => {
+        if (!r.ok) results[index] = await checkListing(listings[index]);
+      }),
+    );
+  }
   for (const r of results) {
     console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.id}  ${r.notes.join("; ")}`);
   }
@@ -706,6 +765,14 @@ async function main() {
 
   const markdown = toMarkdown(results, shared);
   if (args.report) fs.writeFileSync(args.report, `${markdown}\n`);
+  if (args.json) {
+    const rows = results.map(({ id, result, reason }) => ({
+      id,
+      result,
+      reason,
+    }));
+    fs.writeFileSync(args.json, `${JSON.stringify(rows, null, 2)}\n`);
+  }
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,

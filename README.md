@@ -129,6 +129,12 @@ Every PR runs:
 
 A daily workflow runs `check:endpoints` on every listing and keeps one open issue (label `endpoint-health`) listing anything that fails, including a server that now asks to be paid to a different wallet than its `payTo`. The check also lists wallets that several listings are paid to, for information only: one operator may run several listings.
 
+The same workflow saves every result to `health.json` on the `health-data` branch, so nothing needs a pull request or a deploy:
+
+- Each listing's day is a pass, a problem (it answers but fails a check) or down (it can't be reached, or answers with an error).
+- A listing down for 10 days in a row gets an issue that mentions its author (label `listing-down`, one issue per author). The issue closes by itself when the server is back. Removing a listing stays a reviewed pull request.
+- If more than half of the listings look down at once, the check itself is the suspect and nothing is saved.
+
 `node scripts/backfill-payto.mjs` adds `payTo` to live listings that have none, from their live payment requests (`--dry-run` to preview, `--id` for one listing). It skips listings that fail the endpoint check and chains whose wallet it cannot read.
 
 ## License
