@@ -5,17 +5,28 @@ import { PageHero } from "@/components/ui/PageHero";
 import {
   chainCollections,
   collectionFacts,
+  collectionsNow,
   tagCollections,
   type Collection,
 } from "@/lib/collections";
 import { collectionCopy, collectionIndex } from "@/lib/content/collections";
 import { breadcrumbSchema } from "@/lib/schema";
+import type { Health } from "@/lib/status";
 
 /** /tag or /chain: every topic or chain page, with what each one holds. */
-export function CollectionIndexView({ kind }: { kind: Collection["kind"] }) {
+export function CollectionIndexView({
+  kind,
+  health,
+}: {
+  kind: Collection["kind"];
+  health: Health;
+}) {
   const index = collectionIndex[kind];
   const other = collectionIndex[kind === "tag" ? "chain" : "tag"];
-  const items = kind === "tag" ? tagCollections : chainCollections;
+  const items = collectionsNow(
+    kind === "tag" ? tagCollections : chainCollections,
+    health,
+  );
 
   return (
     <main>

@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
-import { liveStats as stats } from "@/lib/directory";
+import { liveMcps, statsOf } from "@/lib/directory";
 import { money } from "@/lib/format";
 import { OG_SIZE, OgFrame, ogFonts } from "@/lib/og";
+import { getHealth, visible } from "@/lib/status";
 
 export const alt =
   "PaidMCP: paid MCP servers your agent can pay per call, over x402";
@@ -16,6 +17,7 @@ const flow = [
 ];
 
 export default async function Image() {
+  const stats = statsOf(visible(liveMcps, await getHealth()));
   return new ImageResponse(
     <OgFrame label="paidmcp.dev">
       <div style={{ display: "flex", flexDirection: "column" }}>

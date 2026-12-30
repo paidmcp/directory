@@ -37,6 +37,7 @@ const markdownPages = [
   },
   { page: "/setup", file: "/setup.md", route: "/md/setup" },
   { page: "/setup/:app", file: "/setup/:app.md", route: "/md/setup/:app" },
+  { page: "/status", file: "/status.md", route: "/md/status" },
   { page: "/changelog", file: "/changelog.md", route: "/md/changelog" },
 ];
 

@@ -5,7 +5,9 @@ import {
   chainCollections,
   cheapestTools,
   collections,
+  collectionNow,
   collectionsFor,
+  collectionsNow,
   getCollection,
   tagCollections,
   type Collection,
@@ -69,8 +71,16 @@ import {
   setupPath,
   type SetupApp,
 } from "./content/setup";
+import {
+  passedText,
+  statusGroups,
+  statusLabels,
+  statusNotice,
+  statusPage,
+  statusRules,
+} from "./content/status";
 import type { FaqItem, GuideMeta, Step } from "./content/types";
-import { exampleMcps, getMcp, liveMcps, mcps, stats } from "./directory";
+import { exampleMcps, getMcp, liveMcps, mcps, statsOf } from "./directory";
 import {
   connectCommand,
   formatDate,
@@ -92,6 +102,7 @@ import {
 } from "./content/stateless";
 import { compareFaq, compareGuide, compareSections } from "./content/compare";
 import { survey, topicPrices } from "./pricing";
+import { NO_HEALTH, statusOf, visible, type Health } from "./status";
 import {
   EXAMPLE_SERVER,
   GITHUB,
@@ -156,27 +167,29 @@ function listingLine(mcp: Mcp): string {
   return `- [${mcp.name}](${mdUrl(mcpPath(mcp.id))}): ${mcp.tagline}. ${toolCount(mcp.tools)}, ${priceRange(mcp.tools)} per call, pay with ${paymentOptions(mcp.chains)}.`;
 }
 
-const listingLists = () =>
+const listingLists = (health: Health) =>
   [
     "## Live servers",
-    liveMcps.map(listingLine).join("\n"),
+    visible(liveMcps, health).map(listingLine).join("\n"),
     ...(exampleMcps.length > 0
       ? ["## Example servers", exampleMcps.map(listingLine).join("\n")]
       : []),
   ].join("\n\n");
 
-function listingMarkdown(mcp: Mcp): string {
+function listingMarkdown(mcp: Mcp, health: Health): string {
   const kind = isLive(mcp) ? "live" : "PaidMCP example";
   const toolRows = mcp.tools.map(
     (tool) =>
       `| \`${tool.name}\` | ${money(tool.priceUsdt)} | ${capOutcomeText[capOutcome(tool.priceUsdt)].label} | ${tool.description.replace(/\|/g, "\\|")} |`,
   );
-  const listedIn = collectionsFor(mcp);
+  const listedIn = collectionsNow(collectionsFor(mcp), health);
+  const notice = statusNotice(mcp, health);
   const wallets = sellerWallets(mcp);
 
   return page(
     mcp.name,
     `${mcp.tagline}. A ${kind} paid MCP server: ${toolCount(mcp.tools)}, ${priceRange(mcp.tools)} per call, paid with ${paymentOptions(mcp.chains)} over x402.`,
+    ...(notice ? [`**${notice.title}.** ${notice.body}`] : []),
     mcp.description,
     bullets([
       `Page: ${SITE_URL}${mcpPath(mcp.id)}`,
@@ -192,6 +205,9 @@ function listingMarkdown(mcp: Mcp): string {
       `Source: ${mcp.github}`,
       `Tags: ${mcp.tags.join(", ")}`,
       `Listed: ${formatDate(mcp.addedAt)}`,
+      ...(statusOf(mcp, health) === "unchecked"
+        ? []
+        : [`Status: ${passedText(mcp, health)}`]),
     ]),
     "## Tools and prices",
     `Prices are per call, in US dollars. The amount in the server's 402 response is what is actually charged. ${capsSummary(mcp.tools.map((tool) => tool.priceUsdt))}`,
@@ -221,46 +237,57 @@ function listingMarkdown(mcp: Mcp): string {
 const collectionLink = (collection: Collection) =>
   `[${collection.title}](${mdUrl(collection.path)}): ${collection.mcps.length} ${collection.mcps.length === 1 ? "server" : "servers"}`;
 
-const collectionLists = () =>
+const collectionLists = (health: Health) =>
   [
     `### ${collectionCopy.byTopic}`,
-    bullets(tagCollections.map(collectionLink)),
+    bullets(collectionsNow(tagCollections, health).map(collectionLink)),
     `### ${collectionCopy.byChain}`,
-    bullets(chainCollections.map(collectionLink)),
+    bullets(collectionsNow(chainCollections, health).map(collectionLink)),
   ].join("\n\n");
 
-function collectionIndexMarkdown(kind: Collection["kind"]): string {
+function collectionIndexMarkdown(
+  kind: Collection["kind"],
+  health: Health,
+): string {
   const index = collectionIndex[kind];
   return page(
     index.title,
     index.summary,
     index.lead,
     bullets(
-      (kind === "tag" ? tagCollections : chainCollections).map(collectionLink),
+      collectionsNow(
+        kind === "tag" ? tagCollections : chainCollections,
+        health,
+      ).map(collectionLink),
     ),
   );
 }
 
-function collectionMarkdown(collection: Collection): string {
+function collectionMarkdown(listed: Collection, health: Health): string {
+  const collection = collectionNow(listed, health);
   return page(
     collection.title,
     collection.summary,
     collection.lead,
-    "## Servers",
-    collection.mcps.map(listingLine).join("\n"),
-    `## ${collectionCopy.cheapest.heading}`,
-    collectionCopy.cheapest.note,
-    [
-      "| Tool | Server | Price per call |",
-      "| --- | --- | --- |",
-      ...cheapestTools(collection).map(
-        (tool) =>
-          `| \`${tool.name}\` | [${tool.mcp.name}](${mdUrl(mcpPath(tool.mcp.id))}) | ${money(tool.priceUsdt)} |`,
-      ),
-    ].join("\n"),
+    ...(collection.mcps.length > 0
+      ? [
+          "## Servers",
+          collection.mcps.map(listingLine).join("\n"),
+          `## ${collectionCopy.cheapest.heading}`,
+          collectionCopy.cheapest.note,
+          [
+            "| Tool | Server | Price per call |",
+            "| --- | --- | --- |",
+            ...cheapestTools(collection).map(
+              (tool) =>
+                `| \`${tool.name}\` | [${tool.mcp.name}](${mdUrl(mcpPath(tool.mcp.id))}) | ${money(tool.priceUsdt)} |`,
+            ),
+          ].join("\n"),
+        ]
+      : []),
     `## ${collectionCopy.more}`,
     bullets(
-      collections
+      collectionsNow(collections, health)
         .filter((other) => other.path !== collection.path)
         .map(collectionLink),
     ),
@@ -287,7 +314,8 @@ const guideLinks = () =>
     }),
   );
 
-function homeMarkdown(): string {
+function homeMarkdown(health: Health): string {
+  const stats = statsOf(visible(mcps, health));
   return page(
     home.metaTitle,
     home.summary,
@@ -296,9 +324,9 @@ function homeMarkdown(): string {
     paidCallSteps
       .map((step, index) => `${index + 1}. **${step.title}.** ${step.body}`)
       .join("\n"),
-    listingLists(),
+    listingLists(health),
     `## ${collectionCopy.browse.heading}`,
-    collectionLists(),
+    collectionLists(health),
     "## Guides",
     guideLinks(),
     "## Questions",
@@ -568,12 +596,47 @@ export function changelogMarkdown(entries: ChangelogEntry[]): string {
   );
 }
 
+// ---------- status ----------
+
+function statusMarkdown(health: Health): string {
+  return page(
+    statusPage.title,
+    statusPage.summary,
+    statusPage.lead,
+    ...(health.checkedAt
+      ? [`Last check: ${health.checkedAt.slice(0, 16).replace("T", " ")} UTC.`]
+      : []),
+    bullets(statusRules),
+    ...statusGroups.flatMap(({ status, note }) => {
+      const group = mcps.filter((mcp) => statusOf(mcp, health) === status);
+      if (group.length === 0) return [];
+      return [
+        `## ${statusLabels[status]} (${group.length})`,
+        note,
+        bullets(
+          group.map((mcp) => {
+            const record = health.records[mcp.id];
+            const wrong = record?.since
+              ? `since ${formatDate(record.since)}, ${record.reason}. `
+              : "";
+            return `[${mcp.name}](${mdUrl(mcpPath(mcp.id))}): ${wrong}${passedText(mcp, health)}`;
+          }),
+        ),
+      ];
+    }),
+  );
+}
+
 // ---------- routing ----------
 
 /** The Markdown for a path such as [], ["connect"] or ["mcp", "<id>"]. */
-export function markdownFor(slug: string[]): string | null {
-  if (slug.length === 0) return homeMarkdown();
+export function markdownFor(
+  slug: string[],
+  health: Health = NO_HEALTH,
+): string | null {
+  if (slug.length === 0) return homeMarkdown(health);
   if (slug.length === 1 && slug[0] in guides) return guides[slug[0]]();
+  if (slug.length === 1 && slug[0] === "status") return statusMarkdown(health);
   if (slug.length === 1 && slug[0] === "client") return clientHubMarkdown();
   if (slug.length === 2 && slug[0] === "client") {
     const feature = getClientFeature(slug[1]);
@@ -586,14 +649,14 @@ export function markdownFor(slug: string[]): string | null {
   }
   if (slug.length === 2 && slug[0] === "mcp") {
     const mcp = getMcp(slug[1]);
-    return mcp ? listingMarkdown(mcp) : null;
+    return mcp ? listingMarkdown(mcp, health) : null;
   }
   if (slug.length === 1 && (slug[0] === "tag" || slug[0] === "chain")) {
-    return collectionIndexMarkdown(slug[0]);
+    return collectionIndexMarkdown(slug[0], health);
   }
   if (slug.length === 2 && (slug[0] === "tag" || slug[0] === "chain")) {
     const collection = getCollection(slug[0], slug[1]);
-    return collection ? collectionMarkdown(collection) : null;
+    return collection ? collectionMarkdown(collection, health) : null;
   }
   return null;
 }
@@ -611,13 +674,14 @@ export function markdownPaths(): string[][] {
     ["tag"],
     ["chain"],
     ...collections.map((collection) => [collection.kind, collection.slug]),
+    ["status"],
   ];
 }
 
 // ---------- llms.txt ----------
 
 /** /llms.txt, in the llmstxt.org layout. */
-export function llmsTxt(): string {
+export function llmsTxt(health: Health = NO_HEALTH): string {
   return page(
     SITE_NAME,
     "The open directory of paid MCP servers. Each tool has a price per call in US dollars, and callers pay in stablecoins over x402 (HTTP 402 Payment Required). No signup, no API keys, no subscription.",
@@ -632,12 +696,13 @@ export function llmsTxt(): string {
     `[Overview](${mdUrl("/client")}): ${clientHub.summary}`,
     featureLinks(),
     `[Changelog](${mdUrl("/changelog")}): ${changelogPage.covers}`,
-    listingLists(),
+    listingLists(health),
     `## ${collectionCopy.browse.heading}`,
-    collectionLists(),
+    collectionLists(health),
     "## Data",
     bullets([
       `[directory.json](${SITE_URL}/directory.json): every listing, tool and price as JSON, plus the chain and token table`,
+      `[Listing status](${mdUrl("/status")}): ${statusPage.covers}. Servers that are down are left out of the lists above`,
       `[feed.xml](${SITE_URL}/feed.xml): an Atom feed of listings, newest first`,
       `[llms-full.txt](${SITE_URL}/llms-full.txt): the guides and every listing in one Markdown file`,
     ]),
@@ -651,8 +716,8 @@ export function llmsTxt(): string {
 }
 
 /** /llms-full.txt: every page's Markdown, back to back. */
-export function llmsFullTxt(): string {
+export function llmsFullTxt(health: Health = NO_HEALTH): string {
   return markdownPaths()
-    .map((slug) => markdownFor(slug))
+    .map((slug) => markdownFor(slug, health))
     .join("\n---\n\n");
 }

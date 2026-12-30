@@ -7,6 +7,7 @@ import { connectGuide } from "./content/connect";
 import { pricingGuide } from "./content/pricing";
 import { setupHub } from "./content/setup";
 import { statelessGuide } from "./content/stateless";
+import { statusPage } from "./content/status";
 import { submitGuide } from "./content/submit";
 import { mcps } from "./directory";
 import { TITLE_ROOM, listingTitle } from "./format";
@@ -33,6 +34,7 @@ describe("page titles and descriptions", () => {
     submitGuide,
     setupHub,
     changelogPage,
+    statusPage,
     ...Object.values(collectionIndex),
   ];
 

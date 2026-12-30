@@ -75,7 +75,7 @@ export const ciChecks = [
 ];
 
 export const afterMerge =
-  "After merge, every listing is re-checked daily. Listings whose endpoint stops responding may be removed.";
+  "After merge, every listing is re-checked daily. A server that is down two days in a row leaves the lists until it passes again, and one that stays down may be removed.";
 
 /** The badge every listing gets, at /badge/<id>.svg. */
 export const listingBadgeCopy = {

@@ -2,6 +2,7 @@ import "server-only";
 import data from "../directory.json";
 import { chains } from "./chains";
 import { isLive, type Mcp } from "./format";
+import { visible, type Health } from "./status";
 
 /**
  * The listings. Server only: client components get the fields they need as
@@ -30,7 +31,8 @@ export function getMcp(id: string): Mcp | undefined {
   return mcps.find((mcp) => mcp.id === id);
 }
 
-const chainsOf = (listings: Mcp[]) =>
+/** Chains that at least one of the listings accepts payment on. */
+export const chainsOf = (listings: Mcp[]) =>
   chains.filter((chain) =>
     listings.some((mcp) => mcp.chains.includes(chain.id)),
   );
@@ -38,10 +40,8 @@ const chainsOf = (listings: Mcp[]) =>
 /** Chains that at least one listing accepts payment on, in chains.json order. */
 export const listedChains = chainsOf(mcps);
 
-/** The same, for live listings only: what the home page shows. */
-export const liveChains = chainsOf(liveMcps);
-
-const statsOf = (listings: Mcp[]) => ({
+/** Totals over some listings, such as the visible ones on the home page. */
+export const statsOf = (listings: Mcp[]) => ({
   servers: listings.length,
   tools: listings.reduce((total, mcp) => total + mcp.tools.length, 0),
   lowestPrice: Math.min(
@@ -50,15 +50,9 @@ const statsOf = (listings: Mcp[]) => ({
   chains: chainsOf(listings).length,
 });
 
-/** Totals over every listing, examples included. */
-export const stats = statsOf(mcps);
-
-/** Totals over the live listings: the numbers on the home page. */
-export const liveStats = statsOf(liveMcps);
-
-/** Other listings that share the most tags with this one. */
-export function relatedMcps(mcp: Mcp, count = 3): Mcp[] {
-  return mcps
+/** Other listings that are up and share the most tags with this one. */
+export function relatedMcps(mcp: Mcp, health: Health, count = 3): Mcp[] {
+  return visible(mcps, health)
     .filter((other) => other.id !== mcp.id)
     .map((other) => ({
       other,

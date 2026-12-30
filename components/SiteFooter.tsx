@@ -14,6 +14,7 @@ const groups = [
       { href: "/pricing", label: "What tools cost" },
       { href: "/stateless-mcp", label: "Stateless MCP" },
       { href: "/submit", label: "Submit a listing" },
+      { href: "/status", label: "Listing status" },
       { href: "/terms", label: "Terms and listing policy" },
     ],
   },
