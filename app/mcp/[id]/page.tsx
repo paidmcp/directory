@@ -17,9 +17,14 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { capsSummary } from "@/lib/caps";
 import { clientChains, paymentOptions, sellerWallets } from "@/lib/chains";
-import { collectionsFor, getCollection } from "@/lib/collections";
+import {
+  collectionsFor,
+  collectionsNow,
+  getCollection,
+} from "@/lib/collections";
 import { collectionCopy } from "@/lib/content/collections";
 import { endpointChecks, endpointChecksNote } from "@/lib/content/home";
+import { passedText, statusNotice } from "@/lib/content/status";
 import { listingBadgeCopy } from "@/lib/content/submit";
 import { getMcp, mcps, relatedMcps } from "@/lib/directory";
 import {
@@ -35,8 +40,11 @@ import {
 } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { listingSchema } from "@/lib/schema";
+import { getHealth, statusOf } from "@/lib/status";
 
 export const dynamicParams = false;
+// Next needs a literal here: once an hour, as HEALTH_REVALIDATE.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return mcps.map((mcp) => ({ id: mcp.id }));
@@ -64,6 +72,10 @@ export default async function McpDetailPage({ params }: PageProps) {
   if (!mcp) notFound();
 
   const live = isLive(mcp);
+  const health = await getHealth();
+  const status = statusOf(mcp, health);
+  const down = status === "down" || status === "failing";
+  const notice = statusNotice(mcp, health);
   const pay = paymentOptions(mcp.chains);
   // The chains of this listing that paidmcp-client can pay on.
   const payable = clientChains
@@ -103,10 +115,14 @@ export default async function McpDetailPage({ params }: PageProps) {
         title={
           <span className="flex flex-wrap items-center gap-x-4 gap-y-3">
             {mcp.name}
-            <span className={live ? "pm-badge pm-badge-live" : "pm-badge"}>
-              {live ? <span className="pm-live" aria-hidden="true" /> : null}
-              {live ? "Live" : "Example"}
-            </span>
+            {down ? (
+              <span className="pm-badge pm-badge-warn">Down</span>
+            ) : (
+              <span className={live ? "pm-badge pm-badge-live" : "pm-badge"}>
+                {live ? <span className="pm-live" aria-hidden="true" /> : null}
+                {live ? "Live" : "Example"}
+              </span>
+            )}
             {mcp.trialSupported ? (
               <span className="pm-badge">Free testnet trial</span>
             ) : null}
@@ -114,15 +130,34 @@ export default async function McpDetailPage({ params }: PageProps) {
         }
         lead={mcp.description}
       >
+        {notice ? (
+          <div
+            role="status"
+            className="flex max-w-[760px] flex-col gap-1 rounded-xl border border-warn bg-warn-soft px-4.5 py-3.5"
+          >
+            <span className="font-medium text-warn">{notice.title}</span>
+            <p className="text-sm leading-normal">{notice.body}</p>
+          </div>
+        ) : null}
         <div className="flex max-w-[760px] flex-wrap items-center gap-x-7 gap-y-2 rounded-xl border border-line bg-surface px-4.5 py-3.5">
           <div className="flex items-center gap-3">
-            <span className="pm-eq" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
+            {down ? null : (
+              <span className="pm-eq" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+              </span>
+            )}
+            <span className="text-sm font-medium">
+              {status === "unchecked" ? (
+                "Endpoint checked daily"
+              ) : (
+                <Link href={`/status#${mcp.id}`} className="pm-link">
+                  {passedText(mcp, health)}
+                </Link>
+              )}
             </span>
-            <span className="text-sm font-medium">Endpoint checked daily</span>
           </div>
           <span className="min-w-0 break-all font-mono text-13 text-faint">
             {mcp.endpoint}
@@ -268,7 +303,7 @@ export default async function McpDetailPage({ params }: PageProps) {
         <div className="pm-wrap flex flex-col gap-5">
           <h2 className="pm-h3 text-2xl">More servers like this</h2>
           <div className="grid gap-5 md:grid-cols-3">
-            {relatedMcps(mcp).map((other) => (
+            {relatedMcps(mcp, health).map((other) => (
               <article
                 key={other.id}
                 className="pm-card pm-card-hover flex flex-col gap-2.5 bg-bg p-5.5"
@@ -292,7 +327,7 @@ export default async function McpDetailPage({ params }: PageProps) {
             groups={[
               {
                 label: collectionCopy.more,
-                items: collectionsFor(mcp),
+                items: collectionsNow(collectionsFor(mcp), health),
               },
             ]}
           />

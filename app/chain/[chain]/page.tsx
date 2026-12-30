@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionView } from "@/components/CollectionView";
-import { chainCollections, getCollection } from "@/lib/collections";
+import {
+  collectionNow,
+  chainCollections,
+  getCollection,
+} from "@/lib/collections";
 import { pageMetadata } from "@/lib/metadata";
+import { getHealth } from "@/lib/status";
 
 export const dynamicParams = false;
+// Next needs a literal here: once an hour, as HEALTH_REVALIDATE.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return chainCollections.map((collection) => ({ chain: collection.slug }));
@@ -20,12 +27,18 @@ export async function generateMetadata({
   return pageMetadata({
     path: collection.path,
     title: collection.metaTitle,
-    description: collection.summary,
+    description: collectionNow(collection, await getHealth()).summary,
   });
 }
 
 export default async function ChainPage({ params }: PageProps) {
   const collection = getCollection("chain", (await params).chain);
   if (!collection) notFound();
-  return <CollectionView collection={collection} />;
+  const health = await getHealth();
+  return (
+    <CollectionView
+      collection={collectionNow(collection, health)}
+      health={health}
+    />
+  );
 }

@@ -132,6 +132,8 @@ A daily workflow runs `check:endpoints` on every listing and keeps one open issu
 The same workflow saves every result to `health.json` on the `health-data` branch, so nothing needs a pull request or a deploy:
 
 - Each listing's day is a pass, a problem (it answers but fails a check) or down (it can't be reached, or answers with an error).
+- A listing down for 2 days in a row leaves the site's lists and comes back after its first pass. Its page stays, and `directory.json` is unchanged. The site reads new results once an hour.
+- [paidmcp.dev/status](https://paidmcp.dev/status) shows every listing's last 30 days.
 - A listing down for 10 days in a row gets an issue that mentions its author (label `listing-down`, one issue per author). The issue closes by itself when the server is back. Removing a listing stays a reviewed pull request.
 - If more than half of the listings look down at once, the check itself is the suspect and nothing is saved.
 

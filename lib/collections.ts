@@ -8,6 +8,7 @@ import {
   type Mcp,
   type Tool,
 } from "./format";
+import { visible, type Health } from "./status";
 
 /**
  * Collection pages: the listings that share a tag (/tag/<tag>) or accept
@@ -164,6 +165,38 @@ export const chainCollections: Collection[] = listedChains.map((chain) =>
   ),
 );
 
+/** The collection with only the listings that are up. It may have none left. */
+export function collectionNow(
+  collection: Collection,
+  health: Health,
+): Collection {
+  const { kind, slug, label } = collection;
+  const listings = visible(collection.mcps, health);
+  if (listings.length === collection.mcps.length) return collection;
+  if (listings.length === 0) {
+    const none = `No server listed under ${label} passes the daily check right now.`;
+    return {
+      ...collection,
+      summary: none,
+      lead: `${none} They come back here once they do.`,
+      mcps: [],
+    };
+  }
+  const chain = allChains.find((item) => item.id === slug);
+  return kind === "chain" && chain
+    ? chainCollection(chain, listings)
+    : tagCollection(slug, listings);
+}
+
+/** These collections with only the listings that are up, without empty ones. */
+export const collectionsNow = (
+  list: Collection[],
+  health: Health,
+): Collection[] =>
+  list
+    .map((collection) => collectionNow(collection, health))
+    .filter((collection) => collection.mcps.length > 0);
+
 export const collections: Collection[] = [
   ...tagCollections,
   ...chainCollections,
@@ -180,6 +213,7 @@ export function getCollection(
 
 /** "10 servers · 54 tools · $0.001 to $5.00 per call" */
 export function collectionFacts(collection: Collection): string {
+  if (collection.mcps.length === 0) return "No servers up right now";
   const { servers, tools, prices } = counts(collection.mcps);
   return [servers.replace("paid MCP ", ""), tools, `${prices} per call`].join(
     " · ",

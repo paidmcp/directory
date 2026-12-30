@@ -16,14 +16,22 @@ import { PageHero } from "@/components/ui/PageHero";
 import { CAPS } from "@/lib/caps";
 import { toCard } from "@/lib/card";
 import { clientTestnets, paymentOptions } from "@/lib/chains";
-import { chainCollections, tagCollections } from "@/lib/collections";
+import {
+  chainCollections,
+  collectionsNow,
+  tagCollections,
+} from "@/lib/collections";
 import { collectionCopy, collectionIndex } from "@/lib/content/collections";
 import { home, homeFaq, paidCallSteps } from "@/lib/content/home";
-import { liveChains, liveMcps, liveStats } from "@/lib/directory";
-import { money, usd } from "@/lib/format";
+import { chainsOf, liveMcps, statsOf } from "@/lib/directory";
+import { money, usd, type Tool } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema, listingIndexSchema, siteSchema } from "@/lib/schema";
 import { SKILL_COMMAND } from "@/lib/site";
+import { getHealth, visible } from "@/lib/status";
+
+// Next needs a literal here: once an hour, as HEALTH_REVALIDATE.
+export const revalidate = 3600;
 
 const base = pageMetadata({
   path: "/",
@@ -61,16 +69,6 @@ const installOptions = [
   },
 ];
 
-const glance = [
-  { value: liveStats.servers, label: "live servers" },
-  { value: liveStats.tools, label: "paid tools" },
-  { value: money(liveStats.lowestPrice), label: "lowest price per call" },
-  {
-    value: liveStats.chains,
-    label: `chains: ${liveChains.map((chain) => chain.label).join(", ")}`,
-  },
-];
-
 const stepBadge = {
   neutral: "pm-badge",
   warn: "pm-badge pm-badge-warn",
@@ -102,21 +100,16 @@ const audiences = [
   },
 ];
 
-// The home page shows live servers only. The PaidMCP examples keep their own
-// pages and their place on the tag and chain pages.
-const cards = liveMcps.map(toCard);
-// The topics with a page of their own that a live server carries.
-const topics = tagCollections
-  .filter((topic) => liveMcps.some((mcp) => mcp.tags.includes(topic.slug)))
-  .map((topic) => ({ id: topic.slug, label: topic.label }));
-const browser = { cards, chains: liveChains, topics };
-// The first two tools of each listing, for the price ticker.
-const ticker = liveMcps.flatMap((mcp) => mcp.tools.slice(0, 2));
-
-function Ticker({ hidden = false }: { hidden?: boolean }) {
+function Ticker({
+  tools,
+  hidden = false,
+}: {
+  tools: Tool[];
+  hidden?: boolean;
+}) {
   return (
     <div className="flex gap-9 pr-9" aria-hidden={hidden}>
-      {ticker.map((tool, index) => (
+      {tools.map((tool, index) => (
         <span
           key={`${tool.name}-${index}`}
           className="inline-flex items-baseline gap-2.5 whitespace-nowrap font-mono text-13 text-muted"
@@ -131,17 +124,44 @@ function Ticker({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const health = await getHealth();
+  // Live servers that are up. The PaidMCP examples keep their own pages and
+  // their place on the tag and chain pages.
+  const servers = visible(liveMcps, health);
+  const down = liveMcps.length - servers.length;
+  const stats = statsOf(servers);
+  const chains = chainsOf(servers);
+  const glance = [
+    { value: stats.servers, label: "live servers" },
+    { value: stats.tools, label: "paid tools" },
+    { value: money(stats.lowestPrice), label: "lowest price per call" },
+    {
+      value: stats.chains,
+      label: `chains: ${chains.map((chain) => chain.label).join(", ")}`,
+    },
+  ];
+  const topicPages = collectionsNow(tagCollections, health);
+  const browser = {
+    cards: servers.map(toCard),
+    chains,
+    // The topics with a page of their own that a live server carries.
+    topics: topicPages
+      .filter((topic) => servers.some((mcp) => mcp.tags.includes(topic.slug)))
+      .map((topic) => ({ id: topic.slug, label: topic.label })),
+  };
+  // The first two tools of each listing, for the price ticker.
+  const ticker = servers.flatMap((mcp) => mcp.tools.slice(0, 2));
   // The first listing ever added, so the hero example stays the same as new
   // listings arrive at the top of the list.
-  const example = liveMcps[liveMcps.length - 1];
+  const example = servers[servers.length - 1];
 
   return (
     <main>
       <JsonLd
         data={[
           ...siteSchema(home.summary),
-          listingIndexSchema(liveMcps),
+          listingIndexSchema(servers),
           faqSchema(homeFaq),
         ]}
       />
@@ -151,7 +171,7 @@ export default function HomePage() {
         eyebrow={
           <span className="flex items-center gap-2.5">
             <span className="pm-live" aria-hidden="true" />
-            {liveStats.servers} live servers, every endpoint probed daily
+            {stats.servers} live servers, every endpoint probed daily
           </span>
         }
         title={
@@ -196,8 +216,8 @@ export default function HomePage() {
 
       <div className="pm-marquee-box border-b border-line bg-surface">
         <div className="pm-marquee py-3">
-          <Ticker />
-          <Ticker hidden />
+          <Ticker tools={ticker} />
+          <Ticker tools={ticker} hidden />
         </div>
       </div>
 
@@ -206,6 +226,14 @@ export default function HomePage() {
           <Suspense fallback={<DirectoryFallback {...browser} />}>
             <DirectoryBrowser {...browser} />
           </Suspense>
+          <p className="mt-6 text-sm text-muted">
+            {down > 0
+              ? `${down} ${down === 1 ? "server is" : "servers are"} down and hidden from this list. `
+              : null}
+            <Link href="/status" className="pm-link">
+              See every server&apos;s status
+            </Link>
+          </p>
           <div className="mt-12 flex flex-col gap-5 border-t border-line pt-10">
             <div className="flex flex-col gap-2">
               <h2 className="pm-h3 text-2xl">
@@ -220,12 +248,12 @@ export default function HomePage() {
                 {
                   label: collectionCopy.byTopic,
                   href: collectionIndex.tag.path,
-                  items: tagCollections,
+                  items: topicPages,
                 },
                 {
                   label: collectionCopy.byChain,
                   href: collectionIndex.chain.path,
-                  items: chainCollections,
+                  items: collectionsNow(chainCollections, health),
                 },
               ]}
             />

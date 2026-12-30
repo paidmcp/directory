@@ -16,7 +16,7 @@ import {
 import { GUIDE_SLUGS, SITE_URL } from "./site";
 
 describe("Markdown pages", () => {
-  it("exist for the home page, every guide, the client and setup pages, every listing, the two collection indexes and every collection", () => {
+  it("exist for the home page, every guide, the client and setup pages, every listing, the two collection indexes, every collection and the status page", () => {
     expect(markdownPaths()).toHaveLength(
       1 +
         GUIDE_SLUGS.length +
@@ -27,7 +27,9 @@ describe("Markdown pages", () => {
         mcps.length +
         // The topic index and the chain index.
         2 +
-        collections.length,
+        collections.length +
+        // The status page.
+        1,
     );
     for (const slug of markdownPaths()) {
       expect(markdownFor(slug), slug.join("/")).toMatch(/^# .+\n\n> /);
