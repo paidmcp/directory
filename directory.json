@@ -3021,6 +3021,30 @@
       ],
       "tags": ["security", "x402", "mcp", "web3", "simulation", "wallet"],
       "addedAt": "2026-12-28"
+    },
+    {
+      "id": "depilot",
+      "name": "Depilot",
+      "tagline": "Uniswap v4 liquidity for agents: pool APR ranking, strategies, gasless manager creation via x402",
+      "description": "Hosted MCP for Depilot Uniswap v4 LP managers on Ethereum, Base, Arbitrum and Unichain. Reads are free: pool APR ranking, position history and fees, recenter/move suggestions, Think Tank strategies. Paid via x402 in USDC: a relayer creates an LP manager without gas of your own (the manager NFT goes to the owner you name). Other transactions come back unsigned for your own wallet.",
+      "author": "iber.dev",
+      "github": "https://github.com/depilot-work/depilot",
+      "endpoint": "https://depilot.work",
+      "listingType": "live",
+      "chains": ["base", "arbitrum"],
+      "payTo": {
+        "base": "0x13B9cBcB46aD79878af8c9faa835Bee19B977D3D",
+        "arbitrum": "0x13B9cBcB46aD79878af8c9faa835Bee19B977D3D"
+      },
+      "tools": [
+        {
+          "name": "create_manager",
+          "description": "Pay a quote from quote_create_manager and have the Depilot relayer create a Uniswap v4 LP manager for the owner, no gas needed. Minimum $0.10; the quote is gas-based and may be higher.",
+          "priceUsdt": 0.1
+        }
+      ],
+      "tags": ["defi", "uniswap", "liquidity", "stablecoins", "yield", "x402"],
+      "addedAt": "2026-12-30"
     }
   ]
 }
