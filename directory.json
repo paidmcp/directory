@@ -3023,6 +3023,164 @@
       "addedAt": "2026-12-28"
     },
     {
+      "id": "r7lab-mcp",
+      "name": "R7Lab MCP",
+      "tagline": "20 pay-per-call Web3 safety, DeFi, market, Korea & research tools via x402 USDC on Base & Polygon.",
+      "description": "20 pure-HTTP read-only MCP tools with no API key or account: pre-trade token safety verdicts, multi-chain wallet audits, DeFiLlama yields, DexScreener trending tokens, gas oracle, stablecoin peg health, crypto sentiment, ENS/SNS resolution, GEO/AEO/PQC site audits, Kalshi/Polymarket/Manifold spreads, Stripe-verified TrustMRR SaaS revenue, YC startups, Korea Kimchi premium, Naver, Musinsa, App/Chrome/Play stores, Substack, Hacker News, podcasts, and arXiv. Paid-only x402 v2 endpoint on Base and Polygon USDC (settled via PayAI).",
+      "author": "R7Lab",
+      "github": "https://github.com/R7lab/r7lab-mcp-actors",
+      "endpoint": "https://r7ai.xyz/mcp/paid",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base", "polygon"],
+      "payTo": {
+        "base": "0xfE8e047fD66443b4Cf69DB519d12c31E34c1cd0B",
+        "polygon": "0xfE8e047fD66443b4Cf69DB519d12c31E34c1cd0B"
+      },
+      "tools": [
+        {
+          "name": "token_verdict",
+          "description": "Pre-trade crypto token safety and liquidity verdict (Base, Solana, Ethereum, Arbitrum, Optimism, Polygon, BSC).",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "wallet_audit",
+          "description": "Multi-chain wallet security and balance audit with GoPlus risk flags and on-chain native/USDC balances.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "defi_yields_scan",
+          "description": "Risk-adjusted DeFiLlama yield pool scanner across 18,900+ pools with chain, TVL, stablecoin, and IL-risk filters.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "dex_trending_scan",
+          "description": "Live DexScreener boosted-top and latest-profile token scanner with pair enrichment and momentum score.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "gas_oracle",
+          "description": "Multi-chain gas fee and USD transaction cost oracle across 6 EVM chains and Solana.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "stablecoin_peg_health",
+          "description": "Real-time DeFiLlama stablecoin peg deviation monitor (bps) and 1d/7d supply health across 490+ stablecoins.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "crypto_sentiment_macro",
+          "description": "Crypto macro sentiment pulse combining Alternative.me Fear & Greed Index history with BTC dominance and cap.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "ens_identity_lookup",
+          "description": "Identity resolver for Ethereum .eth names, reverse EVM 0x addresses, and Solana SNS names.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "geo_aeo_pqc_audit",
+          "description": "Audit a URL or domain for GEO/AEO AI search readiness, llms.txt, robots.txt AI bots, and post-quantum TLS.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "prediction_markets_scan",
+          "description": "Normalized odds, spreads, cross-venue arbitrage, and Kalshi L2 books across Kalshi, Polymarket, and Manifold.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "trustmrr_revenue_intel",
+          "description": "Stripe-verified SaaS MRR, 30-day revenue, M&A asking prices, and multiples from TrustMRR.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "ycombinator_startup_intel",
+          "description": "Search and filter 6,425+ Y Combinator startups, batches, industries, hiring status, and founder socials.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "korea_crypto_kimchi_intel",
+          "description": "Real-time Korean Kimchi premium (%), Upbit/Bithumb/Coinone KRW spreads, and Upbit L2 order books.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "naver_korea_intel",
+          "description": "Extract Korean Naver Blog full-text posts or Naver Finance KRX stock data from Seoul.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "musinsa_kfashion_intel",
+          "description": "Musinsa Korean fashion category rankings, live viewer/buyer counts, keyword search, and product details.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "app_extension_store_intel",
+          "description": "Query apps and extensions across Chrome Web Store, Google Play Store, and Apple App Store.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "substack_intel",
+          "description": "Extract Substack newsletter archives, custom domains, leaderboards, search, and post bodies.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "hacker_news_intel",
+          "description": "Query Firebase HN feeds, Algolia search, Who Is Hiring threads, and comment trees.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "podcast_rss_intel",
+          "description": "Search Apple Podcasts and stream-parse live RSS/Atom feeds with episode and contact extraction.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "arxiv_papers_intel",
+          "description": "Query arXiv papers with automatic GitHub, HuggingFace, Colab, and Crossref citation enrichment.",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": [
+        "x402",
+        "usdc",
+        "crypto",
+        "defi",
+        "security",
+        "market-data",
+        "research",
+        "korea"
+      ],
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "zambo",
+      "name": "Zambo",
+      "tagline": "The verifiable work layer for AI: 154 tools, HANDOVER, an AER-1 verifiable receipt for every job",
+      "description": "Zambo is the verifiable work layer for AI, by Brennan Zambo, creator of AER-1, the open standard for AI agent execution receipts. 154 tools behind one MCP endpoint, HANDOVER as the flagship, and a verifiable AER-1 receipt for every job: 165k+ receipts issued. The paid call below settles $0.99 USDC on Base over x402 and activates a 24-hour Day Pass with full access to every tool. A Zambo Pass is $29 for 30 days. First job free on select tools, plus a free 72-hour trial by email.",
+      "author": "zambodotdev",
+      "github": "https://github.com/zambodotdev/zambo-mcp",
+      "endpoint": "https://zambo.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": { "base": "0xb753be5Eac5B29c711051DfF91279834e9C9b9AC" },
+      "tools": [
+        {
+          "name": "day_pass_activate",
+          "description": "Settle $0.99 USDC on Base over x402 to activate a 24-hour Day Pass: full access to all 154 Zambo tools, every job recorded with a verifiable AER-1 receipt.",
+          "priceUsdt": 0.99
+        }
+      ],
+      "tags": [
+        "receipts",
+        "verification",
+        "agent-workflows",
+        "audit-trail",
+        "developer-tools",
+        "x402"
+      ],
+      "addedAt": "2026-12-29"
+    },
+    {
       "id": "depilot",
       "name": "Depilot",
       "tagline": "Uniswap v4 liquidity for agents: pool APR ranking, strategies, gasless manager creation via x402",
