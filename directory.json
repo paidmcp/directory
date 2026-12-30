@@ -3150,6 +3150,35 @@
         "korea"
       ],
       "addedAt": "2026-12-28"
+    },
+    {
+      "id": "zambo",
+      "name": "Zambo",
+      "tagline": "The verifiable work layer for AI: 154 tools, HANDOVER, an AER-1 verifiable receipt for every job",
+      "description": "Zambo is the verifiable work layer for AI, by Brennan Zambo, creator of AER-1, the open standard for AI agent execution receipts. 154 tools behind one MCP endpoint, HANDOVER as the flagship, and a verifiable AER-1 receipt for every job: 165k+ receipts issued. The paid call below settles $0.99 USDC on Base over x402 and activates a 24-hour Day Pass with full access to every tool. A Zambo Pass is $29 for 30 days. First job free on select tools, plus a free 72-hour trial by email.",
+      "author": "zambodotdev",
+      "github": "https://github.com/zambodotdev/zambo-mcp",
+      "endpoint": "https://zambo.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": { "base": "0xb753be5Eac5B29c711051DfF91279834e9C9b9AC" },
+      "tools": [
+        {
+          "name": "day_pass_activate",
+          "description": "Settle $0.99 USDC on Base over x402 to activate a 24-hour Day Pass: full access to all 154 Zambo tools, every job recorded with a verifiable AER-1 receipt.",
+          "priceUsdt": 0.99
+        }
+      ],
+      "tags": [
+        "receipts",
+        "verification",
+        "agent-workflows",
+        "audit-trail",
+        "developer-tools",
+        "x402"
+      ],
+      "addedAt": "2026-12-29"
     }
   ]
 }
