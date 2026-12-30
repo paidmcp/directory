@@ -100,6 +100,9 @@ const audiences = [
   },
 ];
 
+/** Seconds per tool in the ticker, so more listings don't make it faster. */
+const TICKER_SECONDS = 5;
+
 function Ticker({
   tools,
   hidden = false,
@@ -215,7 +218,10 @@ export default async function HomePage() {
       </section>
 
       <div className="pm-marquee-box border-b border-line bg-surface">
-        <div className="pm-marquee py-3">
+        <div
+          className="pm-marquee py-3"
+          style={{ animationDuration: `${ticker.length * TICKER_SECONDS}s` }}
+        >
           <Ticker tools={ticker} />
           <Ticker tools={ticker} hidden />
         </div>
