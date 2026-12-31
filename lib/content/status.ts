@@ -26,18 +26,18 @@ export const statusLabels: Record<Status, string> = {
   unchecked: "Not checked yet",
 };
 
-/** The sections of the status page, worst first. */
+/** The sections of the status page, in order: what works comes first. */
 export const statusGroups: { status: Status; note: string }[] = [
-  { status: "down", note: "Hidden from the directory's lists for now." },
-  {
-    status: "failing",
-    note: "Down on the last check. Hidden if the next one fails too.",
-  },
+  { status: "working", note: "Passed the last daily check." },
   {
     status: "problem",
     note: "They answer, but part of the check fails. Look twice before you pay.",
   },
-  { status: "working", note: "Passed the last daily check." },
+  {
+    status: "failing",
+    note: "Down on the last check. Hidden if the next one fails too.",
+  },
+  { status: "down", note: "Hidden from the directory's lists for now." },
   {
     status: "unchecked",
     note: "Their first result comes with the next check.",
