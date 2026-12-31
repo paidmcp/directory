@@ -3207,8 +3207,8 @@
     {
       "id": "pgser-public-data-tools",
       "name": "PG-SER Public Data Tools",
-      "tagline": "SEC insider activity, CFTC positioning, US weather, Treasury rates and currency data",
-      "description": "Five pay-per-call data tools for SEC insider activity, CFTC futures positioning, US weather, US Treasury rates and debt, and currency exchange rates. Paid in USDC on Base via x402. Available over HTTP and MCP. General information only; not investment advice. Terms: https://pgser-x402-micro-apis.otcmgrove.workers.dev/terms Privacy: https://pgser-x402-micro-apis.otcmgrove.workers.dev/privacy",
+      "tagline": "SEC insider activity, CFTC positioning, US weather, Treasury rates, currency data and EIA energy stocks",
+      "description": "Six pay-per-call data tools for SEC insider activity, CFTC futures positioning, US weather, US Treasury rates and debt, currency exchange rates, and EIA energy stocks. Paid in USDC on Base via x402. Available over HTTP and MCP. General information only; not investment advice. Terms: https://pgser-x402-micro-apis.otcmgrove.workers.dev/terms Privacy: https://pgser-x402-micro-apis.otcmgrove.workers.dev/privacy",
       "author": "Perpetual Grove (OTCMGrove)",
       "github": "https://pgser-x402-micro-apis.otcmgrove.workers.dev",
       "endpoint": "https://pgser-x402-micro-apis.otcmgrove.workers.dev",
@@ -3243,9 +3243,14 @@
           "name": "fx_blended_rates",
           "description": "Frankfurter blended reference exchange rates for fiat currencies, with daily and weekly percentage changes.",
           "priceUsdt": 0.01
+        },
+        {
+          "name": "eia_weekly_energy_pulse",
+          "description": "EIA weekly US crude oil, gasoline and distillate stocks and Lower-48 natural gas storage, with weekly changes and comparison with the 5-year average.",
+          "priceUsdt": 0.02
         }
       ],
-      "tags": ["data", "finance", "weather", "market-data", "x402"],
+      "tags": ["data", "finance", "weather", "market-data", "x402", "energy"],
       "addedAt": "2026-12-31"
     }
   ]
