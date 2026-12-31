@@ -113,6 +113,14 @@ describe("the Markdown pages", () => {
 
   it("list every server's status", () => {
     const page = markdownFor(["status"], health) ?? "";
+    const headings = page.match(/^## .+(?= \()/gm);
+    expect(headings).toEqual([
+      "## Working",
+      "## Has a problem",
+      "## Down today",
+      "## Down",
+      "## Not checked yet",
+    ]);
     expect(page).toContain("## Down (1)");
     expect(page).toContain("## Down today (1)");
     expect(page).toContain("Last check: 2026-12-30 06:17 UTC.");
