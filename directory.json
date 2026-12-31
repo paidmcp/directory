@@ -3203,6 +3203,50 @@
       ],
       "tags": ["defi", "uniswap", "liquidity", "stablecoins", "yield", "x402"],
       "addedAt": "2026-12-30"
+    },
+    {
+      "id": "pgser-public-data-tools",
+      "name": "PG-SER Public Data Tools",
+      "tagline": "SEC insider activity, CFTC positioning, US weather, Treasury rates and currency data",
+      "description": "Five pay-per-call data tools for SEC insider activity, CFTC futures positioning, US weather, US Treasury rates and debt, and currency exchange rates. Paid in USDC on Base via x402. Available over HTTP and MCP. General information only; not investment advice. Terms: https://pgser-x402-micro-apis.otcmgrove.workers.dev/terms Privacy: https://pgser-x402-micro-apis.otcmgrove.workers.dev/privacy",
+      "author": "Perpetual Grove (OTCMGrove)",
+      "github": "https://pgser-x402-micro-apis.otcmgrove.workers.dev",
+      "endpoint": "https://pgser-x402-micro-apis.otcmgrove.workers.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x1D707430832161D0DAd876071d53487bF65DCEfF"
+      },
+      "tools": [
+        {
+          "name": "sec_insider_fundamentals",
+          "description": "SEC Form 4 open-market insider acquisitions and dispositions over 30 and 90 days, role breakdown, and a company's annual financial figures.",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "cot_positioning",
+          "description": "CFTC managed-money futures positioning for gold, silver, copper, WTI crude and natural gas, with weekly changes and 1-year and 3-year percentiles.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "weather_snapshot",
+          "description": "National Weather Service current conditions, short forecast and active alerts for a US latitude and longitude. Not an official warning service.",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "treasury_rates_fiscal_pulse",
+          "description": "US Treasury yields, yield-curve slopes, weekly changes, national debt and upcoming Treasury auctions.",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "fx_blended_rates",
+          "description": "Frankfurter blended reference exchange rates for fiat currencies, with daily and weekly percentage changes.",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": ["data", "finance", "weather", "market-data", "x402"],
+      "addedAt": "2026-12-31"
     }
   ]
 }
