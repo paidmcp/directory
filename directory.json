@@ -3418,6 +3418,61 @@
       ],
       "tags": ["solana", "receipts", "payments", "fees", "swaps"],
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "solintel",
+      "name": "SolIntel",
+      "tagline": "Solana token audits, wallet profiles and DEX liquidity data",
+      "description": "SolIntel provides pay-per-call Solana data for AI agents: token audits, wallet profiles, DEX liquidity and transaction preflight, plus OFAC sanctions screening and SEC EDGAR company data. Each client gets 3 free calls per UTC day without a wallet. Further calls are paid in USDC on Solana or Base via x402.",
+      "author": "SolIntel",
+      "github": "https://github.com/purpleroad61",
+      "endpoint": "https://solintel.apps.grok.bot",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["solana", "base"],
+      "payTo": {
+        "solana": "yUcxpsifDdax15gmNk6Zv6jK3Z4of3i2Hen2om7c7n6",
+        "base": "0xA5BFFf0444e32E1Fea24fa342a2f412c3d6DdBaC"
+      },
+      "tools": [
+        {
+          "name": "solana_x402_ping",
+          "description": "Cheapest way for agents to test an x402 payment on Solana. Paid connectivity check returning ok, timestamp, network, payer, price, and endpoints.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "solana_token_audit",
+          "description": "Audit a Solana SPL or Token-2022 mint: authorities, holder concentration, DEX liquidity & risk score",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "solana_wallet_profile",
+          "description": "Profile a Solana wallet: SOL balance, SPL tokens, recent tx velocity, failure rate & classification",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "solana_pool_liquidity",
+          "description": "Compare Solana DEX pool liquidity, 24h volume, spread & slippage estimates",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "solana_tx_preflight",
+          "description": "Simulate a base64 Solana transaction on mainnet, decode invoked programs & flag risks",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "ofac_sanctions_screen",
+          "description": "Check crypto addresses (SOL, ETH/EVM, BTC, TRX...) against the US Treasury OFAC SDN list",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "sec_edgar_company",
+          "description": "SEC EDGAR company profile, recent filings, 8-K items and key financial facts by ticker or CIK",
+          "priceUsdt": 0.003
+        }
+      ],
+      "tags": ["solana", "crypto", "blockchain", "security", "data"],
+      "addedAt": "2027-01-01"
     }
   ]
 }
