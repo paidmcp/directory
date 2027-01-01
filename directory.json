@@ -3252,6 +3252,88 @@
       ],
       "tags": ["data", "finance", "weather", "market-data", "x402", "energy"],
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "agentsearch",
+      "name": "AgentSearch",
+      "tagline": "Pay-per-call web search, news, SEC filings, webpage reader, crypto prices, weather, and screenshots",
+      "description": "AgentSearch gives AI agents live web search, news with sentiment/ticker tags, SEC EDGAR filings, fast webpage-to-markdown reading, Reddit search, real-time crypto token prices, weather forecasts, headless browser rendering, and screenshots over x402 USDC on Base. No API keys or accounts required; failed or empty calls are never charged.",
+      "author": "agentsearchhq",
+      "github": "https://github.com/agentsearchhq-coder/agentsearch-mcp",
+      "endpoint": "https://api.agentsearchhq.com/x402",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0xC49B157887e51c21CB655f39CF65D6a4c2a4C337"
+      },
+      "tools": [
+        {
+          "name": "web_search",
+          "description": "Live web search returning ranked titles, URLs, and snippets",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "news_search",
+          "description": "Live news search with timestamps, sources, and sentiment/ticker tags",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "ticker_news",
+          "description": "Stock ticker news with sentiment tags plus recent SEC EDGAR filings",
+          "priceUsdt": 0.008
+        },
+        {
+          "name": "web_read",
+          "description": "Fast webpage reader converting any public URL to clean LLM-ready markdown",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "extract",
+          "description": "Extract clean LLM-ready markdown and metadata from a public URL",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "reddit_search",
+          "description": "Live search across Reddit discussions and threads",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "crypto_price",
+          "description": "Real-time cryptocurrency token USD price and 24-hour change",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "weather",
+          "description": "Current weather conditions and 3-day forecast by city or coordinates",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "screenshot",
+          "description": "Capture a rendered PNG or JPEG screenshot of a public webpage",
+          "priceUsdt": 0.004
+        },
+        {
+          "name": "render",
+          "description": "Render a JavaScript-heavy webpage in a headless browser",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "search_and_read",
+          "description": "Search the web and extract markdown content from top results in one call",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": [
+        "search",
+        "news",
+        "web-scraping",
+        "research",
+        "finance",
+        "crypto",
+        "weather"
+      ],
+      "addedAt": "2026-12-31"
     }
   ]
 }
