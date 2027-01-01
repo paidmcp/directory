@@ -3418,6 +3418,146 @@
       ],
       "tags": ["solana", "receipts", "payments", "fees", "swaps"],
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "webintel",
+      "name": "WebIntel",
+      "tagline": "Web research with citations and fact-checking for AI agents",
+      "description": "WebIntel researches questions across web sources and returns answers with citations, and checks claims against web sources. It also provides web reading, summarization, extraction, translation, OCR, image generation and public data lookups. Each client gets 3 free trial calls per UTC day without a wallet; free image, OCR, research and fact-check trials return cached demos. Paid calls use USDC on Solana or Base via x402.",
+      "author": "WebIntel",
+      "github": "https://github.com/purpleroad61",
+      "endpoint": "https://webintel.apps.grok.bot",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["solana", "base"],
+      "payTo": {
+        "solana": "yUcxpsifDdax15gmNk6Zv6jK3Z4of3i2Hen2om7c7n6",
+        "base": "0xA5BFFf0444e32E1Fea24fa342a2f412c3d6DdBaC"
+      },
+      "tools": [
+        {
+          "name": "ping",
+          "description": "Cheapest paid connectivity and payment test. Returns ok, timestamp, network, payer, price and the service list",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "read",
+          "description": "Fetch a public http(s) page and return clean Markdown, title, links and metadata",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "domain",
+          "description": "RDAP registration, DNS, SPF/DMARC, TLS certificate and a 0-100 hygiene score",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "screen",
+          "description": "Screen untrusted text and return a verdict, score and matched spans",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "weather",
+          "description": "Current conditions, next 24 h hourly and daily forecast from MET Norway",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "package",
+          "description": "OSV vulnerabilities and registry metadata for npm, PyPI, crates, Go, Maven or NuGet",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "fx",
+          "description": "ECB euro reference rates, any base, latest or historical, or convert an amount Rates are free from the ECB.",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "tables",
+          "description": "Extract HTML tables or CSV from a public URL as structured JSON with column types, or as CSV",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "pdf",
+          "description": "Convert a public PDF URL to Markdown or plain text, optionally a page range",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "email",
+          "description": "Check an email address without sending mail: syntax, MX, SPF, DMARC, disposable, role and free-provider flags, verdict and score",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "holidays",
+          "description": "Public holidays for ~200 countries; check business days, count business days between dates, add N business days",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "lei",
+          "description": "Look up a Legal Entity Identifier or search companies by name in the GLEIF Global LEI Index",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "summarize",
+          "description": "Summarize text or a public URL as short, medium or bullets",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "extract",
+          "description": "Extract JSON from text or a public URL against a schema or field list",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "translate",
+          "description": "Translate text into a target language",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "classify",
+          "description": "Classify text into one supplied label with a confidence score",
+          "priceUsdt": 0.003
+        },
+        {
+          "name": "ocr",
+          "description": "Extract text and structured JSON from an image URL or base64 payload",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "image",
+          "description": "Generate a 1024x1024 image at low or medium quality",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "embed",
+          "description": "Embed up to 32 texts with text-embedding-3-small",
+          "priceUsdt": 0.001
+        },
+        {
+          "name": "research",
+          "description": "Answer a question from web sources with numbered citations",
+          "priceUsdt": 0.03
+        },
+        {
+          "name": "factcheck",
+          "description": "Check a claim against web sources and return a verdict with evidence",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "securityscan",
+          "description": "Passive HTTPS, header, cookie, DNS and exposed-file presence scan of a public URL",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "fda",
+          "description": "Look up drug labels, recalls, shortages or adverse events by name or NDC",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "vin",
+          "description": "Decode a 17-character VIN with NHTSA vPIC and return recalls for that make, model and year",
+          "priceUsdt": 0.005
+        }
+      ],
+      "tags": ["web", "research", "fact-checking", "ai", "data"],
+      "addedAt": "2027-01-01"
     }
   ]
 }
