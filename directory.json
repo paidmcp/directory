@@ -3334,6 +3334,68 @@
         "weather"
       ],
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "sunlitverify",
+      "name": "SunlitVerify",
+      "tagline": "Evidence-native fact verification for AI agents: live official-source checks, pay-per-call",
+      "description": "Every paid call fetches the official source live: AI vendor prices, government award announcements, numeric facts, legal filings (SEC EDGAR), on-chain payment receipts and address holdings. Answers carry source_url + collected_at + evidence tier. x402 v2 pay-per-call $0.02 USDC on Base, no API keys; free catalog and discovery endpoints. Remote MCP (streamable HTTP) and REST. An optional $17 evidence certificate freezes a verified result into canonical on-chain evidence (separate product, not per-call).",
+      "author": "sunlitverify2026",
+      "github": "https://github.com/sunlitverify2026/sunlit-verify",
+      "endpoint": "https://sunlitverify.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": { "base": "0x4139517F6f197da2b6c4b578330370300a23D2ac" },
+      "tools": [
+        {
+          "name": "verify_vendor_price",
+          "description": "Verify a claimed AI vendor price against the official pricing page, fetched live",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_award_claim",
+          "description": "Verify a claimed government award/subsidy amount against official announcements",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "get_price_now",
+          "description": "Fetch a vendor's current official price for a model/plan, live from the pricing page",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_numeric_fact",
+          "description": "Verify a numeric fact against official sources (statistics, filings, publications)",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_general_fact",
+          "description": "Universal fact verification: auto-routes to Crossref, World Bank and other official sources",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "get_model_price",
+          "description": "Current official prices of hundreds of international LLMs (OpenAI/Anthropic/Google/Meta/...)",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_payment_receipt",
+          "description": "On-chain payment receipt verification: tx existence/success/amount/recipient/confirmations",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_address_holding",
+          "description": "On-chain address holding verification: balance snapshot at latest block, dual-source",
+          "priceUsdt": 0.02
+        },
+        {
+          "name": "verify_legal_fact",
+          "description": "Public legal/official filing verification against SEC EDGAR full-text search",
+          "priceUsdt": 0.02
+        }
+      ],
+      "tags": ["verification", "research"],
+      "addedAt": "2026-12-30"
     }
   ]
 }
