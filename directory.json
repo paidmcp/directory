@@ -3418,6 +3418,91 @@
       ],
       "tags": ["solana", "receipts", "payments", "fees", "swaps"],
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "glyphcall",
+      "name": "Glyphcall",
+      "tagline": "873 pay-per-call AI agent data tools via x402, MPP and L402",
+      "description": "Pay-per-call APIs and MCP tools for AI agents from $0.002/call: LLM chat, web search, weather forecasts, stock quotes, SEC EDGAR filings, European & US company/VAT/KYB checks, OFAC sanctions screening, web/PDF to Markdown, text-to-speech and crypto market data. Free discovery via find_tool and describe_tool; paid execution via x402 (Base, Polygon, Arbitrum, Solana), MPP (Tempo, Base, Solana, Lightning, NEAR Intents) or L402.",
+      "author": "Nutshell2000",
+      "github": "https://github.com/Nutshell2000/agent-data-tools",
+      "endpoint": "https://mcp.glyphcall.com",
+      "listingType": "live",
+      "trialSupported": true,
+      "chains": ["base", "polygon", "arbitrum", "solana"],
+      "payTo": {
+        "base": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "polygon": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "arbitrum": "0x6293ded2684F1A76E26bEcef87c137D691Fbf800",
+        "solana": "82wfSCZhCmZA7zwqqt6Q3FG8nqYBwUvbThP6M97fa9Q6"
+      },
+      "tools": [
+        {
+          "name": "ai_chat",
+          "description": "Pay-per-call LLM chat completion with no API key",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "search",
+          "description": "Web search returning clean structured results for AI agents",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "sanctions_check",
+          "description": "OFAC, EU, UN and UK sanctions screening for wallets and entities",
+          "priceUsdt": 0.009
+        },
+        {
+          "name": "check_payee",
+          "description": "Pre-payment counterparty, wallet and sanctions risk check",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "pdf_text",
+          "description": "Extract clean text and Markdown from any public PDF URL",
+          "priceUsdt": 0.005
+        },
+        {
+          "name": "company_search",
+          "description": "Search European and global company registers and profiles",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "vat_validate",
+          "description": "Real-time EU VAT (VIES) number validation",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "weather",
+          "description": "Current weather and 48-hour hourly forecast for any city or coordinates",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "price_token",
+          "description": "Live crypto token price by ticker or contract address across 20 chains",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "extract",
+          "description": "Fetch any web page and extract clean Markdown and metadata",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "news",
+          "description": "Real-time news search and headlines for AI agents",
+          "priceUsdt": 0.01
+        }
+      ],
+      "tags": [
+        "data",
+        "web",
+        "finance",
+        "weather",
+        "crypto",
+        "compliance",
+        "x402"
+      ],
+      "addedAt": "2027-01-02"
     }
   ]
 }
