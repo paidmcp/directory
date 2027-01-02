@@ -3503,6 +3503,184 @@
         "x402"
       ],
       "addedAt": "2027-01-02"
+    },
+    {
+      "id": "tcm-agent-api",
+      "name": "TCM Agent API",
+      "tagline": "80 expert-scored TCM evaluation and fact-checking tools for AI agents",
+      "description": "Expert-scored Traditional Chinese Medicine answer evaluation and fact-checking for AI agents and developers: answer scoring, content fact-checks, citation and extrapolation checks, terminology checks across acupoints, herbs, formulas and more. 80 tools (78 paid, 2 free samples), pay per call in USDC on Base via x402, no account or API key. Professional fact-checking and answer-quality evaluation only; no diagnosis, prescription, compliance judgement or rewritten copy.",
+      "author": "grass9520",
+      "github": "https://github.com/grass9520/tcm-agent-api",
+      "endpoint": "https://tcm-agent-api.pages.dev",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": [
+        "base"
+      ],
+      "payTo": {
+        "base": "0xd1cC5CAE7a4D6AabCd7Fbd0693Fd5153c2f6af62"
+      },
+      "tools": [
+        {
+          "name": "tcm_fact_check",
+          "description": "Flag professional-fact errors in TCM content: nature/flavour, channel entry, overclaim, evidence wording, terminology,…",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_evaluation_score",
+          "description": "Score agent answers to TCM evaluation prompts with error categories and critical-fail flags",
+          "priceUsdt": 0.15
+        },
+        {
+          "name": "tcm_translation_check",
+          "description": "Flag terminology errors in English TCM text",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_toxic_lookalike",
+          "description": "Alert on toxic or confusable herb names",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_redflag_score",
+          "description": "Score red-flag referral wording; delaying urgent care is a critical fail",
+          "priceUsdt": 0.15
+        },
+        {
+          "name": "tcm_citation_check",
+          "description": "Return verification status for TCM citations",
+          "priceUsdt": 0.12
+        },
+        {
+          "name": "tcm_extrapolation_check",
+          "description": "Flag over-extrapolation in TCM research claims",
+          "priceUsdt": 0.1
+        },
+        {
+          "name": "tcm_formula_check",
+          "description": "Check formula composition and sovereign-minister-assistant-envoy role annotations",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_acupoint_check",
+          "description": "Check acupoint name, channel entry and location annotation and indication overclaim",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_processing_check",
+          "description": "Check herb processing-method names and raw-versus-processed labelling",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_solar_term_check",
+          "description": "Check solar-term dates, order and seasonal wellness claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_pulse_term_check",
+          "description": "Check pulse names, traditional main-point wording and tradition-vs-modern confusion",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_tongue_term_check",
+          "description": "Check tongue colour, coating and shape terminology and syndrome-expression wording",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_patent_medicine_check",
+          "description": "Check patent-medicine names, traditional efficacy wording and overclaims",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_constitution_term_check",
+          "description": "Check constitution-type names, traditional description points and modern-diagnosis equivalence",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_meridian_check",
+          "description": "Check meridian names, exterior-interior pairing and course direction annotation",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_herb_alias_check",
+          "description": "Check herb alias-to-canonical-name correspondence and confusable names",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_qigong_claim_check",
+          "description": "Check health qigong efficacy, guarantee, origin and substitution claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_food_medicine_check",
+          "description": "Check food-medicine item labelling, traditional-function versus efficacy confusion, dosage and safety claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_tuina_term_check",
+          "description": "Check tuina technique names, traditional indication wording, cure and guaranteed-realignment claims",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_moxibustion_term_check",
+          "description": "Check moxibustion form names, traditional description wording, safety and contraindication-downplaying claims",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_guasha_cupping_check",
+          "description": "Check guasha and cupping form names, traditional description wording, safety and contraindication-downplaying claims",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_decoction_check",
+          "description": "Check decoction annotation names and attribution, traditional description wording, safety and evidence claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_diet_therapy_check",
+          "description": "Check diet-therapy formula names, traditional description wording, safety and evidence claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_ear_point_check",
+          "description": "Check ear-point names, zone attribution, traditional description wording, safety and evidence claims",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_dosage_form_check",
+          "description": "Check dosage-form names, traditional characteristic attribution, absorption, safety and evidence claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_emotion_wellness_check",
+          "description": "Check seven-emotion and emotion-wellness traditional description versus psychological diagnosis confusion, safety and evidence claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_sleep_wellness_check",
+          "description": "Check sleep-wellness traditional description wording, safety, evidence-number and evidence claims",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "tcm_figure_check",
+          "description": "Check TCM historical figure dynasty, work attribution, same-surname confusion, mentorship and chronology annotation",
+          "priceUsdt": 0.08
+        },
+        {
+          "name": "tcm_geoherb_check",
+          "description": "Check daodi origin wording and origin-claim strength",
+          "priceUsdt": 0.05
+        }
+      ],
+      "tags": [
+        "tcm",
+        "health",
+        "fact-checking",
+        "evaluation",
+        "ai-agents",
+        "x402"
+      ],
+      "addedAt": "2027-01-02"
     }
   ]
 }
