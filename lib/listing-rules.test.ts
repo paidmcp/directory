@@ -12,8 +12,9 @@ const problems = (change: Record<string, unknown>) =>
 
 describe("validateListing", () => {
   it("accepts every listing in directory.json", () => {
+    // The real date, not `today`: listings are added every day.
     for (const mcp of data.mcps) {
-      expect(validateListing(mcp, chainIds, { today })).toEqual([]);
+      expect(validateListing(mcp, chainIds)).toEqual([]);
     }
   });
 
